@@ -40,9 +40,9 @@ export async function generateMetadata({ params }: ServiceLocationPageProps): Pr
       description,
       url,
       type: "website",
-      images: [{ url: `${SITE_URL}/1772258510692.png`, width: 1200, height: 630 }],
+      images: [{ url: `${SITE_URL}/aivized-preview.png`, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", images: [`${SITE_URL}/1772258510692.png`] },
+    twitter: { card: "summary_large_image", images: [`${SITE_URL}/aivized-preview.png`] },
   };
 }
 

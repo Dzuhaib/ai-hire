@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   description: "AIVized is an AI agency delivering business process automation for UAE businesses — automated follow-ups, appointment reminders, customer onboarding, and more. Fully managed and tailored to your business.",
     url: "https://www.aivized.com/services/business-automation",
     type: "website",
-    images: [{ url: "https://www.aivized.com/1772258510692.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/aivized-preview.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/1772258510692.png"] },
+  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview.png"] },
 };
 
 const URL_PATH = `${SITE_URL}/services/business-automation`;
