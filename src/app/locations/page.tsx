@@ -72,7 +72,7 @@ const locationsSchema = {
           "serviceType": service.title,
           "provider": { "@id": ORG_ID },
           "areaServed": { "@type": "Country", "name": "United Arab Emirates" },
-          "url": `${SITE_URL}/services#${service.slug}`,
+          "url": `${SITE_URL}/services/${service.slug}`,
         },
       })),
     },

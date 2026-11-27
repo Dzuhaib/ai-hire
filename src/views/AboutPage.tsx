@@ -75,7 +75,7 @@ const AboutPage = () => {
                 {services.map((service) => (
                   <Link
                     key={service.slug}
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     className="group flex items-start gap-3 p-5 rounded-xl bg-secondary/50 border border-transparent hover:border-primary/30 hover:bg-card transition-all"
                   >
                     <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">

@@ -41,7 +41,7 @@ const IndustryServicesSection = ({
             return (
               <Link
                 key={service.slug}
-                href={`/services#${service.slug}`}
+                href={`/services/${service.slug}`}
                 className="group p-6 rounded-xl bg-card border border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all"
               >
                 <div className="flex items-center gap-3 mb-3">

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Services | AI Systems, Automation, SEO & Software | AIVized",
     description:
-      "AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software development for UAE businesses.",
+      "AI systems, automations, SEO and GEO, digital marketing, web development, desktop software development, and UGC AI videos for UAE businesses.",
     url: "https://www.aivized.com/services",
     type: "website",
     images: [{ url: "https://www.aivized.com/og-image.png", width: 1200, height: 630 }],
@@ -37,7 +37,7 @@ const servicesSchema = {
       "url": `${SITE_URL}/services`,
       "name": "AIVized Services",
       "description":
-        "AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software development for UAE businesses.",
+        "AI systems, automations, SEO and GEO, digital marketing, web development, desktop software development, and UGC AI videos for UAE businesses.",
       "isPartOf": { "@id": WEBSITE_ID },
       "about": { "@id": ORG_ID },
       "mainEntity": { "@id": `${SITE_URL}/services#catalog` }
@@ -52,13 +52,13 @@ const servicesSchema = {
         "position": index + 1,
         "itemOffered": {
           "@type": "Service",
-          "@id": `${SITE_URL}/services#${service.slug}`,
+          "@id": `${SITE_URL}/services/${service.slug}`,
           "name": service.title,
           "description": service.description,
           "serviceType": service.title,
           "provider": { "@id": ORG_ID },
           "areaServed": { "@type": "Country", "name": "United Arab Emirates" },
-          "url": `${SITE_URL}/services#${service.slug}`
+          "url": `${SITE_URL}/services/${service.slug}`
         }
       }))
     },

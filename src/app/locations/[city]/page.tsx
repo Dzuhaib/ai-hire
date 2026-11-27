@@ -91,7 +91,7 @@ export default async function Page({
                   "serviceType": service.title,
                   "provider": { "@id": ORG_ID },
                   "areaServed": { "@type": "City", "name": location.city },
-                  "url": `${SITE_URL}/services#${service.slug}`,
+                  "url": `${SITE_URL}/services/${service.slug}`,
                 },
               })),
             },
