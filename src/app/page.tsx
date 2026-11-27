@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     description:
       "AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software development for UAE businesses.",
     type: "website",
-    images: [{ url: "https://www.aivized.com/aivized-preview.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/aivized-preview1.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview.png"] },
+  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview1.png"] },
 };
 
 const homepageSchema = {

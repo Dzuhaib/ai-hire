@@ -35,12 +35,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "aivized",
     locale: "en_AE",
-    images: [{ url: "/aivized-preview.png", width: 1200, height: 630 }],
+    images: [{ url: "/aivized-preview1.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@aivized",
-    images: ["/aivized-preview.png"],
+    images: ["/aivized-preview1.png"],
   },
   verification: {
     google: "ue_nVigpxJNzbxs35ZA6amCJ77riHY9NQg7-26dMUGw",

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     description: "AIVized is an AI agency serving every UAE industry: restaurants, real estate, healthcare, legal, fitness, e-commerce, and more. Fully managed AI & automation.",
     url: "https://www.aivized.com/industries",
     type: "website",
-    images: [{ url: "https://www.aivized.com/aivized-preview.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/aivized-preview1.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview.png"] },
+  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview1.png"] },
 };
 
 const industriesSchema = {
