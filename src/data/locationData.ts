@@ -77,7 +77,7 @@ export const uaeLocations: LocationData[] = [
       },
     ],
     whyChooseUs: [
-      "Six connected services instead of several disconnected suppliers",
+      "Seven connected services instead of several disconnected suppliers",
       "A written scope, timeline, and price before work starts",
       "Direct access to the people doing the work",
       "Systems built to fit your existing website, CRM, and internal tools",
@@ -105,7 +105,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Dubai?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. You can start with one service or combine several into a single roadmap.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. You can start with one service or combine several into a single roadmap.",
       },
       {
         question: "Do you work on-site in Dubai?",
@@ -213,7 +213,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Abu Dhabi?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development, delivered as standalone projects or as a connected roadmap.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos, delivered as standalone projects or as a connected roadmap.",
       },
       {
         question: "Do you work on-site in Abu Dhabi?",
@@ -295,7 +295,7 @@ export const uaeLocations: LocationData[] = [
     ],
     whyChooseUs: [
       "A written scope, timeline, and price before work starts",
-      "Six connected services instead of several disconnected suppliers",
+      "Seven connected services instead of several disconnected suppliers",
       "Direct access to the people doing the work",
       "Systems built to fit existing tools and workflows",
       "Optional ongoing support after launch",
@@ -320,7 +320,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Sharjah?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development, either individually or as a connected roadmap.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos, either individually or as a connected roadmap.",
       },
       {
         question: "Do you work on-site in Sharjah?",
@@ -425,7 +425,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Ajman?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.",
       },
       {
         question: "Do you work on-site in Ajman?",
@@ -530,7 +530,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Ras Al Khaimah?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.",
       },
       {
         question: "Do you work on-site in Ras Al Khaimah?",
@@ -635,7 +635,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Fujairah?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.",
       },
       {
         question: "Do you work on-site in Fujairah?",
@@ -738,7 +738,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Umm Al Quwain?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.",
       },
       {
         question: "Do you work on-site in Umm Al Quwain?",
@@ -844,7 +844,7 @@ export const uaeLocations: LocationData[] = [
       {
         question: "What services does AIVized offer in Al Ain?",
         answer:
-          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development.",
+          "We provide AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.",
       },
       {
         question: "Do you work on-site in Al Ain?",

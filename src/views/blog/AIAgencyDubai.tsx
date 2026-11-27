@@ -37,7 +37,7 @@ const AIAgencyDubai = () => {
     {
       question: "Do you only build AI chatbots?",
       answer:
-        "No. We work across six connected services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. We recommend the mix that removes your biggest bottleneck first.",
+        "No. We work across seven connected services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. We recommend the mix that removes your biggest bottleneck first.",
     },
   ];
 

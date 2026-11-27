@@ -20,7 +20,7 @@ interface IndustryServiceCityPageProps {
 
 const IndustryServiceCityPage = ({ industry, service, city, industryCitySlug }: IndustryServiceCityPageProps) => {
   const expandedContent = getIndustryCityExpandedContent(industry.slug, industryCitySlug);
-  const faqs = [...city.faqs, ...industry.faqs];
+  const faqs = [...(service.faqs ?? []), ...city.faqs, ...industry.faqs];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -96,6 +96,35 @@ const IndustryServiceCityPage = ({ industry, service, city, industryCitySlug }: 
           </div>
         </div>
       </section>
+
+      {service.subServices && service.subServices.length > 0 && (
+        <section className="section-padding bg-background">
+          <div className="container-narrow">
+            <div className="text-center mb-12">
+              <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">Video Types We Produce</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-semibold">
+                UGC and Product Videos for {industry.industry} in {city.city}
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {service.subServices.map((item) => (
+                <div key={item.title} className="card-premium p-6">
+                  <h3 className="font-serif font-semibold text-lg mb-2 text-primary">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{item.description}</p>
+                  <ul className="space-y-2">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section-padding bg-background border-t border-border/50">
         <div className="container-narrow max-w-3xl mx-auto">

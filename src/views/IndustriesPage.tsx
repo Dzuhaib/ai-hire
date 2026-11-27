@@ -43,13 +43,13 @@ const IndustriesPage = () => {
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Six connected services, scoped around how your industry actually operates: AI Systems, Automations, SEO &amp; GEO, Digital Marketing, Web Development, and Desktop Software Development.
+                Seven connected services, scoped around how your industry actually operates: AI Systems, Automations, SEO &amp; GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos.
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-6 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-primary" />
-                  Six connected services
+                  Seven connected services
                 </span>
                 <span className="flex items-center gap-2">
                   <Workflow className="w-4 h-4 text-primary" />
@@ -119,7 +119,7 @@ const IndustriesPage = () => {
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{industry.description}</p>
                       <p className="text-xs text-muted-foreground">
-                        <span className="text-primary font-semibold">Six connected services</span> • Scoped delivery
+                        <span className="text-primary font-semibold">Seven connected services</span> • Scoped delivery
                       </p>
                     </div>
                   </div>
@@ -132,8 +132,8 @@ const IndustriesPage = () => {
 
       <IndustryServicesSection
         eyebrow="What We Do"
-        title="Six Connected Services, One Roadmap"
-        description="Whatever your industry, we can help with AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. Start with the priority that removes the biggest bottleneck, then expand."
+        title="Seven Connected Services, One Roadmap"
+        description="Whatever your industry, we can help with AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. Start with the priority that removes the biggest bottleneck, then expand."
       />
 
       <FinalCTASection />

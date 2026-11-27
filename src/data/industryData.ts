@@ -25,10 +25,10 @@ const defaultStats = [
 const defaultFaqs = (industry: string, examples: string) => [
   {
     question: `What can AIVized do for ${industry.toLowerCase()} businesses in the UAE?`,
-    answer: `We cover six connected services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. For ${industry.toLowerCase()} businesses that includes ${examples}. We can start with one service or connect several into a single roadmap.`,
+    answer: `We cover seven connected services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. For ${industry.toLowerCase()} businesses that includes ${examples}. We can start with one service or connect several into a single roadmap.`,
   },
   {
-    question: "Do we need all six services at once?",
+    question: "Do we need all seven services at once?",
     answer:
       "No. Most engagements start with a discovery session and one or two priorities. We scope the smallest useful improvement first, prove the value, then expand into the other services when it makes commercial sense.",
   },

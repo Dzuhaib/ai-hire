@@ -18,7 +18,7 @@ export const ServicesSection = () => {
           <div>
             <p className="editorial-rule mb-5">What we do</p>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-semibold leading-tight max-w-2xl">
-              Six Services, <span className="text-primary">One Growth Partner</span>
+              Seven Services, <span className="text-primary">One Growth Partner</span>
             </h2>
           </div>
           <p className="text-muted-foreground leading-relaxed lg:pb-1">

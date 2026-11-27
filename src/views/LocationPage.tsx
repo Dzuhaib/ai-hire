@@ -36,6 +36,7 @@ const growthPaths = [
     links: [
       { label: "SEO & GEO", href: "/services#seo-geo" },
       { label: "Digital Marketing", href: "/services#digital-marketing" },
+      { label: "UGC AI Videos", href: "/services#ugc-ai-videos" },
     ],
   },
   {
@@ -61,7 +62,7 @@ const growthPaths = [
 ];
 
 const reasons = [
-  "Six connected services instead of handing your business to several disconnected suppliers",
+  "Seven connected services instead of handing your business to several disconnected suppliers",
   "A written scope, timeline, and price before work starts",
   "Direct access to the people doing the work",
   "Systems built to fit your existing website, CRM, and internal tools",
@@ -173,7 +174,7 @@ const LocationPage = () => {
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-primary" />
-                    <span className="text-sm font-medium">Six connected services</span>
+                    <span className="text-sm font-medium">Seven connected services</span>
                   </div>
                   <span className="text-xs px-2 py-1 rounded-md bg-card/90 text-foreground/80 font-medium border border-border/60">
                     Remote delivery
@@ -194,7 +195,7 @@ const LocationPage = () => {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">
-              One partner, six services
+              One partner, seven services
             </p>
             <h2 className="text-2xl font-serif font-semibold mb-6">
               A joined-up approach for {location.city} businesses

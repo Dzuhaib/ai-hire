@@ -22,7 +22,7 @@ export function getIndustryCityExpandedContent(industrySlug: string, citySlug: s
 
 The ${industryName.toLowerCase()} landscape in ${cityName} is shaped by local conditions. ${fact} That environment rewards businesses with a connected digital setup: a fast website, clear search visibility, reliable follow-up, and systems that reduce repetitive admin.`;
 
-  const whyCityNeedsIndustryAI = `For ${industryName.toLowerCase()} businesses in ${cityName}, the challenge is rarely a single missing tool. Enquiries arrive across several channels, follow-up is inconsistent, search visibility is limited, and internal processes depend on manual work. AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development each address part of that problem, but the value is greatest when they are connected.
+  const whyCityNeedsIndustryAI = `For ${industryName.toLowerCase()} businesses in ${cityName}, the challenge is rarely a single missing tool. Enquiries arrive across several channels, follow-up is inconsistent, search visibility is limited, and internal processes depend on manual work. AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos each address part of that problem, but the value is greatest when they are connected.
 
 ${industryContent.businessImpact} In a market like ${cityName}, where customers can compare several providers in minutes, a faster and more consistent response is a genuine competitive advantage. Businesses that connect their channels now capture more of the demand that already exists.`;
 

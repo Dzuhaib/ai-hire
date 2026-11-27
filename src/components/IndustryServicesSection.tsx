@@ -14,7 +14,7 @@ interface IndustryServicesSectionProps {
 const IndustryServicesSection = ({
   industryName,
   cityName,
-  eyebrow = "All Six Services",
+  eyebrow = "All Seven Services",
   title,
   description,
 }: IndustryServicesSectionProps) => {
@@ -31,7 +31,7 @@ const IndustryServicesSection = ({
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
             {description ??
-              `One accountable partner for AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. We scope what ${subject} in ${location} need most, then connect the pieces into a practical roadmap.`}
+              `One accountable partner for AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. We scope what ${subject} in ${location} need most, then connect the pieces into a practical roadmap.`}
           </p>
         </div>
 

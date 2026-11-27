@@ -15,7 +15,7 @@ interface ServiceLocationPageProps {
 }
 
 const ServiceLocationPage = ({ service, city }: ServiceLocationPageProps) => {
-  const faqs = city.faqs;
+  const faqs = [...(service.faqs ?? []), ...city.faqs];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -91,6 +91,98 @@ const ServiceLocationPage = ({ service, city }: ServiceLocationPageProps) => {
           </div>
         </div>
       </section>
+
+      {service.subServices && service.subServices.length > 0 && (
+        <section className="section-padding bg-background">
+          <div className="container-narrow">
+            <div className="text-center mb-12">
+              <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">Video Types We Produce</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-semibold">
+                UGC and Product Videos for {city.city} Brands
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {service.subServices.map((item) => (
+                <div key={item.title} className="card-premium p-6">
+                  <h3 className="font-serif font-semibold text-lg mb-2 text-primary">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{item.description}</p>
+                  <ul className="space-y-2">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.problems && service.solutions && (
+        <section className="section-padding bg-background">
+          <div className="container-narrow">
+            <div className="text-center mb-12">
+              <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">Real Challenges, Real Solutions</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-semibold">
+                What {city.city} Brands Face — and How We Fix It
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <h3 className="text-xl font-semibold text-destructive/80 flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-full bg-destructive/10 flex items-center justify-center text-destructive">✕</span>
+                  The Challenges
+                </h3>
+                {service.problems.map((problem, idx) => (
+                  <div key={idx} className="card-premium p-6">
+                    <h4 className="font-semibold mb-2">{problem.title}</h4>
+                    <p className="text-muted-foreground text-sm">{problem.description}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-6">
+                <h3 className="text-xl font-semibold text-primary flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">✓</span>
+                  Our Solutions
+                </h3>
+                {service.solutions.map((solution, idx) => (
+                  <div key={idx} className="card-premium p-6 border-primary/30">
+                    <h4 className="font-semibold mb-2 text-primary">{solution.title}</h4>
+                    <p className="text-muted-foreground text-sm">{solution.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.useCases && service.useCases.length > 0 && (
+        <section className="section-padding bg-muted/30">
+          <div className="container-narrow">
+            <div className="text-center mb-12">
+              <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">Perfect For</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-semibold">
+                {service.title} for {city.city} Businesses
+              </h2>
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              {service.useCases.map((useCase) => (
+                <span
+                  key={useCase}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm"
+                >
+                  <CheckCircle className="w-4 h-4 text-primary" />
+                  {useCase}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section-padding bg-background border-t border-border/50">
         <div className="container-narrow max-w-3xl mx-auto">

@@ -16,7 +16,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const ORG_NAME = "AIVized";
 export const ORG_DESCRIPTION =
-  "AIVized delivers AI systems, business automations, SEO and GEO, digital marketing, web development, and desktop software for UAE businesses.";
+  "AIVized delivers AI systems, business automations, SEO and GEO, digital marketing, web development, desktop software, and UGC AI videos for UAE businesses.";
 
 export const SERVICE_NAMES = [
   "AI Systems",
@@ -25,6 +25,7 @@ export const SERVICE_NAMES = [
   "Digital Marketing",
   "Web Development",
   "Desktop Software Development",
+  "UGC AI Videos",
 ] as const;
 
 // ─── Shared entity references ───────────────────────────────────────────────

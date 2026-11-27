@@ -7,7 +7,7 @@ export const getLocationFaqs = (city: string): LocationFaq[] => [
   {
     question: `What services does AIVized offer in ${city}?`,
     answer:
-      "We provide six services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. You can start with one service or combine several into a single roadmap.",
+      "We provide seven services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. You can start with one service or combine several into a single roadmap.",
   },
   {
     question: `Do you work on-site in ${city}?`,

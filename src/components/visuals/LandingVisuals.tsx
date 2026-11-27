@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   Clock,
   Code2,
+  Eye,
+  Play,
   Database,
   FileSpreadsheet,
   Globe,
@@ -510,6 +512,79 @@ export const ServiceVisual = ({ slug }: { slug: string }) => {
         >
           <span className="flex items-center gap-1 text-accent"><Check className="h-3 w-3" /> Core Web Vitals</span>
           <span className="text-muted-foreground">98 / 100</span>
+        </motion.div>
+      </VisualFrame>
+    );
+  }
+
+  if (slug === "ugc-ai-videos") {
+    return (
+      <VisualFrame label="ugc video batch" meta="9:16" className="h-full">
+        <motion.div
+          variants={listStagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.4 }}
+          className="grid grid-cols-[1.1fr_0.9fr] gap-2.5"
+        >
+          <motion.div variants={reveal} className="rounded-lg border border-border bg-surface-warm p-1.5">
+            <div className="relative aspect-[9/16] overflow-hidden rounded-md bg-primary/10">
+              <div className="absolute inset-x-2 top-2 flex items-center gap-1">
+                <span className="h-1 w-1 rounded-full bg-primary" />
+                <span className="text-[0.5rem] font-medium uppercase tracking-[0.1em] text-primary">Hook</span>
+              </div>
+              <div className="absolute inset-x-2 top-6 space-y-1">
+                <div className="h-1.5 w-full rounded-full bg-foreground/25" />
+                <div className="h-1.5 w-4/5 rounded-full bg-foreground/15" />
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Play className="h-3 w-3 fill-current" />
+                </span>
+              </div>
+              <div className="absolute inset-x-2 bottom-2 flex items-center justify-between">
+                <span className="text-[0.5rem] text-muted-foreground">0:18</span>
+                <span className="flex items-center gap-1 text-[0.5rem] text-muted-foreground">
+                  <Eye className="h-2.5 w-2.5" /> 42k
+                </span>
+              </div>
+            </div>
+          </motion.div>
+          <div className="space-y-1.5">
+            {[
+              { label: "Hook A", active: true },
+              { label: "Hook B", active: false },
+              { label: "Hook C", active: false },
+            ].map((row) => (
+              <motion.div
+                key={row.label}
+                variants={reveal}
+                className="flex items-center justify-between rounded-md border border-border bg-card px-2 py-1.5"
+              >
+                <span className={`text-[0.6rem] font-medium ${row.active ? "text-primary" : "text-muted-foreground"}`}>
+                  {row.label}
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              </motion.div>
+            ))}
+            <motion.div variants={reveal} className="rounded-md bg-surface-warm px-2 py-1.5">
+              <MicroLabel>Variations</MicroLabel>
+              <p className="mt-0.5 font-serif text-base font-semibold leading-none">12</p>
+            </motion.div>
+          </div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.45, duration: 0.4 }}
+          className="mt-2 flex flex-wrap gap-1.5"
+        >
+          {["TikTok", "Reels", "Shorts"].map((channel) => (
+            <span key={channel} className="rounded-full border border-border bg-card px-2 py-0.5 text-[0.58rem] text-muted-foreground">
+              {channel}
+            </span>
+          ))}
         </motion.div>
       </VisualFrame>
     );
@@ -1772,7 +1847,7 @@ export const AboutVisual = () => (
 );
 
 export const IndustryHubVisual = () => (
-  <VisualFrame label="industries / connected" meta="Six services" className="h-full">
+  <VisualFrame label="industries / connected" meta="Seven services" className="h-full">
     <div className="grid grid-cols-2 gap-2">
       {[
         { label: "Restaurants", icon: Utensils },
@@ -1807,7 +1882,7 @@ export const IndustryHubVisual = () => (
     >
       <span className="text-[0.62rem] text-muted-foreground">One partner</span>
       <span className="flex items-center gap-1 text-[0.6rem] font-medium text-accent">
-        <Check className="h-3 w-3" /> Six services
+        <Check className="h-3 w-3" /> Seven services
       </span>
     </motion.div>
   </VisualFrame>

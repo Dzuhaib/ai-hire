@@ -7,7 +7,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What services does AIVized provide?",
     answer:
-      "We provide six core services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. You can use one service or combine several. Full details are on our services page.",
+      "We provide seven core services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. You can use one service or combine several. Full details are on our services page.",
   },
   {
     question: "Which service should I start with?",

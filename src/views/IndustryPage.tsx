@@ -136,7 +136,7 @@ const IndustryPage = () => {
               One Partner for AI, Automation &amp; Digital Growth in {industry.industry}
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              AIVized helps <strong>{industry.industry.toLowerCase()} businesses across the UAE</strong> connect six services around how they actually operate: <strong>AI Systems</strong> for customer and internal assistants, <strong>Automations</strong> for repetitive workflows, <strong>SEO &amp; GEO</strong> for search and AI visibility, <strong>Digital Marketing</strong> for demand, <strong>Web Development</strong> for conversion, and <strong>Desktop Software Development</strong> for custom operational tools. We start with the bottleneck that matters most, then connect the pieces so enquiries, data, and follow-up move through one coherent system.
+              AIVized helps <strong>{industry.industry.toLowerCase()} businesses across the UAE</strong> connect seven services around how they actually operate: <strong>AI Systems</strong> for customer and internal assistants, <strong>Automations</strong> for repetitive workflows, <strong>SEO &amp; GEO</strong> for search and AI visibility, <strong>Digital Marketing</strong> for demand, <strong>Web Development</strong> for conversion, <strong>Desktop Software Development</strong> for custom operational tools, and <strong>UGC AI Videos</strong> for creator-style ads and product videos. We start with the bottleneck that matters most, then connect the pieces so enquiries, data, and follow-up move through one coherent system.
             </p>
           </motion.div>
         </div>
@@ -252,7 +252,7 @@ const IndustryPage = () => {
 
       <IndustryServicesSection
         industryName={industry.industry}
-        description={`We connect AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development around the way ${industry.industry.toLowerCase()} businesses in the UAE actually operate. Start with one priority or connect several into a single roadmap.`}
+        description={`We connect AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos around the way ${industry.industry.toLowerCase()} businesses in the UAE actually operate. Start with one priority or connect several into a single roadmap.`}
       />
 
       {/* Use Cases */}
@@ -389,7 +389,7 @@ const IndustryPage = () => {
               </div>
               <h3 className="font-semibold text-lg mb-3">Scoped Plan</h3>
               <p className="text-muted-foreground text-sm leading-relaxed flex-grow">
-                We recommend the smallest useful set of changes across the six services, with clear deliverables, ownership, and a realistic timeline.
+                We recommend the smallest useful set of changes across the seven services, with clear deliverables, ownership, and a realistic timeline.
               </p>
             </motion.div>
 

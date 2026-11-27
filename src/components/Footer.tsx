@@ -21,6 +21,7 @@ const footerColumns = [
       { label: "Digital Marketing", href: "/services#digital-marketing" },
       { label: "Web Development", href: "/services#web-development" },
       { label: "Desktop Software", href: "/services#desktop-software-development" },
+      { label: "UGC AI Videos", href: "/services#ugc-ai-videos" },
     ],
   },
   {

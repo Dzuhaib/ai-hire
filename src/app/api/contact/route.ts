@@ -13,6 +13,7 @@ const VALID_SUBJECTS = [
   "Digital Marketing",
   "Web Development",
   "Desktop Software",
+  "UGC AI Videos",
   "Partnership",
   "Support",
 ];

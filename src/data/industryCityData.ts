@@ -40,10 +40,10 @@ const cities = [
 const cityFaqs = (industry: string, city: string, examples: string) => [
   {
     q: `What services does AIVized provide for ${industry} businesses in ${city}?`,
-    a: `We cover AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, and Desktop Software Development. For ${industry} businesses in ${city} that includes ${examples}. We can start with one priority or connect several services into a single roadmap.`,
+    a: `We cover AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. For ${industry} businesses in ${city} that includes ${examples}. We can start with one priority or connect several services into a single roadmap.`,
   },
   {
-    q: `Do we have to buy all six services for our ${city} business?`,
+    q: `Do we have to buy all seven services for our ${city} business?`,
     a: `No. We start with a discovery session and recommend the smallest useful improvement first. Many ${city} clients begin with one service, prove the value, then expand into automation, search, marketing, or custom software.`,
   },
   {

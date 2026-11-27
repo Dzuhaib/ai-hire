@@ -6,10 +6,10 @@ export const InternalLinksSection = () => {
   const links = [
     {
       title: "Our Services",
-      description: "Six connected services covering AI, automation, search, marketing, and software.",
+      description: "Seven connected services covering AI, automation, search, marketing, software, and video.",
       href: "/services",
       icon: Briefcase,
-      items: ["AI Systems", "Automations", "SEO & GEO", "Digital Marketing", "Web Development", "Desktop Software"],
+      items: ["AI Systems", "Automations", "SEO & GEO", "Digital Marketing", "Web Development", "Desktop Software", "UGC AI Videos"],
     },
     {
       title: "Industries We Serve",

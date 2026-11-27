@@ -5,6 +5,7 @@ import {
   Megaphone,
   Code2,
   MonitorSmartphone,
+  Clapperboard,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,6 +18,11 @@ export interface Service {
   features: string[];
   outcome: string;
   icon: LucideIcon;
+  problems?: Array<{ title: string; description: string }>;
+  solutions?: Array<{ title: string; description: string }>;
+  useCases?: string[];
+  faqs?: Array<{ question: string; answer: string }>;
+  subServices?: Array<{ title: string; description: string; points: string[] }>;
 }
 
 export const services: Service[] = [
@@ -115,6 +121,135 @@ export const services: Service[] = [
     ],
     outcome: "Software that fits your operation exactly, reduces manual data work, and scales with your team.",
     icon: MonitorSmartphone,
+  },
+  {
+    slug: "ugc-ai-videos",
+    title: "UGC AI Videos",
+    h1: "UGC AI Videos for UAE Brands",
+    tagline: "Creator-style clips that feel native and convert",
+    description:
+      "Short-form, creator-style videos for ads, launches, and social feeds. We handle the hooks, scripts, shot lists, and edits, then deliver a steady stream of clips that feel native on TikTok, Reels, and Shorts — without a studio booking or a drawn-out creator hunt.",
+    features: [
+      "Hook-first scripts and shot lists",
+      "Talking-head, demo, and product-in-hand scenes",
+      "Multiple variations per concept for testing",
+      "Captions, pacing, and framing for TikTok, Reels, and Shorts",
+      "Brand-safe editing with your colours, fonts, and tone",
+      "Monthly content calendar and performance review",
+    ],
+    subServices: [
+      {
+        title: "UGC-style creator videos",
+        description:
+          "Short clips that look like a real customer or creator made them — talking to camera, holding the product, showing how it works. Built for ads, launches, and organic social feeds.",
+        points: [
+          "Hook-first scripts and shot lists",
+          "Talking-head, demo, and product-in-hand scenes",
+          "Multiple variations per concept for testing",
+          "Captions, pacing, and framing for TikTok, Reels, and Shorts",
+        ],
+      },
+      {
+        title: "Product videos",
+        description:
+          "Studio-clean clips that show a product properly: how it looks, how it moves, and how it works. Built for product pages, marketplaces, and paid campaigns.",
+        points: [
+          "360° spins and turntable shots",
+          "Close-up detail, texture, and finish shots",
+          "Feature demos and how-to clips",
+          "Square, vertical, and landscape exports for every channel",
+        ],
+      },
+    ],
+    outcome:
+      "A reliable flow of on-brand video ads to test and scale, without studio costs or slow creator briefs.",
+    icon: Clapperboard,
+    problems: [
+      {
+        title: "Ad creative runs dry",
+        description:
+          "Campaigns stall when there is no fresh video to test. Performance slips and the team starts recycling clips that have already tired out.",
+      },
+      {
+        title: "Studio shoots cost too much",
+        description:
+          "A single production day can swallow a month of ad budget, and the output is often too polished to feel native on social feeds.",
+      },
+      {
+        title: "Creator briefs go sideways",
+        description:
+          "Chasing creators, sending products, and waiting on edits eats weeks. By the time clips arrive, the offer or trend has moved on.",
+      },
+      {
+        title: "Every clip looks the same",
+        description:
+          "One style, one hook, one format. Without variety there is nothing to test, so the winning angle never surfaces.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Planned around your offers",
+        description:
+          "We start with the product, audience, and angle, then write hooks and shot lists that match the campaign instead of guessing.",
+      },
+      {
+        title: "A repeatable production rhythm",
+        description:
+          "Monthly batches keep fresh creative coming, so your ads always have something new to test.",
+      },
+      {
+        title: "Variety built in",
+        description:
+          "Each concept ships in several hooks, lengths, and formats, giving your media buyer real options to compare.",
+      },
+      {
+        title: "Edits that fit the feed",
+        description:
+          "Captions, pacing, and framing are cut for vertical platforms, so the clips look native rather than repurposed.",
+      },
+    ],
+    useCases: [
+      "Paid social ads",
+      "Product launches",
+      "TikTok and Reels content",
+      "App and service promos",
+      "Seasonal campaigns",
+      "Influencer-style demos",
+      "Landing page hero videos",
+      "Email and SMS video teasers",
+    ],
+    faqs: [
+      {
+        question: "What are UGC-style videos?",
+        answer:
+          "Short clips filmed in a creator style — talking to camera, holding the product, showing how it works. They look like something a customer or creator posted, which is why they tend to hold attention in feeds and ads.",
+      },
+      {
+        question: "Do we need to send you products?",
+        answer:
+          "For product-in-hand scenes, yes. We can work from your existing footage and images for other concepts. The mix is agreed before production starts.",
+      },
+      {
+        question: "How many videos do we get?",
+        answer:
+          "Most brands start with a monthly batch of several concepts, each delivered in multiple variations. The exact volume is set in the written scope.",
+      },
+      {
+        question: "Which platforms do you format for?",
+        answer:
+          "TikTok, Instagram Reels, YouTube Shorts, and paid social placements. We also export square and landscape versions where you need them.",
+      },
+      {
+        question: "Can you match our brand style?",
+        answer:
+          "Yes. We work from your fonts, colours, tone of voice, and any existing brand guidelines so the clips stay consistent.",
+      },
+      {
+        question: "How fast can we start?",
+        answer:
+          "After a short brief and product handover, the first batch usually lands within a couple of weeks. Timelines are confirmed in writing before work begins.",
+      },
+    ],
   },
 ];
 

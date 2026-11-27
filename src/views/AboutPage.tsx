@@ -66,7 +66,7 @@ const AboutPage = () => {
                 overhead.
               </p>
               <p className="text-muted-foreground mb-8 max-w-2xl">
-                AIVized works across six connected services. We can deliver a single project or act as your
+                AIVized works across seven connected services. We can deliver a single project or act as your
                 long-term technology and growth partner. Either way, the work starts with your commercial
                 goal, not a predetermined product.
               </p>

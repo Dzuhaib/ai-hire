@@ -34,7 +34,7 @@ const ServicesPage = () => {
                 <span className="text-gradient">UAE Businesses</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
-                Six connected services for businesses that want to grow without adding more manual work.
+                Seven connected services for businesses that want to grow without adding more manual work.
                 Use one service or combine several - we scope the work around your goals.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
