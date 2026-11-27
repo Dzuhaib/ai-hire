@@ -252,6 +252,7 @@ const IndustryPage = () => {
 
       <IndustryServicesSection
         industryName={industry.industry}
+        industrySlug={industry.slug}
         description={`We connect AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos around the way ${industry.industry.toLowerCase()} businesses in the UAE actually operate. Start with one priority or connect several into a single roadmap.`}
       />
 

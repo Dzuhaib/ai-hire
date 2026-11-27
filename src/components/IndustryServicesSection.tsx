@@ -6,6 +6,7 @@ import { services } from "@/data/servicesData";
 interface IndustryServicesSectionProps {
   industryName?: string;
   cityName?: string;
+  industrySlug?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
@@ -14,6 +15,7 @@ interface IndustryServicesSectionProps {
 const IndustryServicesSection = ({
   industryName,
   cityName,
+  industrySlug,
   eyebrow = "All Seven Services",
   title,
   description,
@@ -41,7 +43,7 @@ const IndustryServicesSection = ({
             return (
               <Link
                 key={service.slug}
-                href={`/services/${service.slug}`}
+                href={industrySlug ? `/industries/${industrySlug}/services/${service.slug}` : `/services/${service.slug}`}
                 className="group p-6 rounded-xl bg-card border border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all"
               >
                 <div className="flex items-center gap-3 mb-3">
