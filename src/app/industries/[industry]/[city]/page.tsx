@@ -44,9 +44,9 @@ export async function generateMetadata({
       description,
       url: `https://www.aivized.com/industries/${industry}/${city}`,
       type: "website",
-      images: [{ url: "https://www.aivized.com/og-image.png", width: 1200, height: 630 }],
+      images: [{ url: "https://www.aivized.com/1772258510692.png", width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", images: ["https://www.aivized.com/og-image.png"] },
+    twitter: { card: "summary_large_image", images: ["https://www.aivized.com/1772258510692.png"] },
   };
 }
 

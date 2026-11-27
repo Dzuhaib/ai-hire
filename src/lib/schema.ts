@@ -55,7 +55,7 @@ export const organizationSchema = {
   "name": ORG_NAME,
   "url": SITE_URL,
   "logo": { "@type": "ImageObject", "url": `${SITE_URL}/favicon.png`, "width": 512, "height": 512 },
-  "image": `${SITE_URL}/og-image.png`,
+  "image": `${SITE_URL}/1772258510692.png`,
   "email": "info@aivized.com",
   "description": ORG_DESCRIPTION,
   "foundingDate": "2025",
