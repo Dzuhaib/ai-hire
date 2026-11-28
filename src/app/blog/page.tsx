@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     description: "Welcome to the AIVized AI chatbot blog. Learn how to capture leads, automate enquiries, and grow your UAE small business with our expert tips and guides.",
     url: "https://www.aivized.com/blog",
     type: "website",
-    images: [{ url: "https://www.aivized.com/aivized-preview1.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/og-image.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview1.png"] },
+  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/og-image.png"] },
 };
 
 const blogIndexSchema = {

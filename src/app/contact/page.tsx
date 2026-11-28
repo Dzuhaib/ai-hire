@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     description,
     url: "https://www.aivized.com/contact",
     type: "website",
-    images: [{ url: "https://www.aivized.com/aivized-preview1.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/og-image.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["https://www.aivized.com/aivized-preview1.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["https://www.aivized.com/og-image.png"] },
 };
 
 const contactSchema = {

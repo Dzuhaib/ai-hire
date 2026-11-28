@@ -11,9 +11,9 @@ export const metadata: Metadata = {
     description: "Read the AIVized refund and cancellation policy for managed AI chatbot subscriptions.",
     url: "https://www.aivized.com/refund-policy",
     type: "website",
-    images: [{ url: "https://www.aivized.com/aivized-preview1.png", width: 1200, height: 630 }],
+    images: [{ url: "https://www.aivized.com/og-image.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/aivized-preview1.png"] },
+  twitter: { card: "summary_large_image", images: ["https://www.aivized.com/og-image.png"] },
 };
 
 const schema = {
