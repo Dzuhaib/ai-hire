@@ -1,6 +1,10 @@
-# AI Vized - UAE AI Employee Solutions
-# https://www.aivized.com
+# AIVized — https://www.aivized.com
 
+User-agent: *
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+# Search engines
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 1
@@ -9,6 +13,7 @@ User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
+# Social previews
 User-agent: Twitterbot
 Allow: /
 
@@ -18,7 +23,7 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-# AI Bot Crawlers - Explicitly allow for AI SEO
+# AI search & answer crawlers — explicitly allowed for AI SEO
 User-agent: ChatGPT-User
 Allow: /
 
@@ -49,29 +54,8 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
-# Block AI training crawlers
+# Block AI training crawlers that ignore content signals
 User-agent: CCBot
 Disallow: /
 
-User-agent: *
-Allow: /
-
-# IndexNow protocol
-User-agent: Bingbot
-Allow: /
-
-# Disallow private/auth pages from indexing
-Disallow: /dashboard
-Disallow: /admin
-Disallow: /payment-success
-Disallow: /forgot-password
-Disallow: /auth
-
-# Content Signals — declare AI content usage preferences
-Content-Signal: ai-train=no, search=yes, ai-input=no
-
-# Sitemap location
 Sitemap: https://www.aivized.com/sitemap.xml
-
-# IndexNow API endpoint
-Index: https://www.aivized.com

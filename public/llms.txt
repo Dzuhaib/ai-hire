@@ -1,11 +1,65 @@
 # AIVized
-> AIVized is a fully managed AI chatbot service for UAE small businesses. No technical skills required — we install, configure, monitor, and continuously optimise your chatbot. 24/7 lead capture and customer enquiry automation across every channel.
 
-## What AIVized Does
-AIVized builds and fully manages AI chatbots for UAE small and medium-sized businesses. Unlike DIY chatbot builders, AIVized handles the entire process: installation on the client's website, AI training on the business's specific knowledge, 24/7 monitoring, and ongoing optimisation. Clients do not need any technical skills.
+> AIVized designs, builds, and manages the AI, automation, and digital systems UAE businesses run on — AI systems, automations, SEO and GEO, digital marketing, web development, desktop software, and UGC AI videos.
 
-The service captures website leads automatically, answers customer questions instantly, and escalates complex queries to the business owner — even at 3am on weekends and bank holidays.
+AIVized works with small and medium-sized businesses as well as larger organisations across the UAE. Clients can start with a single service or connect several into one roadmap, with written scope, clear pricing, and optional ongoing support after launch.
 
-AIVized serves businesses across multiple channels: website chat widget, WhatsApp Business API, and Instagram DMs. All channels are managed through a single unified setup.
+## Services
 
-Full details: https://www.aivized.com/llms-full.txt
+- [AI Systems](https://www.aivized.com/services/ai-systems): Custom AI assistants, chatbots, knowledge bases, and lead qualification tools integrated with your existing software.
+- [Automations](https://www.aivized.com/services/automations): End-to-end workflow automation for lead follow-up, onboarding, invoicing, reminders, reporting, and internal handoffs.
+- [SEO & GEO](https://www.aivized.com/services/seo-geo): Technical SEO, content strategy, schema markup, and Generative Engine Optimisation to rank in traditional search and get cited by AI answer engines.
+- [Digital Marketing](https://www.aivized.com/services/digital-marketing): Paid and organic campaigns across Google, Meta, LinkedIn, and email, with conversion tracking and reporting.
+- [Web Development](https://www.aivized.com/services/web-development): Fast, responsive marketing websites, e-commerce, booking flows, and custom web applications.
+- [Desktop Software Development](https://www.aivized.com/services/desktop-software-development): Custom Windows and macOS desktop applications for internal tools, data-heavy workflows, and reporting.
+- [UGC AI Videos](https://www.aivized.com/services/ugc-ai-videos): Short-form creator-style video ads and product clips for TikTok, Reels, Shorts, and paid social.
+
+## Company
+
+- [Home](https://www.aivized.com/): Full service overview, process, industries, and FAQs
+- [About](https://www.aivized.com/about): What AIVized does, how it works, who it serves, and founder Zuhaib Ahmed
+- [Case Studies](https://www.aivized.com/case-studies): Example engagements across e-commerce, professional services, hospitality, healthcare, and other UAE industries
+- [Contact](https://www.aivized.com/contact): Book a free consultation or send an enquiry
+
+## Industries
+
+- [All Industries](https://www.aivized.com/industries)
+- [Restaurants & Hospitality](https://www.aivized.com/industries/restaurants)
+- [Real Estate & Property](https://www.aivized.com/industries/real-estate)
+- [E-Commerce & Retail](https://www.aivized.com/industries/ecommerce)
+- [Healthcare & Clinics](https://www.aivized.com/industries/healthcare)
+- [Legal & Law Firms](https://www.aivized.com/industries/legal)
+- [Fitness & Gyms](https://www.aivized.com/industries/fitness)
+- [Travel & Tourism](https://www.aivized.com/industries/travel)
+
+## Locations
+
+- [All Locations](https://www.aivized.com/locations)
+- [Dubai](https://www.aivized.com/locations/dubai)
+- [Abu Dhabi](https://www.aivized.com/locations/abu-dhabi)
+- [Sharjah](https://www.aivized.com/locations/sharjah)
+- [Ajman](https://www.aivized.com/locations/ajman)
+- [Ras Al Khaimah](https://www.aivized.com/locations/ras-al-khaimah)
+- [Fujairah](https://www.aivized.com/locations/fujairah)
+- [Umm Al Quwain](https://www.aivized.com/locations/umm-al-quwain)
+- [Al Ain](https://www.aivized.com/locations/al-ain)
+
+## Blog
+
+- [Blog](https://www.aivized.com/blog): Guides on AI systems, automation, search visibility, and digital growth for UAE businesses
+- [AI Chatbot for Small Business UAE: Complete 2026 Guide](https://www.aivized.com/blog/ai-chatbot-small-business-uae-guide)
+- [Why Dubai Businesses Need an AI Agency in 2026](https://www.aivized.com/blog/ai-agency-dubai)
+- [AI Automation for Business UAE: A Practical Guide](https://www.aivized.com/blog/ai-automation-uae-business)
+- [How to Choose an AI Service Provider for Your UAE Business](https://www.aivized.com/blog/ai-service-providers-uae)
+- [How to Reduce Missed Leads from Your Website with AI Chatbots](https://www.aivized.com/blog/reduce-missed-leads-website)
+
+## Policies
+
+- [Privacy Policy](https://www.aivized.com/privacy-policy)
+- [Terms of Service](https://www.aivized.com/terms-of-service)
+- [Refund Policy](https://www.aivized.com/refund-policy)
+
+## Optional
+
+- [Full site content for AI agents](https://www.aivized.com/llms-full.txt): Complete service details, process, industries, locations, example engagements, FAQs, and all blog summaries
+- [Sitemap](https://www.aivized.com/sitemap.xml)

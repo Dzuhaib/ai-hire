@@ -1,285 +1,496 @@
 # AIVized
-> AIVized is a fully managed AI chatbot service for UAE small businesses. No technical skills required — we install, configure, monitor, and continuously optimise your chatbot. 24/7 lead capture and customer enquiry automation across every channel.
 
-## What AIVized Does
-AIVized builds and fully manages AI chatbots for UAE small and medium-sized businesses. Unlike DIY chatbot builders, AIVized handles the entire process: installation on the client's website, AI training on the business's specific knowledge, 24/7 monitoring, and ongoing optimisation. Clients do not need any technical skills.
+> AIVized designs, builds, and manages the AI, automation, and digital systems UAE businesses run on. Its services cover AI systems, business automations, SEO and GEO, digital marketing, web development, desktop software development, and UGC AI videos.
 
-The service captures website leads automatically, answers customer questions instantly, and escalates complex queries to the business owner — even at 3am on weekends and bank holidays.
+## About AIVized
 
-AIVized serves businesses across multiple channels: website chat widget, WhatsApp Business API, and Instagram DMs. All channels are managed through a single unified setup.
+AIVized helps UAE businesses design, build, and run the systems they depend on — from custom AI and automation to search visibility, marketing, websites, and desktop software. It combines strategy, delivery, and ongoing support in one accountable team.
 
-## Service Scope
-AIVized is a fully managed service. Every engagement is scoped in writing to match your business — the channels you need, the enquiries you want handled, and the outcomes you want to measure. There are no long-term contracts; you can adjust or end your engagement as your needs change.
+Most businesses do not have one problem. They have a website that underperforms, manual processes that consume time, search visibility that has slipped, and disconnected tools that create more work than they remove. AIVized works across seven connected services so those gaps are addressed together rather than as isolated projects. Clients can engage AIVized for a single project or as a long-term technology and growth partner.
 
-## Key Pages
-- [Home](https://www.aivized.com/): Full service overview, testimonials, and FAQ
-- [Industries](https://www.aivized.com/industries): Sector-specific AI chatbots for restaurants, real estate, e-commerce, healthcare, legal, fitness, and travel
-- [Locations](https://www.aivized.com/locations): UAE city coverage — Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain
-- [About](https://www.aivized.com/about): Company background, mission, and team
-- [Blog](https://www.aivized.com/blog): Guides and resources on AI chatbots for UAE small businesses
+Who AIVized serves: small and medium-sized businesses in the UAE that want to grow without proportionally growing headcount, as well as larger organisations that need custom systems, software, or a more joined-up digital strategy. Typical clients include hospitality groups, professional services firms, e-commerce brands, clinics, gyms, and other service businesses.
 
-## Key Facts & Statistics
-- Fully managed service — no long-term contracts required
-- Installation completed within 24 hours
-- Channels supported: website chatbot, WhatsApp, Instagram DMs
-- 67% of website visitors leave without making contact — AIVized captures those leads automatically
-- Businesses typically save $2,000+ per month compared to outsourced live chat agents
-- AI handles 80% of enquiries automatically; escalates the remaining 20% to the business owner
-- Average response time: under 3 seconds (vs 10+ minutes for email, 24+ hours for forms)
-- Businesses see a 30% increase in captured leads within the first month
-- Industries served: restaurants, real estate, e-commerce, healthcare, legal, fitness, travel
-- UAE service area: nationwide remote-managed service
-- AI chatbot operates 24 hours a day, 365 days a year including bank holidays
-- Compliant with UAE data protection law; all data encrypted and stored in the UAE
+- Founder: Zuhaib Ahmed — https://www.linkedin.com/in/zuhaibah/
+- Founded: 2025
+- Service area: United Arab Emirates (remote delivery; calls scheduled to suit your time zone)
+- Language: English
+- Website: https://www.aivized.com
+- Page: https://www.aivized.com/about
+
+## Services
+
+AIVized provides seven connected services. Clients can start with one service or combine several into a single roadmap. Every engagement starts with discovery and a written scope, timeline, and price.
+
+### AI Systems
+
+URL: https://www.aivized.com/services/ai-systems
+Tagline: Custom AI that works like part of your team
+
+AIVized designs, builds, and manages bespoke AI systems: customer-facing assistants, internal knowledge bases, lead qualification engines, and decision-support tools trained on your business and connected to the software you already use.
+
+Key features:
+- Custom AI assistants and chatbots
+- Internal knowledge bases and search
+- CRM, API, and workflow integrations
+- Monitoring, evaluation, and continuous improvement
+
+Outcome: Fewer manual enquiries, faster answers, and a system that learns as your business grows.
+
+### Automations
+
+URL: https://www.aivized.com/services/automations
+Tagline: Remove repetitive work from your week
+
+AIVized maps the manual processes holding a team back, then automates them end to end. From lead follow-up and customer onboarding to invoicing, reminders, reporting, and internal handoffs, the repetitive work runs itself.
+
+Key features:
+- Workflow audits and process mapping
+- Lead capture and follow-up sequences
+- CRM, email, calendar, and finance automation
+- Approvals, notifications, and reporting flows
+
+Outcome: Hours returned to the team every week, with fewer dropped handoffs and missed follow-ups.
+
+### SEO & GEO
+
+URL: https://www.aivized.com/services/seo-geo
+Tagline: Be found on Google and cited by AI search
+
+AIVized combines technical SEO, content strategy, and Generative Engine Optimisation (GEO) so a business ranks in traditional search results and gets referenced by AI tools such as ChatGPT, Perplexity, and Google AI Overviews.
+
+Key features:
+- Technical SEO audits and fixes
+- Keyword research and content strategy
+- GEO for AI search visibility
+- Schema markup, sitemaps, and internal linking
+
+Outcome: More qualified organic traffic from both search engines and AI-powered answer engines.
+
+### Digital Marketing
+
+URL: https://www.aivized.com/services/digital-marketing
+Tagline: Campaigns that turn attention into revenue
+
+AIVized plans and runs paid and organic campaigns across Google, Meta, LinkedIn, and email. Every campaign is tied to a clear commercial goal, with tracking and reporting that show what is working.
+
+Key features:
+- Google, Meta, and LinkedIn advertising
+- Email and lifecycle marketing
+- Landing pages and conversion tracking
+- Monthly reporting and optimisation
+
+Outcome: A predictable pipeline of enquiries, with budget focused on the channels that convert.
+
+### Web Development
+
+URL: https://www.aivized.com/services/web-development
+Tagline: Fast, conversion-focused websites and apps
+
+AIVized builds modern, responsive websites and web applications that load quickly, rank well, and make it easy for customers to buy, book, or get in touch. From marketing sites to e-commerce and custom portals.
+
+Key features:
+- Marketing websites and landing pages
+- E-commerce, booking, and payment flows
+- CMS, headless, and custom web apps
+- Performance, SEO, and accessibility
+
+Outcome: A website that supports growth instead of holding it back, built to be fast and easy to maintain.
+
+### Desktop Software Development
+
+URL: https://www.aivized.com/services/desktop-software-development
+Tagline: Custom tools built around how your team works
+
+AIVized designs and develops desktop applications for Windows and macOS, including internal business tools, data-heavy workflows, reporting dashboards, and offline-capable software. Built to fit existing processes.
+
+Key features:
+- Windows and macOS applications
+- Internal tools and operational software
+- Data processing, reporting, and exports
+- Updates, licensing, and ongoing support
+
+Outcome: Software that fits the operation exactly, reduces manual data work, and scales with the team.
+
+### UGC AI Videos
+
+URL: https://www.aivized.com/services/ugc-ai-videos
+Tagline: Creator-style clips that feel native and convert
+
+AIVized produces short-form, creator-style videos for ads, launches, and social feeds. The service handles hooks, scripts, shot lists, and edits, and delivers a steady stream of clips formatted for TikTok, Reels, and Shorts.
+
+Sub-services:
+- UGC-style creator videos: short clips that look like a real customer or creator made them, built for ads, launches, and organic social feeds.
+- Product videos: studio-clean clips showing how a product looks, moves, and works, built for product pages, marketplaces, and paid campaigns.
+
+Key features:
+- Hook-first scripts and shot lists
+- Talking-head, demo, and product-in-hand scenes
+- Multiple variations per concept for testing
+- Captions, pacing, and framing for TikTok, Reels, and Shorts
+- Brand-safe editing with your colours, fonts, and tone
+- Monthly content calendar and performance review
+
+Use cases: paid social ads, product launches, TikTok and Reels content, app and service promos, seasonal campaigns, influencer-style demos, landing page hero videos, email and SMS video teasers.
+
+Outcome: A reliable flow of on-brand video ads to test and scale, without studio costs or slow creator briefs.
+
+## Additional Service Pages
+
+- [Business Automation](https://www.aivized.com/services/business-automation): AI agency service for business process automation — automated follow-ups, appointment reminders, customer onboarding, CRM integration, and workflow tasks.
+- [Social Media Automation](https://www.aivized.com/services/social-media-automation): Social media automation for UAE businesses — Instagram, Facebook, and LinkedIn DM management, content scheduling, and audience engagement.
+
+## How We Work
+
+1. Discovery Call — AIVized learns how the business works, where time is being lost, and what growth looks like.
+2. Strategy & Proposal — The client receives a clear plan: recommended services, scope, timeline, and the outcomes to measure.
+3. Build & Launch — Work is designed, built, and tested, then launched with the team fully briefed and supported.
+4. Measure & Improve — Performance is tracked, issues are fixed, and the system is improved as the business changes.
+
+## Why Choose AIVized
+
+- Strategy before build: starts with the commercial problem, not a predetermined tool.
+- Senior people on the work: clients work directly with the people designing and building their systems.
+- One connected roadmap: AI, automation, SEO, marketing, web, and software can be connected instead of bought as isolated services.
+- Clear scope and pricing: every project starts with a written scope, timeline, and price.
+- Client ownership: websites, code, accounts, and data stay with the client.
+- Support after launch: optional ongoing monitoring, maintenance, and improvement.
+
+## Industries
+
+AIVized serves businesses across the UAE with sector-specific AI, automation, SEO and GEO, marketing, websites, and software. Industry pages: https://www.aivized.com/industries. City and service variants are published under /industries/{industry}/{city}, /industries/{industry}/services/{service}, and /industries/{industry}/services/{service}/{city}.
+
+### Restaurants & Hospitality
+
+URL: https://www.aivized.com/industries/restaurants
+AI systems, workflow automation, search visibility, marketing, websites, and custom software for restaurants, cafés, and hospitality businesses across the UAE.
+
+### Real Estate & Property
+
+URL: https://www.aivized.com/industries/real-estate
+AI systems, lead automation, SEO & GEO, marketing, websites, and custom software for estate agents, developers, and property businesses across the UAE.
+
+### E-Commerce & Retail
+
+URL: https://www.aivized.com/industries/ecommerce
+AI systems, support and order automations, SEO & GEO, performance marketing, e-commerce development, and custom software for online retailers across the UAE.
+
+### Healthcare & Clinics
+
+URL: https://www.aivized.com/industries/healthcare
+AI systems, patient enquiry automation, SEO & GEO, healthcare marketing, websites, and custom software for clinics and healthcare businesses across the UAE.
+
+### Legal & Law Firms
+
+URL: https://www.aivized.com/industries/legal
+AI intake systems, workflow automations, SEO & GEO, legal marketing, websites, and custom software for law firms and legal practices across the UAE.
+
+### Fitness & Gyms
+
+URL: https://www.aivized.com/industries/fitness
+AI membership assistants, booking automations, SEO & GEO, fitness marketing, websites, and custom software for gyms, studios, and fitness businesses across the UAE.
+
+### Travel & Tourism
+
+URL: https://www.aivized.com/industries/travel
+AI travel assistants, booking automations, SEO & GEO, travel marketing, websites, and custom software for travel agencies and tour operators across the UAE.
+
+## Locations
+
+AIVized delivers services remotely to businesses across the UAE. Location pages: https://www.aivized.com/locations. Service-specific city pages are also published under /services/{service}/{city} and /industries/{industry}/{city}.
+
+### Dubai
+
+URL: https://www.aivized.com/locations/dubai
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Dubai businesses.
+
+### Abu Dhabi
+
+URL: https://www.aivized.com/locations/abu-dhabi
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Abu Dhabi businesses.
+
+### Sharjah
+
+URL: https://www.aivized.com/locations/sharjah
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Sharjah businesses.
+
+### Ajman
+
+URL: https://www.aivized.com/locations/ajman
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Ajman businesses.
+
+### Ras Al Khaimah
+
+URL: https://www.aivized.com/locations/ras-al-khaimah
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Ras Al Khaimah businesses.
+
+### Fujairah
+
+URL: https://www.aivized.com/locations/fujairah
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Fujairah businesses.
+
+### Umm Al Quwain
+
+URL: https://www.aivized.com/locations/umm-al-quwain
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Umm Al Quwain businesses.
+
+### Al Ain
+
+URL: https://www.aivized.com/locations/al-ain
+AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for Al Ain businesses.
+
+## Example Engagements
+
+Illustrative examples of the types of businesses AIVized works with and how engagements are structured. Client names and specific results are withheld. Full page: https://www.aivized.com/case-studies
+
+### Rebuilding a slow storefront for search and conversion
+
+URL: https://www.aivized.com/case-studies#fashion-retailer-fujairah
+Business type: Independent fashion retailer (E-commerce, Fujairah)
+Challenge: A growing retailer had outgrown a slow, template-based store. Product pages were hard to find in search, mobile conversion was falling, and the team lacked a clear view of which channels drove sales.
+Approach: Rebuilt the storefront for speed and conversion, fixed technical SEO and structured data, and added automated abandoned-cart and post-purchase email flows.
+Deliverables: faster mobile-first storefront; technical SEO and structured data; conversion-focused product templates; automated email follow-up flows.
+Services: Web Development, SEO & GEO, Automations.
+
+### Reducing manual enquiry handling with AI triage
+
+URL: https://www.aivized.com/case-studies#consultancy-abu-dhabi
+Business type: Management consultancy (Professional Services, Abu Dhabi)
+Challenge: New enquiries arrived by email and web form and were manually read, categorised, and forwarded. Senior consultants lost billable time to admin, and high-value leads sometimes waited days for a reply.
+Approach: Designed an AI enquiry triage system that reads each request, scores fit and urgency, routes it to the right consultant, and logs everything in the CRM. Automated follow-up and proposal reminders completed the workflow.
+Deliverables: AI enquiry triage and routing; CRM integration and activity logging; automated follow-up sequences; proposal and reminder workflows.
+Services: AI Systems, Automations.
+
+### Connecting local search, bookings, and follow-up
+
+URL: https://www.aivized.com/case-studies#hospitality-group-dubai
+Business type: Hospitality group (Hospitality, Dubai)
+Challenge: The group relied heavily on third-party booking platforms, was difficult to find for several high-intent local searches, and lost after-hours booking enquiries.
+Approach: Rebuilt the booking journey, improved local SEO and Google Business profiles for each venue, and added automated reminders, review requests, and after-hours enquiry capture.
+Deliverables: conversion-focused booking journey; local SEO and Google Business optimisation; automated reminders and review requests; after-hours enquiry capture.
+Services: Web Development, SEO & GEO, Automations.
+
+### Making appointment enquiries easier to handle
+
+URL: https://www.aivized.com/case-studies#clinic-ajman
+Business type: Private healthcare clinic (Healthcare, Ajman)
+Challenge: Reception staff managed a high volume of repetitive appointment questions alongside in-person patients, and evening and weekend enquiries were not captured consistently.
+Approach: Built an AI-assisted enquiry flow that answers common questions, collects patient details, and routes appointment requests to the right team member, with clear escalation for clinical questions.
+Deliverables: AI-assisted enquiry handling; appointment request capture; safe escalation for clinical questions; CRM and notification integration.
+Services: AI Systems, Automations.
+
+### Improving product discovery and post-purchase support
+
+URL: https://www.aivized.com/case-studies#homeware-brand-sharjah
+Business type: Homeware e-commerce brand (E-commerce, Sharjah)
+Challenge: Customers struggled to find the right product, and routine questions about sizing, materials, delivery, and returns consumed the small support team's day.
+Approach: Improved site search and category structure, added an AI product assistant trained on the catalogue, and automated post-purchase updates and returns guidance.
+Deliverables: improved site search and categories; AI product and order assistant; automated delivery and returns messaging; performance and SEO improvements.
+Services: AI Systems, Web Development, SEO & GEO.
+
+### Structuring client intake and follow-up
+
+URL: https://www.aivized.com/case-studies#professional-firm-al-ain
+Business type: Professional services firm (Professional Services, Al Ain)
+Challenge: Intake was inconsistent across the team, some enquiries were followed up quickly while others were missed, and there was no single view of where each prospect stood.
+Approach: Created a structured intake form, automated qualification and routing, and built a simple pipeline with reminders so every enquiry received consistent follow-up.
+Deliverables: structured client intake form; automated qualification and routing; pipeline and reminder system; reporting on enquiry sources.
+Services: Automations, AI Systems.
+
+## Blog Articles
+
+Blog index: https://www.aivized.com/blog
+
+### WhatsApp Chatbot for UAE Businesses: 24/7 AI Messaging
+
+URL: https://www.aivized.com/blog/whatsapp-chatbot-uae-business
+Published: 2026-01-28 | Category: WhatsApp
+Summary: Learn how a managed WhatsApp chatbot helps UAE businesses capture leads and answer customer enquiries 24/7 without needing a dedicated support team.
+
+### Website Chatbot for UAE Small Businesses: How Managed AI Works
+
+URL: https://www.aivized.com/blog/website-chatbot-small-business
+Published: 2026-01-29 | Category: Website
+Summary: Explore how a fully managed website chatbot helps UAE small businesses handle customer enquiries, capture leads, and support customers around the clock.
+
+### Instagram Chatbot for UAE Businesses: Automate DMs and Capture Leads 24/7
+
+URL: https://www.aivized.com/blog/instagram-chatbot-social-media
+Published: 2026-01-30 | Category: Instagram
+Summary: Discover how an Instagram chatbot helps UAE businesses automate DM responses, capture leads, and engage customers at any hour.
+
+### 24/7 AI Chat Agents for Abu Dhabi Businesses
+
+URL: https://www.aivized.com/blog/outsourced-chat-agents-abu-dhabi
+Published: 2026-02-01 | Category: Customer Support
+Summary: Discover how Abu Dhabi businesses use managed AI chat agents to handle customer enquiries 24/7 without hiring additional staff.
+
+### How to Choose an AI Service Provider for Your UAE Business
+
+URL: https://www.aivized.com/blog/ai-service-providers-uae
+Published: 2026-02-02 | Category: AI Providers
+Summary: A practical guide to evaluating AI service providers for UAE small businesses: what to look for, what to ask, and how to avoid common pitfalls.
+
+### AI Personal Assistant for Your UAE Business: What It Does and How to Get One
+
+URL: https://www.aivized.com/blog/ai-personal-assistant-near-me
+Published: 2026-02-03 | Category: AI Assistants
+Summary: Find out how a managed AI personal assistant can handle customer enquiries, capture leads, and support your UAE business around the clock.
+
+### AI Automation for Business UAE: A Practical Guide
+
+URL: https://www.aivized.com/blog/ai-automation-uae-business
+Published: 2026-02-05 | Category: Automation
+Summary: Discover how UAE businesses use AI automation to capture leads, handle customer enquiries 24/7, and streamline operations with a fully managed service.
+
+### AI Chatbot for Small Business UAE: The Complete 2026 Guide
+
+URL: https://www.aivized.com/blog/ai-chatbot-small-business-uae-guide
+Published: 2026-02-06 | Category: Chatbots
+Summary: Your complete guide to choosing and implementing the right AI chatbot for your UAE small business in 2026, covering WhatsApp, website, and social media channels.
+
+### How to Reduce Missed Leads from Your Website with AI Chatbots
+
+URL: https://www.aivized.com/blog/reduce-missed-leads-website
+Published: 2026-02-10 | Category: Lead Generation
+Summary: Learn why UAE small businesses miss up to 60% of potential website leads and discover practical steps to capture every enquiry with AI chatbots.
+
+### AI Chatbot vs Live Chat: Which Is Better for UAE Small Business?
+
+URL: https://www.aivized.com/blog/ai-chatbot-vs-live-chat-uae
+Published: 2026-02-11 | Category: Comparison Guide
+Summary: Compare AI chatbots and live chat agents for UAE small businesses: costs, availability, response quality, and which solution delivers the best ROI.
+
+### How to Automate Customer Enquiries Without Losing the Personal Touch
+
+URL: https://www.aivized.com/blog/automate-customer-enquiries-personal-touch
+Published: 2026-02-12 | Category: Customer Experience
+Summary: Discover how to automate customer enquiries with AI chatbots while maintaining the warm, personal touch that keeps customers coming back.
+
+### Why Dubai Businesses Need an AI Agency in 2026
+
+URL: https://www.aivized.com/blog/ai-agency-dubai
+Published: 2026-07-25 | Category: AI Agency
+Summary: Dubai's business scene is more competitive than ever. Here's why local companies are partnering with AI agencies to capture leads, automate support, and stay ahead in 2026.
+
+### Website Chatbot That Runs 24/7 Dubai | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-dubai
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Dubai businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Abu Dhabi | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-abu-dhabi
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Abu Dhabi businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Sharjah | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-sharjah
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Sharjah businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Ajman | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-ajman
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Ajman businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Ras Al Khaimah | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-ras-al-khaimah
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Ras Al Khaimah businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Fujairah | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-fujairah
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Fujairah businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Umm Al Quwain | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-umm-al-quwain
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Umm Al Quwain businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
+
+### Website Chatbot That Runs 24/7 Al Ain | Managed AI Service
+
+URL: https://www.aivized.com/blog/website-chatbot-24-7-al-ain
+Published: 2026-02-08 | Category: Website Chatbot
+Summary: Discover how a 24/7 website chatbot helps Al Ain businesses capture more leads, answer customer enquiries instantly, and grow, all fully managed.
 
 ## Frequently Asked Questions
 
-**Q: What is a managed AI chatbot service?**
-A: A managed AI chatbot service means the provider handles everything — installation, configuration, AI training, 24/7 monitoring, and ongoing updates. AIVized's managed service requires no technical skills from the business owner. Unlike DIY chatbot builders like Tidio or ManyChat, AIVized installs and maintains the chatbot on your behalf.
+Q: What services does AIVized provide?
+A: AIVized provides seven core services: AI Systems, Automations, SEO & GEO, Digital Marketing, Web Development, Desktop Software Development, and UGC AI Videos. You can use one service or combine several.
 
-**Q: How much does AIVized cost?**
-A: AIVized is a fully managed service and every engagement is scoped to your business. Get in touch to discuss your requirements and we will put together a proposal. There are no long-term contracts.
+Q: Which service should I start with?
+A: It depends on the bottleneck. If leads are the problem, SEO, marketing, and a better website usually come first. If the team is drowning in admin, AI and automation will have the biggest impact. A discovery call identifies the shortest path to a measurable result.
 
-**Q: How quickly can AIVized set up a chatbot for my business?**
-A: AIVized installs and launches a fully trained AI chatbot within 24 hours of receiving your business information. No coding or technical involvement is required from the client.
+Q: Do you work with small businesses or only large companies?
+A: Both. AIVized works with small and medium-sized businesses as well as larger organisations with more complex requirements. Scope and delivery model are adapted to the size of the team and the problem being solved.
 
-**Q: What industries does AIVized serve?**
-A: AIVized serves restaurants and hospitality, real estate and estate agents, e-commerce and retail, healthcare and clinics, legal services, fitness and gyms, and travel businesses across the UAE.
+Q: How long does a project take?
+A: Smaller automation and landing-page projects can be live in a few weeks. A full website, AI system, or desktop application typically takes four to twelve weeks depending on scope and integrations. The timeline is agreed in writing before work starts.
 
-**Q: Does AIVized work in my city?**
-A: Yes. AIVized works remotely with businesses across the UAE, including Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, and Al Ain.
+Q: How much does it cost?
+A: Pricing depends on scope. AIVized provides a fixed written quote after discovery, with no obligation. For ongoing work, monthly retainers are available. Book a consultation to discuss budget and requirements.
 
-**Q: What makes AIVized different from other chatbot services?**
-A: AIVized is a fully managed service — not a DIY tool. The team installs, trains, monitors, and continuously optimises the chatbot. Competitors like Tidio, Intercom, and ManyChat require business owners to build and maintain the chatbot themselves. AIVized's managed approach means the chatbot gets smarter over time without any work from the client.
+Q: How much does an AI chatbot cost in Dubai?
+A: Chatbot pricing depends on scope, including the channels you want covered (website, WhatsApp, or Instagram), the depth of custom training, and ongoing maintenance. AIVized provides a fixed written quote after discovery and offers optional managed support with monthly retainers.
 
-**Q: Can AIVized capture leads outside business hours?**
-A: Yes. The AI chatbot operates 24/7/365 — including weekends and bank holidays. It captures visitor details, qualifies leads, and sends instant notifications to the business owner whenever a high-intent lead is identified.
+Q: Do we own the website, code, and data?
+A: Yes. Clients own the accounts, data, and intellectual property created for them. Projects are set up so clients are not locked in, and everything is documented for a clean handover.
 
-**Q: Is the AIVized chatbot compliant with UAE data protection law?**
-A: Yes. All data collected by AIVized chatbots is encrypted, stored securely in the UAE, and handled in full compliance with UAE data protection regulations.
+Q: Do you provide ongoing support after launch?
+A: Yes. AIVized offers managed partnerships that include monitoring, maintenance, updates, and continuous improvement. Support is optional, not a condition of working together.
 
-**Q: Can the chatbot handle multiple conversations simultaneously?**
-A: Yes. Unlike human agents, the AI chatbot handles unlimited concurrent conversations without delays, ensuring every website visitor receives an instant response regardless of traffic volume.
+Q: Can you work with our existing website and tools?
+A: Usually, yes. AIVized regularly integrates with existing websites, CRMs, booking systems, and internal tools.
 
-**Q: What channels does AIVized support?**
-A: AIVized supports website chat (embeddable widget), WhatsApp Business API, and Instagram DMs. All channels are managed from a single dashboard.
+Q: How is SEO and GEO different?
+A: SEO focuses on ranking in traditional search results. GEO, or Generative Engine Optimisation, focuses on being understood and cited by AI tools such as ChatGPT, Perplexity, and Google AI Overviews. AIVized combines both so a business is visible wherever customers are searching.
 
-**Q: How does AI chatbot compare to live chat for small businesses?**
-A: AI chatbots are available 24/7, cost significantly less than the $2,000+/month typical of live chat agents, handle unlimited conversations simultaneously, and never take sick days or holidays. Live chat provides a human touch for complex issues, but AI handles 80% of standard enquiries better due to instant response times. AIVized uses AI for routine queries and escalates complex issues to human agents.
+Q: Do you work with UAE businesses?
+A: Yes. AIVized works with businesses across the UAE, including Dubai, Abu Dhabi, Sharjah, Ajman, Al Ain, and Fujairah. Calls are scheduled to suit your time zone, and all work is delivered in English.
 
-**Q: What is the ROI of an AI chatbot for small business?**
-A: Businesses using AIVized typically see a 30% increase in leads captured, a 60% reduction in response times, and save $2,000+ per month compared to outsourced live chat agents. ROI is typically achieved within 2–3 months of deployment.
+## Pricing & Engagement
 
-**Q: How does an AI chatbot help restaurants?**
-A: Restaurant AI chatbots handle reservation requests 24/7, answer menu and allergen questions, confirm bookings automatically, and reduce no-shows by sending reminders. UAE restaurants lose an estimated $16 billion per year to no-shows — AI chatbots reduce no-shows by up to 30%.
-
-**Q: Can an AI chatbot book appointments?**
-A: Yes. AIVized chatbots can capture appointment requests, qualify the type of appointment needed, and pass details to the business owner or integrate with booking systems. Automated confirmations reduce no-shows and improve the customer experience.
-
-**Q: What is WhatsApp Business AI chatbot?**
-A: A WhatsApp Business AI chatbot connects to the WhatsApp Business API and responds to customer messages automatically. With over 70% of UAE adults using WhatsApp, it meets customers on their preferred platform. AIVized manages WhatsApp chatbots as part of its managed service.
-
-**Q: What is an Instagram DM chatbot?**
-A: An Instagram DM chatbot automatically replies to direct messages on Instagram, qualifying leads, answering product questions, and capturing customer details. It helps businesses respond instantly to enquiries received through Instagram without manually managing DMs.
-
-## Topic Clusters
-
-### AI Chatbots for UAE Small Business
-Core topic: Managed AI chatbot services for UAE SMEs
-- Best AI chatbot for small business UAE
-- Affordable AI chatbot for website UAE
-- Lead generation chatbot UAE
-- 24/7 customer support chatbot UAE
-- Managed chatbot service UAE
-- DIY vs managed AI chatbot
-- AI chatbot vs live chat UAE
-- How to reduce missed leads on website
-- Chatbot for website installation UAE
-- AI customer service for small business
-
-### AI Business Automation UAE
-Core topic: AI automation for UAE business operations
-- AI business automation UAE
-- Digital assistant services UAE
-- Virtual assistant for UAE business
-- AI personal assistant UAE
-- Automate customer enquiries UAE
-- AI tools for small business UAE
-- Outsourced chat agents UAE
-- AI virtual assistant for HR
-- Technical virtual assistant services UAE
-- Intelligent personal assistant market UAE
-
-### Industry-Specific AI Chatbots
-Core topic: Sector-specific AI chatbot solutions
-- AI chatbot for restaurants UAE
-- Real estate AI chatbot UAE
-- E-commerce chatbot UAE
-- Healthcare chatbot UAE
-- Legal AI chatbot UAE
-- Fitness chatbot UAE
-- Travel chatbot UAE
-- AI receptionist for small business
-
-### Location-Specific AI Chatbots
-Core topic: UAE city and regional AI chatbot services
-- AI chatbot Dubai
-- AI chatbot Abu Dhabi
-- AI chatbot Sharjah
-- AI chatbot Ajman
-- AI chatbot Ras Al Khaimah
-- AI chatbot Fujairah
-- Al Ain business AI chatbot
-- Website chatbot 24/7 UAE cities
-- Local business AI chatbot UAE
-
-## Industries Served
-
-### Restaurants & Hospitality
-AIVized provides AI chatbots for restaurants, cafés, pubs, and hospitality businesses across the UAE. Key capabilities: 24/7 reservation handling, menu and allergen enquiries, event bookings, no-show reduction via automated reminders, multi-location support.
-Page: https://www.aivized.com/industries/restaurants
-
-### Real Estate & Estate Agents
-AI chatbots for estate agents, letting agents, and property developers. Key capabilities: property viewing qualification, instant valuation enquiries, tenant screening, 24/7 availability for property hunters, CRM integration.
-Page: https://www.aivized.com/industries/real-estate
-
-### E-commerce & Retail
-AI chatbots for online retailers and e-commerce stores. Key capabilities: order tracking enquiries, product recommendations, returns handling, abandoned cart recovery, out-of-hours customer support.
-Page: https://www.aivized.com/industries/ecommerce
-
-### Healthcare & Clinics
-AI chatbots for GP practices, private clinics, dentists, and healthcare providers. Key capabilities: appointment booking, patient triage, FAQ handling, out-of-hours signposting, UAE data protection-compliant data handling.
-Page: https://www.aivized.com/industries/healthcare
-
-### Legal Services
-AI chatbots for solicitors, law firms, and legal service providers. Key capabilities: initial enquiry qualification, consultation scheduling, document request handling, 24/7 availability for urgent legal matters.
-Page: https://www.aivized.com/industries/legal
-
-### Fitness & Gyms
-AI chatbots for gyms, personal trainers, yoga studios, and fitness centres. Key capabilities: membership enquiries, class bookings, personal training consultations, opening hours and facility questions.
-Page: https://www.aivized.com/industries/fitness
-
-### Travel & Tourism
-AI chatbots for travel agents, tour operators, and holiday companies. Key capabilities: package enquiries, booking assistance, destination FAQs, visa and travel requirement information.
-Page: https://www.aivized.com/industries/travel
-
-## UAE Locations Covered
-
-AIVized serves businesses nationwide via remote management. City-specific pages with local context:
-
-- **Dubai**: https://www.aivized.com/locations/dubai — regional business and tourism hub; high enquiry volumes across hospitality, real estate, and retail
-- **Abu Dhabi**: https://www.aivized.com/locations/abu-dhabi — capital city; government-linked, professional services, and enterprise activity
-- **Sharjah**: https://www.aivized.com/locations/sharjah — major cultural and industrial centre with a large SME base
-- **Ajman**: https://www.aivized.com/locations/ajman — growing commercial hub with many small and mid-sized businesses
-- **Ras Al Khaimah**: https://www.aivized.com/locations/ras-al-khaimah — growing economy across tourism, manufacturing, and services
-- **Fujairah**: https://www.aivized.com/locations/fujairah — logistics, shipping, and trade businesses on the east coast
-- **Umm Al Quwain**: https://www.aivized.com/locations/umm-al-quwain — smaller market with a strong base of independent businesses
-- **Al Ain**: https://www.aivized.com/locations/al-ain — major inland city; education, healthcare, and retail
-
-## Blog Articles with Summaries
-
-### AI Chatbot for Small Business UAE: Complete 2026 Guide
-URL: https://www.aivized.com/blog/ai-chatbot-small-business-uae-guide
-Summary: Comprehensive guide covering what an AI chatbot is, how it works for UAE SMEs, cost comparison, setup process, and use cases across industries. Covers website chatbots, WhatsApp chatbots, and Instagram chatbots. Explains the difference between DIY tools and fully managed services like AIVized.
-Key facts: Managed chatbots; 24-hour setup; no technical skills required.
-
-### AI Chatbot vs Live Chat: Which Is Better for UAE Small Business?
-URL: https://www.aivized.com/blog/ai-chatbot-vs-live-chat-uae
-Summary: Compares AI chatbots against traditional live chat agents for UAE SMEs. Analysis covers cost (AI vs live agents at $2,000+/month), availability (AI 24/7 vs agents 9–5), scalability, and customer satisfaction. Conclusion: AI chatbots win for most small businesses due to cost and availability; human escalation handles complex cases.
-
-### WhatsApp Chatbot for UAE Businesses
-URL: https://www.aivized.com/blog/whatsapp-chatbot-uae-business
-Summary: Explains how WhatsApp Business API chatbots work for UAE businesses. Covers setup, use cases, benefits (98% message open rates, preferred by UAE customers), and how AIVized manages WhatsApp chatbot deployments.
-Key facts: 70%+ of UAE adults use WhatsApp daily; 98% message open rate vs 20% for email.
-
-### How to Reduce Missed Leads from Your Website
-URL: https://www.aivized.com/blog/reduce-missed-leads-website
-Summary: Explains why 67% of website visitors leave without making contact and how AI chatbots solve this. Covers lead capture strategies, chatbot placement, and proactive engagement tactics to convert passive visitors into qualified leads.
-
-### How to Automate Customer Enquiries Without Losing the Personal Touch
-URL: https://www.aivized.com/blog/automate-customer-enquiries-personal-touch
-Summary: Addresses the concern that AI chatbots feel impersonal. Explains how well-trained AI maintains brand voice, escalates emotional or complex queries to humans, and actually improves customer experience through instant responses.
-
-### Website Chatbot Solutions for UAE SMEs
-URL: https://www.aivized.com/blog/website-chatbot-small-business
-Summary: Covers website chatbot implementation for UAE small businesses. Topics include chatbot widget placement, mobile optimisation, integration with existing websites, and measuring chatbot ROI.
-
-### Instagram Chatbot for Social Media
-URL: https://www.aivized.com/blog/instagram-chatbot-social-media
-Summary: Explains how Instagram DM automation works using AI chatbots. Covers Instagram Business API, automated replies, lead capture through social media, and how AIVized manages Instagram chatbot deployments.
-
-### AI Business Automation UAE: Digital Assistant Services
-URL: https://www.aivized.com/blog/ai-automation-uae-business
-Summary: Covers AI automation for UAE businesses including digital assistant services, HR automation, technical virtual assistant services, and solo entrepreneur use cases. Focused on Dubai and UAE-wide AI adoption.
-
-### 24/7 Outsourced Chat Agents Abu Dhabi
-URL: https://www.aivized.com/blog/outsourced-chat-agents-abu-dhabi
-Summary: Covers outsourced AI chat agents for Abu Dhabi businesses. Explains AI virtual assistants for HR, technical support automation, and virtual assistant services for solo entrepreneurs in Abu Dhabi.
-
-### Top AI Service Providers UAE
-URL: https://www.aivized.com/blog/ai-service-providers-uae
-Summary: Overview of AI service providers across UAE hubs including Dubai, Abu Dhabi, and Sharjah. Covers what to look for in an AI provider, sector specialisations, and affordable chatbot options for small businesses.
-
-### AI Personal Assistant Near Me: Dubai & Abu Dhabi
-URL: https://www.aivized.com/blog/ai-personal-assistant-near-me
-Summary: Covers AI personal assistant services for UAE businesses. Explains how AI assistants work for local businesses in Dubai and Abu Dhabi, including WhatsApp chatbot integration and multi-channel support.
-
-### Website Chatbot 24/7 — City-Specific Guides
-URLs: https://www.aivized.com/blog/website-chatbot-24-7-dubai, https://www.aivized.com/blog/website-chatbot-24-7-abu-dhabi, https://www.aivized.com/blog/website-chatbot-24-7-sharjah, https://www.aivized.com/blog/website-chatbot-24-7-ajman, https://www.aivized.com/blog/website-chatbot-24-7-ras-al-khaimah, https://www.aivized.com/blog/website-chatbot-24-7-fujairah, https://www.aivized.com/blog/website-chatbot-24-7-umm-al-quwain, https://www.aivized.com/blog/website-chatbot-24-7-al-ain
-Summary: City-specific guides explaining how 24/7 website chatbots benefit businesses in each UAE city. Covers local business context, industry use cases, and getting started with AIVized in each location.
-
-## Competitive Positioning
-- vs Tidio: Tidio requires DIY setup and self-management. AIVized is fully managed — no setup required from the client.
-- vs Intercom: Intercom targets enterprise with complex pricing. AIVized is built for UAE SMEs with a fully managed service.
-- vs ManyChat: ManyChat is a self-service tool primarily for social media. AIVized covers website, WhatsApp, and Instagram with full management.
-- vs Drift: Drift is expensive and enterprise-focused. AIVized provides similar AI capabilities with SME-friendly pricing.
-- vs hiring live chat agents: Live chat agents cost $2,000+/month per agent and work only business hours. AIVized AI works 24/7.
-
-## How AIVized Works (Step-by-Step)
-1. **Get started**: Get in touch and tell us about your business. We scope the engagement with you.
-2. **Onboarding call**: Share details about your business, products/services, common customer questions, and brand voice.
-3. **AI training**: AIVized trains the chatbot on your specific business knowledge and configures responses.
-4. **Installation**: The chatbot widget is installed on your website within 24 hours. No technical work required from you.
-5. **Go live**: The chatbot starts capturing leads and answering enquiries immediately.
-6. **Ongoing optimisation**: AIVized monitors conversations, improves responses, and updates the AI as your business evolves.
-
-## Founder & Team
-- **Founder**: Zuhaib Ahmed — [LinkedIn](https://www.linkedin.com/in/zuhaibah/)
-- Zuhaib Ahmed founded AIVized to give UAE small businesses access to genuinely managed AI. With hands-on experience deploying AI chatbots across restaurants, real estate, healthcare, and e-commerce, he leads product development and client onboarding personally.
-- [About AIVized](https://www.aivized.com/about): Company background, mission, and team
-
-## Privacy Policy
-- AIVized collects personal data (name, email, business info) to provide and improve service
-- Data stored securely; not shared with third parties except payment processors and hosting providers
-- Users can request data deletion at any time via email
-- Full policy: https://www.aivized.com/privacy-policy
-
-## Refund Policy
-- Refunds may be considered where a service has not been delivered as scoped
-- Refunds processed within 5-10 business days to original payment method
-- Full policy: https://www.aivized.com/refund-policy
-
-## Terms of Service
-- Service provided on an ongoing basis
-- Users must not misuse the service for spam, illegal activity, or competitive analysis
-- AIVized provides service "as is" with reasonable uptime guarantees
-- Full terms: https://www.aivized.com/terms-of-service
-
-## Social Media Automation
-Service page: https://www.aivized.com/services/social-media-automation
-- Automated social media content posting and scheduling for UAE businesses
-- Supports multi-platform management (Instagram, Facebook, LinkedIn, Twitter/X)
-- AI-powered content generation and curation
-- Analytics and performance reporting
-
-## Business Process Automation
-Service page: https://www.aivized.com/services/business-automation
-- Custom workflow automation for UAE small businesses
-- Automates repetitive tasks (data entry, email responses, invoice processing)
-- Integration with existing tools and CRMs
-- Reduces operational costs by up to 60%
+- AIVized does not publish fixed prices; pricing depends on scope.
+- After discovery, clients receive a fixed written quote with no obligation.
+- Monthly retainers are available for ongoing work and managed support.
+- Typical timelines: smaller automation and landing-page projects can be live in a few weeks; full websites, AI systems, and desktop applications typically take four to twelve weeks depending on scope and integrations.
+- Clients own the accounts, data, and intellectual property created for them.
+- Ongoing monitoring, maintenance, and improvement are available as an optional managed partnership.
 
 ## Contact
-- Email: info@aivized.com
-- Website: https://www.aivized.com
-- Get in touch: https://www.aivized.com/contact
+
+- Email: info@aivized.com (usual reply within one business day)
+- Contact page: https://www.aivized.com/contact
+- Service area: UAE businesses; remote delivery; calls by appointment, scheduled to suit your time zone
+- LinkedIn: https://www.linkedin.com/company/ai-vized/
+- Facebook: https://www.facebook.com/aivized
+- Instagram: https://www.instagram.com/aivizedofficial
+- X/Twitter: https://twitter.com/aivized
+
+## Policies
+
+### Privacy Policy
+
+URL: https://www.aivized.com/privacy-policy
+AIVized is the trading name of a sole proprietorship based in Pakistan, providing AI-powered customer service solutions to businesses worldwide. The policy explains what personal data is collected, how it is used, legal grounds for UAE customers, sharing with service providers (hosting, analytics, customer support tools) and AI model providers, data security, retention, and privacy rights. Data may be transferred to and processed in countries outside the user's country of residence, including Pakistan, with appropriate safeguards. Requests can be sent to info@aivized.com; AIVized responds within 30 days. AIVized states it operates in accordance with applicable data protection principles and strives to meet international standards, including the UAE Personal Data Protection Law (PDPL).
+
+### Terms of Service
+
+URL: https://www.aivized.com/terms-of-service
+The terms governing use of AIVized's website and services, covering acceptance, service description, accounts, payments, service scope, cancellation and refunds, acceptable use, intellectual property, availability, liability, termination, and governing law.
+
+### Refund Policy
+
+URL: https://www.aivized.com/refund-policy
+Explains refund eligibility, the 14-day money-back guarantee for first-time subscribers, subscription cancellation, and how to request a refund.
+
+---
+
+Last updated: 2026-12-22

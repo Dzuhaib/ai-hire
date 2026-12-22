@@ -1,27 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { services } from "@/data/servicesData";
+import { industries } from "@/data/industryData";
+import { uaeLocations } from "@/data/locationData";
+import { blogPosts, cityBlogEntries } from "@/data/blogData";
 
 const LLMS_FULL_PATH = path.join(process.cwd(), "public", "llms-full.txt");
 const LLMS_PATH = path.join(process.cwd(), "public", "llms.txt");
 
 const pageSections: Record<string, string | undefined> = {
   "/": undefined,
-  "/about": "## Founder & Team",
-  "/industries": "## Industries Served",
-  "/industries/restaurants": "### Restaurants & Hospitality",
-  "/industries/real-estate": "### Real Estate & Estate Agents",
-  "/industries/ecommerce": "### E-commerce & Retail",
-  "/industries/healthcare": "### Healthcare & Clinics",
-  "/industries/legal": "### Legal Services",
-  "/industries/fitness": "### Fitness & Gyms",
-  "/industries/travel": "### Travel & Tourism",
-  "/locations": "## UAE Locations Covered",
-  "/privacy-policy": "## Privacy Policy",
-  "/refund-policy": "## Refund Policy",
-  "/terms-of-service": "## Terms of Service",
-  "/services/social-media-automation": "## Social Media Automation",
-  "/services/business-automation": "## Business Process Automation",
+  "/about": "## About AIVized",
+  "/services": "## Services",
+  "/industries": "## Industries",
+  "/locations": "## Locations",
+  "/case-studies": "## Example Engagements",
+  "/blog": "## Blog Articles",
+  "/contact": "## Contact",
+  "/privacy-policy": "### Privacy Policy",
+  "/terms-of-service": "### Terms of Service",
+  "/refund-policy": "### Refund Policy",
+  "/services/business-automation": "## Additional Service Pages",
+  "/services/social-media-automation": "## Additional Service Pages",
+  ...Object.fromEntries(services.map((service) => [`/services/${service.slug}`, `### ${service.title}`])),
+  ...Object.fromEntries(
+    Object.values(industries).map((industry) => [`/industries/${industry.slug}`, `### ${industry.industry}`])
+  ),
+  ...Object.fromEntries(uaeLocations.map((location) => [`/locations/${location.slug}`, `### ${location.city}`])),
+  ...Object.fromEntries(blogPosts.map((post) => [`/blog/${post.slug}`, `### ${post.title}`])),
+  ...Object.fromEntries(cityBlogEntries.map((post) => [`/blog/${post.slug}`, `### ${post.title}`])),
 };
 
 function extractSection(content: string, heading: string): string {
@@ -54,12 +62,12 @@ function extractSection(content: string, heading: string): string {
 }
 
 function withMarkdownHeaders(body: string): Headers {
-  const tokenCount = Math.round(body.length / 4)
+  const tokenCount = Math.round(body.length / 4);
   return new Headers({
     "Content-Type": "text/markdown; charset=utf-8",
     "Vary": "Accept",
     "x-markdown-tokens": String(tokenCount),
-  })
+  });
 }
 
 export async function GET(request: NextRequest) {
@@ -68,12 +76,8 @@ export async function GET(request: NextRequest) {
   try {
     const fullContent = fs.readFileSync(LLMS_FULL_PATH, "utf-8");
 
-    if (requestPath === "/" || !pageSections[requestPath]) {
-      return new NextResponse(fullContent, { headers: withMarkdownHeaders(fullContent) });
-    }
-
     const heading = pageSections[requestPath];
-    if (!heading) {
+    if (requestPath === "/" || !heading) {
       return new NextResponse(fullContent, { headers: withMarkdownHeaders(fullContent) });
     }
 
@@ -84,7 +88,12 @@ export async function GET(request: NextRequest) {
 
     return new NextResponse(sectionContent, { headers: withMarkdownHeaders(sectionContent) });
   } catch {
-    const fallback = "# AIVized\n\nManaged AI chatbot service for UAE small businesses."
-    return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
+    try {
+      const fallback = fs.readFileSync(LLMS_PATH, "utf-8");
+      return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
+    } catch {
+      const fallback = "# AIVized\n\nAI, automation, and digital growth services for UAE businesses.";
+      return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
+    }
   }
 }
