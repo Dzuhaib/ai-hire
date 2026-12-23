@@ -65,7 +65,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-AE" className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
-        <meta name="p:domain_verify" content="3b617897f45710d0ecde71eda9c56ca0" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
