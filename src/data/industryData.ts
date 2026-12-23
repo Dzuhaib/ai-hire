@@ -16,9 +16,9 @@ export interface IndustryData {
 }
 
 const defaultStats = [
-  { value: "6", label: "Connected services" },
+    { value: "7", label: "Connected services" },
   { value: "1", label: "Accountable partner" },
-  { value: "UAE", label: "Local delivery team" },
+    { value: "Remote", label: "Delivery team" },
   { value: "Ongoing", label: "Support & improvement" },
 ];
 
@@ -64,7 +64,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps restaurants, cafés, and hospitality groups connect AI systems, automations, SEO & GEO, digital marketing, web development, and desktop software into one practical growth roadmap.",
     description:
       "AI systems, workflow automation, search visibility, marketing, websites, and custom software for restaurants, cafés, and hospitality businesses across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Restaurants UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Restaurants UAE",
     metaDescription:
       "AIVized helps UAE restaurants with AI systems, automations, SEO & GEO, digital marketing, web development, and custom software. One connected partner for reservations, operations, and growth.",
     problems: [
@@ -141,7 +141,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps estate agents, developers, and property managers connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software around the way property deals actually move.",
     description:
       "AI systems, lead automation, SEO & GEO, marketing, websites, and custom software for estate agents, developers, and property businesses across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Real Estate UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Real Estate UAE",
     metaDescription:
       "AIVized helps UAE property businesses with AI lead qualification, workflow automations, SEO & GEO, digital marketing, web development, and custom software. One connected growth partner.",
     problems: [
@@ -218,7 +218,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps online retailers and DTC brands connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software to turn more visitors into repeat customers.",
     description:
       "AI systems, support and order automations, SEO & GEO, performance marketing, e-commerce development, and custom software for online retailers across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for E-Commerce UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for E-Commerce UAE",
     metaDescription:
       "AIVized helps UAE e-commerce brands with AI product assistants, order automations, SEO & GEO, digital marketing, web development, and custom software. One connected growth partner.",
     problems: [
@@ -295,7 +295,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps clinics, dental practices, and healthcare groups connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software while keeping patient communication safe and clear.",
     description:
       "AI systems, patient enquiry automation, SEO & GEO, healthcare marketing, websites, and custom software for clinics and healthcare businesses across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Healthcare UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Healthcare UAE",
     metaDescription:
       "AIVized helps UAE healthcare providers with patient enquiry AI, appointment automations, SEO & GEO, digital marketing, web development, and custom software. Administrative support only.",
     problems: [
@@ -372,7 +372,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps law firms connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software so client intake, visibility, and case administration work together.",
     description:
       "AI intake systems, workflow automations, SEO & GEO, legal marketing, websites, and custom software for law firms and legal practices across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Law Firms UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Law Firms UAE",
     metaDescription:
       "AIVized helps UAE law firms with AI client intake, workflow automations, SEO & GEO, digital marketing, web development, and custom software. Clear AI safeguards, no legal advice.",
     problems: [
@@ -449,7 +449,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps gyms, studios, and personal training businesses connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software to grow memberships and reduce admin.",
     description:
       "AI membership assistants, booking automations, SEO & GEO, fitness marketing, websites, and custom software for gyms, studios, and fitness businesses across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Gyms & Fitness UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Gyms & Fitness UAE",
     metaDescription:
       "AIVized helps UAE gyms and studios with AI membership support, booking automations, SEO & GEO, digital marketing, web development, and custom software. One connected growth partner.",
     problems: [
@@ -526,7 +526,7 @@ export const industries: Record<string, IndustryData> = {
       "AIVized helps travel agencies and tour operators connect AI systems, automations, SEO & GEO, digital marketing, web development, and custom software to capture enquiries and run bookings more smoothly.",
     description:
       "AI travel assistants, booking automations, SEO & GEO, travel marketing, websites, and custom software for agencies and tour operators across the UAE.",
-    metaTitle: "AI, Automation & Digital Growth for Travel UAE | AIVized",
+    metaTitle: "AI, Automation & Digital Growth for Travel UAE",
     metaDescription:
       "AIVized helps UAE travel businesses with AI enquiry handling, booking automations, SEO & GEO, digital marketing, web development, and custom software. One connected growth partner.",
     problems: [

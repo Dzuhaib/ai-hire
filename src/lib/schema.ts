@@ -71,7 +71,7 @@ export const organizationSchema = {
     "https://www.linkedin.com/company/ai-vized/",
     "https://twitter.com/aivized",
     "https://www.facebook.com/aivized",
-    "https://www.instagram.com/aivized",
+    "https://www.instagram.com/aivizedofficial/",
   ],
   "founder": { "@id": FOUNDER_ID },
   "knowsAbout": [...SERVICE_NAMES],
@@ -205,7 +205,9 @@ export function serviceSchema(opts: {
 }
 
 /**
- * LocalBusiness / ProfessionalService for a city page.
+ * Service area schema for a city page. AIVized is a remote-first service
+ * business, so we do not claim a local street address, geo coordinates or
+ * 24/7 opening hours.
  */
 export function localBusinessSchema(opts: {
   name: string;
@@ -213,38 +215,30 @@ export function localBusinessSchema(opts: {
   url: string;
   city: string;
   region: string;
-  lat: number;
-  lng: number;
+  lat?: number;
+  lng?: number;
   type?: "LocalBusiness" | "ProfessionalService";
 }) {
   return {
-    "@type": opts.type ?? "LocalBusiness",
-    "@id": `${opts.url}#localbusiness`,
+    "@type": "Service",
+    "@id": `${opts.url}#service`,
     "name": opts.name,
     "description": opts.description,
     "url": opts.url,
-    "email": "info@aivized.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": opts.city,
-      "addressRegion": opts.region,
-      "addressCountry": "AE",
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": opts.lat,
-      "longitude": opts.lng,
-    },
-    "areaServed": { "@type": "City", "name": opts.city },
-    "priceRange": "Custom",
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "00:00",
-        "closes": "23:59",
+    "serviceType": opts.name,
+    "provider": { "@id": ORG_ID },
+    "areaServed": {
+      "@type": "City",
+      "name": opts.city,
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": opts.region,
+        "containedInPlace": { "@type": "Country", "name": "United Arab Emirates" },
       },
-    ],
-    "parentOrganization": { "@id": ORG_ID },
+    },
+    "availableChannel": {
+      "@type": "ServiceChannel",
+      "serviceUrl": opts.url,
+    },
   };
 }

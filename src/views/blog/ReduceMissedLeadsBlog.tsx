@@ -99,7 +99,7 @@ const ReduceMissedLeadsBlog = () => {
               Consider these common scenarios:
             </p>
             <ul>
-              <li>A potential customer visits your <Link href="/industries/restaurant" className="text-primary hover:underline">restaurant</Link> website at 9pm to ask about group booking availability. Your phone line is closed. They book elsewhere.</li>
+              <li>A potential customer visits your <Link href="/industries/restaurants" className="text-primary hover:underline">restaurant</Link> website at 9pm to ask about group booking availability. Your phone line is closed. They book elsewhere.</li>
               <li>A homeowner browses your <Link href="/industries/real-estate" className="text-primary hover:underline">estate agency</Link> site on a Sunday afternoon, wondering about a property. No one responds until Monday. They've already contacted three other agents.</li>
               <li>A shopper finds your <Link href="/industries/ecommerce" className="text-primary hover:underline">e-commerce store</Link> but has a question about sizing. They can't find the answer quickly, so they abandon their basket.</li>
             </ul>

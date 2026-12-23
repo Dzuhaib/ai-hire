@@ -20,6 +20,7 @@ const ServiceLocationPage = ({ service, city }: ServiceLocationPageProps) => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
         <div className="container-narrow relative z-10">
@@ -203,6 +204,7 @@ const ServiceLocationPage = ({ service, city }: ServiceLocationPageProps) => {
 
       <FinalCTASection />
 
+      </main>
       <Footer />
     </div>
   );

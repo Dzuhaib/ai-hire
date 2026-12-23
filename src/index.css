@@ -24,7 +24,7 @@
     --secondary-foreground: 215 22% 12%;
 
     --muted: 0 0% 100%;
-    --muted-foreground: 215 8% 50%;
+    --muted-foreground: 215 12% 36%;
 
     /* Forest sage — natural, trustworthy */
     --accent: 158 36% 30%;
@@ -74,6 +74,21 @@
     scroll-behavior: smooth;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   ::selection {
     background: hsl(var(--primary) / 0.18);
   }
@@ -84,13 +99,13 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: var(--font-manrope), system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.65;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', ui-serif, Georgia, serif;
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.01em;
@@ -225,36 +240,4 @@
   .bg-noise {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   }
-}
-
-/* ── Clerk overrides ── */
-.cl-card,
-.cl-rootBox .cl-card,
-.cl-signIn-root .cl-card,
-.cl-signUp-root .cl-card,
-.cl-rootBox,
-.cl-signIn-root,
-.cl-signUp-root {
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  border: none !important;
-}
-
-[class^="cl-"] {
-  box-shadow: none !important;
-}
-
-.cl-formButtonPrimary {
-  box-shadow: 0 4px 14px -4px hsl(16 60% 46% / 0.30) !important;
-}
-
-.cl-internal-b3fm6y,
-.cl-headerTitle,
-.cl-headerSubtitle,
-.cl-footer,
-.cl-footerAction,
-.cl-footer__action,
-.cl-logoBox {
-  display: none !important;
 }

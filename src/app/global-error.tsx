@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function GlobalError({
   error,
@@ -10,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-
+    console.error("Global application error:", error);
   }, [error]);
 
   return (
@@ -29,12 +30,12 @@ export default function GlobalError({
               >
                 Try again
               </button>
-              <a
+              <Link
                 href="/"
                 className="px-6 py-3 rounded-full border border-border text-foreground font-medium hover:bg-secondary transition-colors"
               >
                 Go home
-              </a>
+              </Link>
             </div>
           </div>
         </div>

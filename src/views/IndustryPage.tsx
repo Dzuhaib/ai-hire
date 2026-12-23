@@ -21,14 +21,13 @@ import { FinalCTASection } from "@/components/FinalCTASection";
 import { ConnectedStackVisual, IndustryVisual } from "@/components/visuals/LandingVisuals";
 import { industryVisualVariant } from "@/lib/visualVariants";
 
-import NotFound from "./NotFound";
-
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Bot, Workflow, Search, Megaphone, Code2, MonitorSmartphone,
 };
 
 const IndustryPage = () => {
-  const { industry: industrySlug } = useParams();
+  const { industry: rawIndustry } = useParams();
+  const industrySlug = typeof rawIndustry === "string" ? rawIndustry : undefined;
   const industry = industrySlug ? getIndustryBySlug(industrySlug) : undefined;
   const industryCities = useMemo(() => industrySlug ? getCitiesForIndustry(industrySlug) : [], [industrySlug]);
 
@@ -37,7 +36,7 @@ const IndustryPage = () => {
   }, [industrySlug]);
 
   if (!industry || !industrySlug) {
-    return <NotFound />;
+    return null;
   }
 
   const scrollToSection = (id: string) => {
@@ -49,6 +48,7 @@ const IndustryPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -504,6 +504,7 @@ const IndustryPage = () => {
         <FinalCTASection />
       </div>
 
+      </main>
       <Footer />
     </div>
   );

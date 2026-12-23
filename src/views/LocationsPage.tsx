@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { MapPin, ArrowRight, Users, Clock, Shield } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -10,19 +10,16 @@ import { FinalCTASection } from "@/components/FinalCTASection";
 import { LocationHubVisual, LocationVisual } from "@/components/visuals/LandingVisuals";
 
 import { uaeLocations } from "@/data/locationData";
-import { LocationCardsSkeleton } from "@/components/skeletons/SectionSkeletons";
 
 const LocationsPage = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    setIsLoading(false);
   }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -90,9 +87,6 @@ const LocationsPage = () => {
             </h2>
           </motion.div>
 
-          {isLoading ? (
-            <LocationCardsSkeleton count={uaeLocations.length} />
-          ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {uaeLocations.map((location, idx) => (
               <motion.div
@@ -140,12 +134,12 @@ const LocationsPage = () => {
               </motion.div>
             ))}
           </div>
-          )}
         </div>
       </section>
 
       <FinalCTASection />
 
+      </main>
       <Footer />
     </div>
   );

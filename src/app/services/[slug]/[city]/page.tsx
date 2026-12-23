@@ -4,7 +4,9 @@ import { services } from "@/data/servicesData";
 import { uaeLocations } from "@/data/locationData";
 import ServiceLocationPage from "@/views/services/ServiceLocationPage";
 import { ORG_ID, SITE_URL, breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/schema";
-import NotFound from "../../../not-found";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 interface ServiceLocationPageProps {
   params: Promise<{ slug: string; city: string }>;
@@ -24,9 +26,7 @@ export async function generateMetadata({ params }: ServiceLocationPageProps): Pr
   const { slug, city: citySlug } = await params;
   const service = services.find((item) => item.slug === slug);
   const location = uaeLocations.find((item) => item.slug === citySlug);
-  if (!service || !location) {
-    return { title: "Service Not Found" };
-  }
+  if (!service || !location) notFound();
   const title = `${service.title} for ${location.city} Businesses | AI & Automation`;
   const description = `${service.description} We deliver ${service.title.toLowerCase()} for ${location.city} businesses across the UAE, with a managed approach and written scope before work starts.`;
   const url = `${SITE_URL}/services/${service.slug}/${location.slug}`;
@@ -51,9 +51,7 @@ export default async function Page({ params }: ServiceLocationPageProps) {
   const service = services.find((item) => item.slug === slug);
   const location = uaeLocations.find((item) => item.slug === citySlug);
 
-  if (!service || !location) {
-    return <NotFound />;
-  }
+  if (!service || !location) notFound();
 
   const url = `${SITE_URL}/services/${service.slug}/${location.slug}`;
   const schema = {
@@ -85,7 +83,7 @@ export default async function Page({ params }: ServiceLocationPageProps) {
         ]),
         "@id": `${url}#breadcrumb`,
       },
-      faqPageSchema(location.faqs, `${url}#faq`),
+      faqPageSchema([...(service.faqs ?? []), ...location.faqs], `${url}#faq`),
     ],
   };
 

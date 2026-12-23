@@ -11,6 +11,9 @@ import {
   faqPageSchema,
   localBusinessSchema,
 } from "@/lib/schema";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return uaeLocations.map((loc) => ({ city: loc.slug }));
@@ -23,12 +26,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { city } = await params;
   const location = getLocationBySlug(city);
-  const title = location
-    ? `AI, Automation & Digital Services ${location.city} | AIVized`
-    : "AI, Automation & Digital Services Across the UAE | AIVized";
-  const description = location
-    ? `AIVized provides AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for businesses in ${location.city}, ${location.region}.`
-    : "AIVized provides AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for UAE businesses.";
+  if (!location) notFound();
+  const locationLabel =
+    location.region && location.region !== location.city
+      ? `${location.city}, ${location.region}`
+      : location.city;
+  const title = `AI, Automation & Digital Services ${location.city} | AIVized`;
+  const description = `AIVized provides AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for businesses in ${locationLabel} and across the UAE.`;
   return {
     title: { absolute: title },
     description,
@@ -51,55 +55,55 @@ export default async function Page({
 }) {
   const { city } = await params;
   const location = getLocationBySlug(city);
+  if (!location) notFound();
 
-  const url = `${SITE_URL}/locations/${location?.slug}`;
+  const url = `${SITE_URL}/locations/${location.slug}`;
+  const locationLabel =
+    location.region && location.region !== location.city
+      ? `${location.city}, ${location.region}`
+      : location.city;
 
-  const schema = location
-    ? {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            ...breadcrumbSchema([
-              { name: "Home", item: SITE_URL },
-              { name: "Locations", item: `${SITE_URL}/locations` },
-              { name: location.city, item: url },
-            ]),
-            "@id": `${url}#breadcrumb`,
-          },
-          {
-            ...localBusinessSchema({
-              type: "ProfessionalService",
-              name: `AIVized - AI, Automation & Digital Services in ${location.city}`,
-              description: `AIVized provides AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for businesses in ${location.city}, ${location.region}.`,
-              url,
-              city: location.city,
-              region: location.region,
-              lat: location.coordinates.lat,
-              lng: location.coordinates.lng,
-            }),
-            "@id": `${url}#service`,
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": `Services available in ${location.city}`,
-              "itemListElement": services.map((service, index) => ({
-                "@type": "Offer",
-                "position": index + 1,
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": service.title,
-                  "description": service.description,
-                  "serviceType": service.title,
-                  "provider": { "@id": ORG_ID },
-                  "areaServed": { "@type": "City", "name": location.city },
-                  "url": `${SITE_URL}/services/${service.slug}`,
-                },
-              })),
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...breadcrumbSchema([
+          { name: "Home", item: SITE_URL },
+          { name: "Locations", item: `${SITE_URL}/locations` },
+          { name: location.city, item: url },
+        ]),
+        "@id": `${url}#breadcrumb`,
+      },
+      {
+        ...localBusinessSchema({
+          name: `AIVized - AI, Automation & Digital Services in ${location.city}`,
+          description: `AIVized provides AI systems, automations, SEO and GEO, digital marketing, web development, and desktop software for businesses in ${locationLabel} and across the UAE.`,
+          url,
+          city: location.city,
+          region: location.region,
+        }),
+        "@id": `${url}#service`,
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": `Services available in ${location.city}`,
+          "itemListElement": services.map((service, index) => ({
+            "@type": "Offer",
+            "position": index + 1,
+            "itemOffered": {
+              "@type": "Service",
+              "name": service.title,
+              "description": service.description,
+              "serviceType": service.title,
+              "provider": { "@id": ORG_ID },
+              "areaServed": { "@type": "City", "name": location.city },
+              "url": `${SITE_URL}/services/${service.slug}`,
             },
-          },
-          faqPageSchema(getLocationFaqs(location.city), `${url}#faq`),
-        ],
-      }
-    : null;
+          })),
+        },
+      },
+      faqPageSchema(getLocationFaqs(location.city), `${url}#faq`),
+    ],
+  };
 
   return (
     <>

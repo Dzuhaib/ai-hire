@@ -9,6 +9,9 @@ import { blogPosts, cityBlogEntries } from "@/data/blogData";
 const LLMS_FULL_PATH = path.join(process.cwd(), "public", "llms-full.txt");
 const LLMS_PATH = path.join(process.cwd(), "public", "llms.txt");
 
+let cachedFull: string | null = null;
+let cachedIndex: string | null = null;
+
 const pageSections: Record<string, string | undefined> = {
   "/": undefined,
   "/about": "## About AIVized",
@@ -31,6 +34,22 @@ const pageSections: Record<string, string | undefined> = {
   ...Object.fromEntries(blogPosts.map((post) => [`/blog/${post.slug}`, `### ${post.title}`])),
   ...Object.fromEntries(cityBlogEntries.map((post) => [`/blog/${post.slug}`, `### ${post.title}`])),
 };
+
+function getFullContent(): string {
+  if (cachedFull === null) cachedFull = fs.readFileSync(LLMS_FULL_PATH, "utf-8");
+  return cachedFull;
+}
+
+function getIndexContent(): string | null {
+  if (cachedIndex === null) {
+    try {
+      cachedIndex = fs.readFileSync(LLMS_PATH, "utf-8");
+    } catch {
+      return null;
+    }
+  }
+  return cachedIndex;
+}
 
 function extractSection(content: string, heading: string): string {
   const lines = content.split("\n");
@@ -71,29 +90,41 @@ function withMarkdownHeaders(body: string): Headers {
 }
 
 export async function GET(request: NextRequest) {
-  const requestPath = request.nextUrl.searchParams.get("path") || "/";
+  const requestPath =
+    request.headers.get("x-markdown-path") || request.nextUrl.searchParams.get("path") || "/";
+
+  if (!(requestPath in pageSections)) {
+    return new NextResponse("Page not found\n", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
 
   try {
-    const fullContent = fs.readFileSync(LLMS_FULL_PATH, "utf-8");
+    const fullContent = getFullContent();
 
-    const heading = pageSections[requestPath];
-    if (requestPath === "/" || !heading) {
+    if (requestPath === "/") {
       return new NextResponse(fullContent, { headers: withMarkdownHeaders(fullContent) });
     }
 
-    const sectionContent = extractSection(fullContent, heading);
+    const heading = pageSections[requestPath];
+    const sectionContent = heading ? extractSection(fullContent, heading) : "";
     if (!sectionContent) {
-      return new NextResponse(fullContent, { headers: withMarkdownHeaders(fullContent) });
+      return new NextResponse("Section not found\n", {
+        status: 404,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
     }
 
     return new NextResponse(sectionContent, { headers: withMarkdownHeaders(sectionContent) });
   } catch {
-    try {
-      const fallback = fs.readFileSync(LLMS_PATH, "utf-8");
-      return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
-    } catch {
-      const fallback = "# AIVized\n\nAI, automation, and digital growth services for UAE businesses.";
-      return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
+    const fallback = getIndexContent();
+    if (!fallback) {
+      return new NextResponse("Service unavailable\n", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
     }
+    return new NextResponse(fallback, { headers: withMarkdownHeaders(fallback) });
   }
 }

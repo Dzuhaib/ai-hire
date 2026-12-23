@@ -17,7 +17,6 @@ import { getIndustryCityExpandedContent } from "@/data/industryCityContent";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { IndustryVisual } from "@/components/visuals/LandingVisuals";
 import { industryVisualVariant } from "@/lib/visualVariants";
-import NotFound from "./NotFound";
 import {
   Bot, ArrowRight, Zap, CheckCircle, Users, Shield, Clock,
   MapPin, ChevronRight, BookOpen
@@ -29,7 +28,9 @@ import {
 } from "@/components/ui/breadcrumb";
 
 const IndustryCityPage = () => {
-  const { industry: industrySlug, city: citySlug } = useParams();
+  const params = useParams();
+  const industrySlug = typeof params.industry === "string" ? params.industry : undefined;
+  const citySlug = typeof params.city === "string" ? params.city : undefined;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -61,11 +62,12 @@ const IndustryCityPage = () => {
 
   const cityBlogSlug = citySlug ? cityBlogPosts.find(post => post.slug === citySlug) : undefined;
 
-  if (!cityData || !parentIndustry) return <NotFound />;
+  if (!cityData || !parentIndustry) return null;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -176,7 +178,7 @@ const IndustryCityPage = () => {
               Empowering {cityData.cityName} {parentIndustry.industry} with Premium AI &amp; Growth Solutions
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
-              AIVized designs and delivers a custom-trained, fully managed <strong>AI system for {parentIndustry.industry.toLowerCase()} in {cityData.cityName}</strong>, giving your business a highly capable virtual receptionist that works 24/7/365. Rather than utilizing basic button-clicking trees or leaving clients waiting for next-day replies, AIVized trains a custom AI model specifically on your business parameters, FAQs, pricing systems, and service structures. From table reservations and property viewing qualification to booking client trials and answering precise product questions, our managed automation captures every lead instantly with 0ms latency. No coding, no complicated setup, and no developers needed — our UAE team handles everything.
+              AIVized designs and delivers a custom-trained, fully managed <strong>AI system for {parentIndustry.industry.toLowerCase()} in {cityData.cityName}</strong>, giving your business a highly capable virtual receptionist that works 24/7/365. Rather than utilizing basic button-clicking trees or leaving clients waiting for next-day replies, AIVized trains a custom AI model specifically on your business parameters, FAQs, pricing systems, and service structures. From table reservations and property viewing qualification to booking client trials and answering precise product questions, our managed automation responds to enquiries promptly, day or night. No coding or complicated setup is needed — our team handles the build and ongoing maintenance.
 
               From that foundation we connect the wider stack — <strong>Automations</strong> for repeatable workflows, <strong>SEO &amp; GEO</strong> for search and AI visibility, <strong>Digital Marketing</strong> for demand, <strong>Web Development</strong> for conversion, and <strong>Desktop Software</strong> for operational tools, plus <strong>UGC AI Videos</strong> for creator-style ad content and product videos. That means the AI assistant, follow-up workflows, content, campaigns, and reporting work together instead of operating as disconnected pieces.
             </p>
@@ -256,18 +258,18 @@ const IndustryCityPage = () => {
                 <tr>
                   <td className="p-4 font-medium text-sm">Monthly Cost</td>
                   <td className="p-4 text-sm text-primary font-semibold">Fully managed</td>
-                  <td className="p-4 text-sm">$2,500+ / month (plus taxes)</td>
-                  <td className="p-4 text-sm">$15 - $100 (plus hidden API fees)</td>
+                  <td className="p-4 text-sm">Salary, benefits, and cover for shifts</td>
+                  <td className="p-4 text-sm">Tool subscriptions plus usage fees</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-sm">Availability</td>
-                  <td className="p-4 text-sm text-primary font-semibold">24/7/365 (0ms delay)</td>
+                  <td className="p-4 text-sm text-primary font-semibold">24/7/365 (instant replies)</td>
                   <td className="p-4 text-sm">40 hours / week (delayed response)</td>
                   <td className="p-4 text-sm">24/7 (rigid, often breaks)</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-sm">Setup & Training</td>
-                  <td className="p-4 text-sm text-primary font-semibold">100% Done For You (24h)</td>
+                  <td className="p-4 text-sm text-primary font-semibold">Done for you (scoped onboarding)</td>
                   <td className="p-4 text-sm">Weeks of onboarding & training</td>
                   <td className="p-4 text-sm">Requires technical configuration</td>
                 </tr>
@@ -279,7 +281,7 @@ const IndustryCityPage = () => {
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-sm">Optimization & Edits</td>
-                  <td className="p-4 text-sm text-primary font-semibold">Fully Managed (free updates)</td>
+                  <td className="p-4 text-sm text-primary font-semibold">Fully managed (ongoing updates)</td>
                   <td className="p-4 text-sm">Requires constant supervision</td>
                   <td className="p-4 text-sm">You must debug & fix issues</td>
                 </tr>
@@ -600,6 +602,7 @@ const IndustryCityPage = () => {
 
       <FinalCTASection />
 
+      </main>
       <Footer />
     </div>
   );

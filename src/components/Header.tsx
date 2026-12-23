@@ -6,7 +6,6 @@ import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MagneticButton } from "./MagneticButton";
 import {
   Sheet,
   SheetContent,
@@ -70,8 +69,8 @@ export const Header = () => {
               <Image
                 src="/logo/logo.png"
                 alt="AIVized"
-                width={2172}
-                height={724}
+                width={600}
+                height={200}
                 priority
                 className="h-10 w-auto md:h-11"
               />
@@ -111,10 +110,8 @@ export const Header = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center">
-            <Link href="/contact">
-              <MagneticButton className="btn-primary px-5 py-2.5 text-xs">
-                Book a Free Consultation
-              </MagneticButton>
+            <Link href="/contact" className="btn-primary px-5 py-2.5 text-xs">
+              Book a Free Consultation
             </Link>
           </div>
 

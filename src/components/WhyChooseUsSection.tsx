@@ -51,7 +51,7 @@ const reasons = [
 ];
 
 const statItems = [
-  { value: "6", label: "Specialist services in one team" },
+    { value: "7", label: "Specialist services in one team" },
   { value: "1", label: "Accountable partner" },
   { value: "Written", label: "Scope and pricing before work starts" },
 ];

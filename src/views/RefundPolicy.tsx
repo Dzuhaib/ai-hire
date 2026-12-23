@@ -10,15 +10,15 @@ const RefundPolicy = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className="pt-32 pb-20">
+      <main id="main-content" className="pt-32 pb-20">
         <div className="container-narrow">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -28,57 +28,48 @@ const RefundPolicy = () => {
             <h1 className="text-3xl md:text-4xl font-serif font-semibold mb-8">
               Refund Policy
             </h1>
-            
+
             <p className="text-muted-foreground mb-8">
-              Last updated: 20 April 2026
+              Last updated: 23 December 2026
             </p>
 
             <div className="prose prose-invert max-w-none space-y-8">
               <section>
                 <h2 className="text-2xl font-serif font-semibold mb-4">1. Our Commitment</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  At AIVized, we are confident in the value our AI-powered customer service solutions provide to businesses. We want you to be completely satisfied with our service, which is why we offer a fair and transparent refund policy. Your satisfaction is our priority.
+                  AIVized provides custom AI, automation, marketing, web, and software services under written proposals and agreements. We want every engagement to be clear and fair, so this policy explains how deposits, fees, cancellations, and refunds are handled. The specific terms in your written proposal or agreement take priority over this general policy.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">2. 14-Day Money-Back Guarantee</h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  We offer a 14-day money-back guarantee to all first-time subscribers:
+                <h2 className="text-2xl font-serif font-semibold mb-4">2. No Online Subscriptions</h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  This website does not sell subscriptions, take online payments, or operate a self-serve account dashboard. Fees are agreed in a written proposal or statement of work and invoiced directly or through the payment method stated in that document.
                 </p>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>If you are not satisfied with our service within the first 14 days of your initial subscription, you may request a full refund</li>
-                  <li>The 14-day period begins from the date your subscription is activated</li>
-                  <li>This guarantee applies to your first subscription with AIVized only</li>
-                  <li>No questions asked. Simply contact our support team to request your refund</li>
-                  <li>Refunds will be processed within 5 to 10 business days</li>
-                </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">3. Subscription Cancellation</h2>
+                <h2 className="text-2xl font-serif font-semibold mb-4">3. Deposits and Initial Payments</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  You may cancel your subscription at any time:
+                  Many projects require a deposit or initial payment before work begins:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li><strong>How to Cancel:</strong> Through your account dashboard or by contacting info@aivized.com</li>
-                  <li><strong>Effective Date:</strong> Cancellations take effect at the end of your current billing period</li>
-                  <li><strong>Continued Access:</strong> You will retain full access to the service until your paid period ends</li>
-                  <li><strong>No Automatic Refund:</strong> Cancellation does not automatically entitle you to a refund for the current billing period (except within the 14-day guarantee period)</li>
-                  <li><strong>Data Retention:</strong> Your data will be retained for 30 days after cancellation, allowing you to reactivate if desired</li>
+                  <li>Deposits reserve capacity and cover initial discovery, planning, and setup work</li>
+                  <li>Once work has started, deposits are generally non-refundable unless the written agreement says otherwise</li>
+                  <li>If we cannot start the agreed work for reasons within our control, we will offer a suitable alternative or refund the unstarted portion</li>
                 </ul>
               </section>
 
               <section>
                 <h2 className="text-2xl font-serif font-semibold mb-4">4. Refund Eligibility</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  Beyond the 14-day guarantee, refunds may be considered in the following circumstances:
+                  Refunds or credits may be considered in these circumstances:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li><strong>Service Unavailability:</strong> Extended service outages (exceeding 48 consecutive hours) not caused by scheduled maintenance</li>
-                  <li><strong>Technical Issues:</strong> Persistent technical problems that we are unable to resolve within a reasonable timeframe</li>
+                  <li><strong>Service Not Delivered as Scoped:</strong> A deliverable was not provided as agreed and we cannot correct it within a reasonable time</li>
                   <li><strong>Billing Errors:</strong> Incorrect charges or duplicate payments</li>
-                  <li><strong>Exceptional Circumstances:</strong> Reviewed on a case-by-case basis at our discretion</li>
+                  <li><strong>Extended Outage:</strong> A prolonged service outage caused by us and not by scheduled maintenance or third-party failures</li>
+                  <li><strong>Exceptional Circumstances:</strong> Other situations reviewed fairly on a case-by-case basis</li>
                 </ul>
               </section>
 
@@ -88,74 +79,73 @@ const RefundPolicy = () => {
                   The following are generally not eligible for refunds:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>Subscriptions beyond the 14-day money-back guarantee period without qualifying circumstances</li>
-                  <li>Custom development work or bespoke integrations (as outlined in separate agreements)</li>
-                  <li>Add-on services or one-time fees already delivered</li>
-                  <li>Unused portions of a billing period after standard cancellation</li>
-                  <li>Services terminated due to violation of our Terms of Service</li>
+                  <li>Work already completed, delivered, or accepted</li>
+                  <li>Third-party costs already committed on your behalf, such as licences, ad spend, stock assets, or platform fees</li>
+                  <li>Custom development or bespoke integrations delivered under a separate agreement</li>
+                  <li>Fees for services terminated because of a breach of our Terms of Service</li>
+                  <li>Unused portions of a retainer period after the agreed cancellation notice has taken effect</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">6. How to Request a Refund</h2>
+                <h2 className="text-2xl font-serif font-semibold mb-4">6. Retainer Cancellation</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Ongoing monthly services are governed by the notice period in your agreement:
+                </p>
+                <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+                  <li><strong>How to Cancel:</strong> Email info@aivized.com with the subject line &quot;Retainer Cancellation&quot;</li>
+                  <li><strong>Effective Date:</strong> Cancellation takes effect at the end of the notice period stated in your agreement</li>
+                  <li><strong>Continued Service:</strong> We continue providing the agreed services until the effective date</li>
+                  <li><strong>No Automatic Refund:</strong> Cancellation does not automatically entitle you to a refund for fees already invoiced</li>
+                  <li><strong>Data Return:</strong> We will return or make available agreed deliverables and client data as set out in the scope</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-2xl font-serif font-semibold mb-4">7. How to Request a Refund</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   To request a refund, please follow these steps:
                 </p>
                 <ol className="list-decimal list-inside text-muted-foreground space-y-2 ml-4">
-                  <li><strong>Contact Us:</strong> Email info@aivized.com with the subject line "Refund Request"</li>
-                  <li><strong>Provide Details:</strong> Include your account email, subscription details, and reason for the refund request</li>
-                  <li><strong>Review:</strong> Our team will review your request within 2 business days</li>
+                  <li><strong>Contact Us:</strong> Email info@aivized.com with the subject line &quot;Refund Request&quot;</li>
+                  <li><strong>Provide Details:</strong> Include your name, invoice or project details, and the reason for the request</li>
+                  <li><strong>Review:</strong> Our team will review your request within a reasonable period, normally within 5 business days</li>
                   <li><strong>Confirmation:</strong> You will receive email confirmation of the decision</li>
-                  <li><strong>Processing:</strong> Approved refunds are processed within 5 to 10 business days</li>
+                  <li><strong>Processing:</strong> Approved refunds are processed within 5 to 10 business days where possible</li>
                 </ol>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">7. Refund Processing</h2>
+                <h2 className="text-2xl font-serif font-semibold mb-4">8. Refund Processing</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   When a refund is approved:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>Refunds are processed through Paddle, our Merchant of Record</li>
-                  <li>The refund will be credited to your original payment method</li>
-                  <li>Processing time depends on your payment provider (typically 5 to 10 business days)</li>
-                  <li>Refunds are issued in the original currency of payment</li>
+                  <li>The refund will be sent using the original payment method where possible</li>
+                  <li>Processing time depends on your bank or payment provider, typically 5 to 10 business days</li>
+                  <li>Refunds are issued in the original currency of payment unless otherwise agreed</li>
                   <li>You will receive email confirmation when the refund is processed</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">8. Pro-Rata Refunds</h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  In certain circumstances, we may offer pro-rata refunds for the unused portion of your subscription. This is typically considered for annual subscribers or in cases of extended service issues. Pro-rata refunds are calculated based on the remaining days in your billing period and are issued at our discretion.
-                </p>
-              </section>
-
-              <section>
                 <h2 className="text-2xl font-serif font-semibold mb-4">9. Chargebacks and Disputes</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  We encourage you to contact us directly before initiating a chargeback with your bank or payment provider. We are committed to resolving issues fairly and promptly. Initiating a chargeback without first attempting to resolve the issue with us may result in suspension of your account and potential denial of future service.
+                  We encourage you to contact us directly before raising a chargeback or dispute with your bank or payment provider. We are committed to resolving issues fairly and promptly. Initiating a chargeback without first contacting us may delay resolution, and we may pause work while the dispute is reviewed.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">10. Service Adjustments</h2>
+                <h2 className="text-2xl font-serif font-semibold mb-4">10. Changes to This Policy</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Refunds may be considered where a service has not been delivered as scoped. Contact our support team and we will review the matter fairly against the terms of your engagement.
+                  We may update this Refund Policy from time to time. Changes will be posted on this page with an updated &quot;Last updated&quot; date. The policy in effect at the time of your engagement, together with your written agreement, applies to that engagement.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">11. Changes to This Policy</h2>
+                <h2 className="text-2xl font-serif font-semibold mb-4">11. Contact Us</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  We reserve the right to modify this Refund Policy at any time. Changes will be posted on this page with an updated "Last updated" date. Significant changes will be communicated via email. The policy in effect at the time of your purchase will apply to that transaction.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-serif font-semibold mb-4">12. Contact Us</h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  If you have questions about our Refund Policy or need assistance with a refund request, please contact us:
+                  If you have questions about this Refund Policy or need assistance with a refund request, please contact us:
                 </p>
                 <p className="text-muted-foreground mt-4">
                   <strong>AIVized</strong><br />
@@ -163,44 +153,41 @@ const RefundPolicy = () => {
                   <strong>Billing Enquiries:</strong> info@aivized.com<br />
                   <strong>Location:</strong> Pakistan
                 </p>
-                <p className="text-muted-foreground mt-4">
-                  For payment-related issues, you may also contact Paddle directly at{" "}
-                  <a href="https://paddle.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">paddle.com</a>
-                </p>
               </section>
 
               <section className="bg-primary/5 border border-primary/20 rounded-lg p-6 mt-12">
                 <h2 className="text-2xl font-serif font-semibold mb-4">Our Promise</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  We stand behind our service and are committed to your success. If you're ever unsatisfied, please reach out to us and we'll do everything we can to make it right. Your trust matters to us and we aim to be fair and transparent in all our dealings.
+                  We stand behind our work and are committed to your success. If something is not right, please reach out and we will review it fairly and work with you toward a practical resolution.
                 </p>
               </section>
 
-              {/* Internal Links Section */}
               <section className="bg-muted/30 border border-border rounded-lg p-6 mt-8">
                 <h2 className="text-2xl font-serif font-semibold mb-4">Related Pages</h2>
                 <p className="text-muted-foreground mb-4">
-                  Learn more about our managed AI chatbot service and policies:
+                  Learn more about our services and policies:
                 </p>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div>
                     <h3 className="font-semibold mb-2">Our Services</h3>
                     <ul className="space-y-2 text-sm">
                       <li>
+                        <Link href="/services" className="text-primary hover:underline">All Services</Link>
+                      </li>
+                      <li>
                         <Link href="/contact" className="text-primary hover:underline">Get in Touch</Link>
                       </li>
                       <li>
-                        <Link href="/locations" className="text-primary hover:underline">AI Chatbot by Location</Link>
+                        <Link href="/locations" className="text-primary hover:underline">Service Locations</Link>
                         <span className="text-muted-foreground"> (UAE cities)</span>
                       </li>
                       <li>
-                        <Link href="/industries" className="text-primary hover:underline">AI Chatbot by Industry</Link>
-                        <span className="text-muted-foreground"> (Restaurants, Real Estate, E-Commerce)</span>
+                        <Link href="/industries" className="text-primary hover:underline">By Industry</Link>
                       </li>
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Blog & Insights</h3>
+                    <h3 className="font-semibold mb-2">Blog &amp; Insights</h3>
                     <ul className="space-y-2 text-sm">
                       <li>
                         <Link href="/blog/whatsapp-chatbot-uae-business" className="text-primary hover:underline">WhatsApp Chatbot Guide</Link>

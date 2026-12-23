@@ -19,7 +19,7 @@ Who AIVized serves: small and medium-sized businesses in the UAE that want to gr
 
 ## Services
 
-AIVized provides seven connected services. Clients can start with one service or combine several into a single roadmap. Every engagement starts with discovery and a written scope, timeline, and price.
+AIVized provides seven connected services. Clients can start with one service or combine several into a single roadmap. Every engagement starts with discovery and a written scope, timeline, and fixed quote.
 
 ### AI Systems
 
@@ -151,7 +151,7 @@ Outcome: A reliable flow of on-brand video ads to test and scale, without studio
 - Strategy before build: starts with the commercial problem, not a predetermined tool.
 - Senior people on the work: clients work directly with the people designing and building their systems.
 - One connected roadmap: AI, automation, SEO, marketing, web, and software can be connected instead of bought as isolated services.
-- Clear scope and pricing: every project starts with a written scope, timeline, and price.
+- Clear scope and quote: every project starts with a written scope, timeline, and fixed quote.
 - Client ownership: websites, code, accounts, and data stay with the client.
 - Support after launch: optional ongoing monitoring, maintenance, and improvement.
 

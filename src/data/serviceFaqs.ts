@@ -30,7 +30,7 @@ export const businessAutomationFaqs: ServiceFaq[] = [
   },
   {
     question: "How long does it take to get automation running?",
-    answer: "Most automations are live within three to five working days of your initial briefing. Simple workflows like appointment reminders or lead notifications can be set up within 24 hours. We confirm timelines after understanding your specific requirements.",
+    answer: "Timelines depend on scope and integrations. Smaller workflows such as appointment reminders or lead notifications can often go live within a few weeks, while larger projects follow the timeline agreed in your written scope.",
   },
   {
     question: "How do I get started with business process automation?",

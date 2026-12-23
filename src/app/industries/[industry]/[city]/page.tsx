@@ -12,6 +12,9 @@ import {
   localBusinessSchema,
   serviceSchema,
 } from "@/lib/schema";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const params: { industry: string; city: string }[] = [];
@@ -30,10 +33,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { industry, city } = await params;
   const data = getIndustryCityData(industry, city);
-  // Use pre-crafted unique metadata from data if available; fallback to template
-  const title = data?.metaTitle ?? `AI Agency for ${industry} in ${city} | AI & Automation Services`;
-  const description = data?.metaDescription ?? `AIVized is an AI agency serving ${industry} businesses in ${city}. Fully managed AI and automation services for enquiries, operations, and growth.`;
-  const keywords = data?.metaKeywords;
+  if (!data) notFound();
+  const title = data.metaTitle;
+  const description = data.metaDescription;
+  const keywords = data.metaKeywords;
   return {
     title,
     description,
@@ -58,62 +61,43 @@ export default async function Page({
   const { industry, city } = await params;
   const cityData = getIndustryCityData(industry, city);
   const parentIndustry = getIndustryBySlug(industry);
+  if (!cityData || !parentIndustry) notFound();
 
   const url = `${SITE_URL}/industries/${industry}/${city}`;
   const cityLocation = uaeLocations.find((loc) => loc.slug === city);
 
-  const schema =
-    cityData && parentIndustry
-      ? {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              ...breadcrumbSchema([
-                { name: "Home", item: SITE_URL },
-                { name: "Industries", item: `${SITE_URL}/industries` },
-                { name: parentIndustry.industry, item: `${SITE_URL}/industries/${industry}` },
-                { name: cityData.cityName, item: url },
-              ]),
-              "@id": `${url}#breadcrumb`,
-            },
-            {
-              ...serviceSchema({
-                name: `AI Agency for ${parentIndustry.industry} in ${cityData.cityName} | AIVized`,
-                description: `Fully managed AI agency services for ${parentIndustry.industry.toLowerCase()} businesses in ${cityData.cityName}. 24/7 lead capture and customer enquiry automation.`,
-                url,
-                serviceType: `AI Agency Services for ${parentIndustry.industry}`,
-                areaServed: { "@type": "City", "name": cityData.cityName },
-              }),
-              "provider": { "@id": ORG_ID },
-            },
-            cityLocation
-              ? localBusinessSchema({
-                  name: `AIVized AI Agency - ${parentIndustry.industry} in ${cityData.cityName}`,
-                  description: `AI agency services for ${parentIndustry.industry.toLowerCase()} businesses in ${cityData.cityName}. Installed and maintained by AIVized.`,
-                  url,
-                  city: cityData.cityName,
-                  region: cityLocation.region,
-                  lat: cityLocation.coordinates.lat,
-                  lng: cityLocation.coordinates.lng,
-                })
-              : {
-                  "@type": "LocalBusiness",
-                  "@id": `${url}#localbusiness`,
-                  "name": `AIVized AI Agency - ${parentIndustry.industry} in ${cityData.cityName}`,
-                  "url": url,
-                  "description": `AI agency services for ${parentIndustry.industry.toLowerCase()} businesses in ${cityData.cityName}. Installed and maintained by AIVized.`,
-                  "email": "info@aivized.com",
-                  "priceRange": "Custom",
-                  "areaServed": {
-                    "@type": "City",
-                    "name": cityData.cityName,
-                    "containedInPlace": { "@type": "Country", "name": "United Arab Emirates" }
-                  }
-                },
-            faqPageSchema(cityData.faqs, `${url}#faq`),
-          ],
-        }
-      : null;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...breadcrumbSchema([
+          { name: "Home", item: SITE_URL },
+          { name: "Industries", item: `${SITE_URL}/industries` },
+          { name: parentIndustry.industry, item: `${SITE_URL}/industries/${industry}` },
+          { name: cityData.cityName, item: url },
+        ]),
+        "@id": `${url}#breadcrumb`,
+      },
+      {
+        ...serviceSchema({
+          name: `AI Agency for ${parentIndustry.industry} in ${cityData.cityName} | AIVized`,
+          description: `Fully managed AI agency services for ${parentIndustry.industry.toLowerCase()} businesses in ${cityData.cityName}. 24/7 lead capture and customer enquiry automation.`,
+          url,
+          serviceType: `AI Agency Services for ${parentIndustry.industry}`,
+          areaServed: { "@type": "City", "name": cityData.cityName },
+        }),
+        "provider": { "@id": ORG_ID },
+      },
+      localBusinessSchema({
+        name: `AIVized AI Agency - ${parentIndustry.industry} in ${cityData.cityName}`,
+        description: `AI agency services for ${parentIndustry.industry.toLowerCase()} businesses in ${cityData.cityName}. Installed and maintained by AIVized.`,
+        url,
+        city: cityData.cityName,
+        region: cityLocation?.region ?? "United Arab Emirates",
+      }),
+      faqPageSchema(cityData.faqs, `${url}#faq`),
+    ],
+  };
 
   return (
     <>

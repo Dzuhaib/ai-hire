@@ -118,7 +118,7 @@ export const blogPosts: BlogPost[] = [
     slug: "ai-automation-uae-business",
     title: "AI Automation for Business UAE: A Practical Guide",
     metaTitle: "AI Automation for Business UAE | Fully Managed Service",
-    metaDescription: "AI automation for business UAE: capture leads 24/7, automate customer enquiries, and save time. Fully managed service installed in 24 hours.",
+    metaDescription: "AI automation for business UAE: capture leads 24/7, automate customer enquiries, and save time. Fully managed service with a written scope and clear timeline.",
     excerpt: "Discover how UAE businesses use AI automation to capture leads, handle customer enquiries 24/7, and streamline operations with a fully managed service.",
     publishedDate: "2026-02-05",
     readTime: "11 min read",

@@ -5,55 +5,44 @@ const linkHeaders = [
 ];
 
 const securityHeaders = [
-  // Prevent clickjacking — deny embedding in iframes from other origins
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  // Prevent MIME-type sniffing
+  { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  // Control referrer information sent with requests
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Restrict access to browser features
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), interest-cohort=(), tools=(self)",
   },
-  // Force HTTPS for 2 years, include subdomains
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
-  // DNS prefetch control
   { key: "X-DNS-Prefetch-Control", value: "on" },
-  // Tell crawlers to index and follow all pages
-  { key: "X-Robots-Tag", value: "index, follow" },
-  // Content Signals — declare AI content usage preferences for AI crawlers
-  { key: "Content-Signal", value: "ai-train=no, search=yes, ai-input=no" },
-  // Content Security Policy — restricts resource origins
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  { key: "Content-Signal", value: "search=yes, ai-train=no, use=reference" },
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://ai-vized-chatbot-factory-production-5041.up.railway.app https://challenges.cloudflare.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://challenges.cloudflare.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://www.gravatar.com https://lh3.googleusercontent.com https://avatars.githubusercontent.com https://www.google-analytics.com",
-      "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://api.indexnow.org https://ai-vized-chatbot-factory-production-5041.up.railway.app https://challenges.cloudflare.com",
-      "frame-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com",
+      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://ai-vized-chatbot-factory-production-5041.up.railway.app https://challenges.cloudflare.com`,
+      "style-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+      "font-src 'self'",
+      "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+      "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://ai-vized-chatbot-factory-production-5041.up.railway.app https://challenges.cloudflare.com",
+      "frame-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://maps.google.com",
+      "worker-src 'self' blob:",
+      "manifest-src 'self'",
       "media-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
+      "frame-ancestors 'none'",
       "upgrade-insecure-requests",
     ].join("; "),
   },
 ];
 
 const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
@@ -63,15 +52,27 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],
   },
-  experimental: {
-    optimizePackageImports: ["lucide-react"],
-  },
   async headers() {
     return [
       {
-        // Apply security headers and Link headers to all routes
+        source: "/((?!api/|.well-known/).*)",
+        headers: [
+          ...linkHeaders,
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "index, follow" },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [...linkHeaders, ...securityHeaders],
+      },
+      {
+        source: "/.well-known/api-catalog",
+        headers: [{ key: "Content-Type", value: "application/linkset+json" }],
+      },
+      {
+        source: "/api/(.*)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

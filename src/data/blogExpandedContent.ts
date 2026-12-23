@@ -52,7 +52,7 @@ Looking at the broader ${region} context, ${cityName} businesses that adopt AI c
 
   const internalLinks = [
     { text: `AI chatbot services in ${cityName}`, url: `/locations/${citySlug}`, description: `Explore AI chatbot solutions tailored for ${cityName} businesses` },
-    { text: `24/7 AI chat agents for ${cityName}`, url: `/industries/customer-support/${citySlug}`, description: `Discover managed AI chat agents available around the clock` },
+    { text: `24/7 AI chat agents for ${cityName}`, url: `/locations/${citySlug}`, description: `Discover managed AI chat agents available around the clock` },
     { text: `Website chatbot for ${cityName} businesses`, url: `/industries/ecommerce/${citySlug}`, description: `Get a custom-trained website chatbot that captures more leads` },
     { text: `See all AIVized locations across the UAE`, url: "/locations", description: `Browse all ${location?.population ? 'UAE city' : 'city'} locations where AIVized operates` },
     { text: `Read about AIVized case studies`, url: "/case-studies", description: `See how UAE businesses are transforming with AI chatbots` },

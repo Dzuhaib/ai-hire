@@ -22,6 +22,7 @@ const IndustriesPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -138,6 +139,7 @@ const IndustriesPage = () => {
 
       <FinalCTASection />
 
+      </main>
       <Footer />
     </div>
   );

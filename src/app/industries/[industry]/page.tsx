@@ -9,6 +9,9 @@ import {
   faqPageSchema,
   serviceSchema,
 } from "@/lib/schema";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return allIndustries.map((ind) => ({ industry: ind.slug }));
@@ -21,7 +24,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { industry } = await params;
   const industryData = getIndustryBySlug(industry);
-  const title = industryData?.metaTitle || `AI Agency for ${industry} UAE | AI & Automation Services`;
+  if (!industryData) notFound();
+  const title = industryData.metaTitle;
   const description = industryData?.metaDescription || `AIVized is an AI agency serving ${industry} UAE businesses. Fully managed AI and automation services. Capture leads, automate support, and grow.`;
   return {
     title,
@@ -45,8 +49,9 @@ export default async function Page({
 }) {
   const { industry } = await params;
   const industryData = getIndustryBySlug(industry);
+  if (!industryData) notFound();
 
-  const url = `${SITE_URL}/industries/${industryData?.slug}`;
+  const url = `${SITE_URL}/industries/${industryData.slug}`;
 
   const schema = industryData
     ? {

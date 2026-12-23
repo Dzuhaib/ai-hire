@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MagneticButton } from "./MagneticButton";
 import { HeroSystemVisual } from "./visuals/LandingVisuals";
 import { ArrowRight, MapPin } from "lucide-react";
 
@@ -29,7 +28,7 @@ export const HeroSection = () => {
       <div className="container-narrow relative pt-28 md:pt-36 pb-16 md:pb-24">
         <div className="grid lg:grid-cols-[1.02fr_0.98fr] gap-12 lg:gap-14 xl:gap-20 items-center">
           <motion.div
-            initial="hidden"
+            initial={false}
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } } }}
           >
@@ -60,11 +59,9 @@ export const HeroSection = () => {
               transition={{ duration: 0.6 }}
               className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3"
             >
-              <Link href="/contact">
-                <MagneticButton className="btn-primary group">
-                  Book a Free Consultation
-                  <ArrowRight className="w-4 h-4 ml-2 inline-block transition-transform group-hover:translate-x-1" />
-                </MagneticButton>
+              <Link href="/contact" className="btn-primary group">
+                Book a Free Consultation
+                <ArrowRight className="w-4 h-4 ml-2 inline-block transition-transform group-hover:translate-x-1" />
               </Link>
 
               <button onClick={() => scrollToSection("#services")} className="btn-secondary">

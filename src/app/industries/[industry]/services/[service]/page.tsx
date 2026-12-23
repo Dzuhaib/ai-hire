@@ -4,7 +4,9 @@ import { industries, getIndustryBySlug } from "@/data/industryData";
 import { services } from "@/data/servicesData";
 import IndustryServicePage from "@/views/industries/IndustryServicePage";
 import { ORG_ID, SITE_URL, breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/schema";
-import NotFound from "../../../../not-found";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 interface IndustryServicePageProps {
   params: Promise<{ industry: string; service: string }>;
@@ -24,9 +26,7 @@ export async function generateMetadata({ params }: IndustryServicePageProps): Pr
   const { industry: industrySlug, service: serviceSlug } = await params;
   const industry = getIndustryBySlug(industrySlug);
   const service = services.find((item) => item.slug === serviceSlug);
-  if (!industry || !service) {
-    return { title: "Page Not Found" };
-  }
+  if (!industry || !service) notFound();
   const title = `${service.title} for ${industry.industry} Businesses | AI & Automation`;
   const description = `${service.description} We deliver ${service.title.toLowerCase()} for ${industry.industry} businesses across the UAE, with a managed approach and written scope before work starts.`;
   const url = `${SITE_URL}/industries/${industry.slug}/services/${service.slug}`;
@@ -51,9 +51,7 @@ export default async function Page({ params }: IndustryServicePageProps) {
   const industry = getIndustryBySlug(industrySlug);
   const service = services.find((item) => item.slug === serviceSlug);
 
-  if (!industry || !service) {
-    return <NotFound />;
-  }
+  if (!industry || !service) notFound();
 
   const url = `${SITE_URL}/industries/${industry.slug}/services/${service.slug}`;
   const schema = {
@@ -86,7 +84,7 @@ export default async function Page({ params }: IndustryServicePageProps) {
         ]),
         "@id": `${url}#breadcrumb`,
       },
-      faqPageSchema(industry.faqs, `${url}#faq`),
+      faqPageSchema([...(service.faqs ?? []), ...industry.faqs], `${url}#faq`),
     ],
   };
 

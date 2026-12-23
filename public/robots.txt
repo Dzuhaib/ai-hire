@@ -1,4 +1,4 @@
-# AIVized — https://www.aivized.com
+# AIVized - https://www.aivized.com
 
 User-agent: *
 Allow: /
@@ -7,11 +7,12 @@ Content-Signal: ai-train=no, search=yes, ai-input=no
 # Search engines
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 1
 
 User-agent: Bingbot
 Allow: /
-Crawl-delay: 1
+
+User-agent: Baiduspider
+Allow: /
 
 # Social previews
 User-agent: Twitterbot
@@ -23,39 +24,42 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-# AI search & answer crawlers — explicitly allowed for AI SEO
+# AI search and user-triggered crawlers
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-User
 Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# AI training crawlers are not permitted to train models on this site
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
 
 User-agent: cohere-ai
-Allow: /
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
 
 User-agent: Bytespider
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
-# Block AI training crawlers that ignore content signals
-User-agent: CCBot
 Disallow: /
 
 Sitemap: https://www.aivized.com/sitemap.xml

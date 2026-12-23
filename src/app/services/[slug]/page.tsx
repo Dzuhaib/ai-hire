@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { services, servicePageKeywords } from "@/data/servicesData";
 import ServicePage from "@/views/services/ServicePage";
 import { ORG_ID, SITE_URL, breadcrumbSchema, serviceSchema } from "@/lib/schema";
-import NotFound from "../../not-found";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -16,9 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  if (!service) {
-    return { title: "Service Not Found" };
-  }
+  if (!service) notFound();
   const title = `${service.title} | AI Agency UAE`;
   const description = `${service.description} AIVized delivers ${service.title.toLowerCase()} for UAE businesses with a managed approach and a written scope before work starts.`;
   const url = `${SITE_URL}/services/${service.slug}`;
@@ -48,9 +48,7 @@ export default async function Page({ params }: ServiceDetailPageProps) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
 
-  if (!service) {
-    return <NotFound />;
-  }
+  if (!service) notFound();
 
   const url = `${SITE_URL}/services/${service.slug}`;
   const schema = {

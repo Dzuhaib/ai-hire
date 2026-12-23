@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/accordion";
 import { getCityBlogBySlug } from "@/data/cityBlogData";
 import { getBlogExpandedContent } from "@/data/blogExpandedContent";
-import NotFound from "@/views/NotFound";
 
 // Shared UAE hero image until city-specific art is available
 const aiUae = "/assets/locations/ai-support.png";
@@ -39,11 +38,12 @@ const cityHeroImages: Record<string, string> = {
 };
 
 const CityWebsiteChatbotBlog = () => {
-  const { slug } = useParams();
-  const city = slug?.replace("website-chatbot-24-7-", "") || "";
+  const { slug: rawSlug } = useParams();
+  const slug = typeof rawSlug === "string" ? rawSlug : "";
+  const city = slug.replace("website-chatbot-24-7-", "");
   const data = city ? getCityBlogBySlug(city) : undefined;
 
-  if (!data) return <NotFound />;
+  if (!data) return null;
 
   const expandedContent = city ? getBlogExpandedContent(city) : null;
   const heroImage = cityHeroImages[data.slug] || aiUae;

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight, ChevronLeft, ChevronRight as ChevronRightIcon } from "lucide-react";
@@ -10,7 +10,6 @@ import { Footer } from "@/components/Footer";
 import { FinalCTASection } from "@/components/FinalCTASection";
 
 import { allBlogPosts } from "@/data/blogData";
-import { BlogCardsSkeleton } from "@/components/skeletons/SectionSkeletons";
 
 // Import blog images
 const whatsappHero = "/assets/blog/whatsapp-chatbot-hero.png";
@@ -55,12 +54,8 @@ const POSTS_PER_PAGE = 9;
 
 
 const BlogsPage = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
 
-  useEffect(() => {
-    setIsLoading(false);
-  }, []);
   const totalPages = Math.ceil(allBlogPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = allBlogPosts.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
@@ -97,9 +92,6 @@ const BlogsPage = () => {
           </motion.div>
 
           {/* Blog Grid */}
-          {isLoading ? (
-            <BlogCardsSkeleton count={9} />
-          ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {paginatedPosts.map((post, index) => (
               <motion.article
@@ -157,7 +149,6 @@ const BlogsPage = () => {
               </motion.article>
             ))}
           </div>
-          )}
 
           {/* Pagination */}
           {totalPages > 1 && (

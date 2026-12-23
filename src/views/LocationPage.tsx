@@ -25,8 +25,6 @@ import { Footer } from "@/components/Footer";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { LocationVisual } from "@/components/visuals/LandingVisuals";
 
-import NotFound from "./NotFound";
-
 const growthPaths = [
   {
     icon: Search,
@@ -103,7 +101,7 @@ const LocationPage = () => {
   }, [city]);
 
   if (!location) {
-    return <NotFound />;
+    return null;
   }
 
   const faqs = getLocationFaqs(location.city);
@@ -115,6 +113,7 @@ const LocationPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -129,7 +128,7 @@ const LocationPage = () => {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary border border-border mb-6">
                 <MapPin className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-primary">
-                  {location.city}, {location.region}
+                  {location.region !== location.city ? `${location.city}, ${location.region}` : location.city}
                 </span>
               </div>
 
@@ -398,7 +397,7 @@ const LocationPage = () => {
                 Supporting businesses across {location.city}
               </h2>
               <p className="text-muted-foreground mb-6">
-                We work with businesses across {location.city} and the wider {location.region} area. Delivery
+                We work with businesses across {location.city} and the wider UAE. Delivery
                 is remote, with scheduled calls and clear checkpoints throughout the project.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -544,6 +543,7 @@ const LocationPage = () => {
 
       <FinalCTASection />
 
+      </main>
       <Footer />
     </div>
   );

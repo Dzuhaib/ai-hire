@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 import { Facebook, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { OPEN_CONSENT_EVENT } from "@/lib/consent";
 
 const socials = [
   { label: "Facebook", href: "https://www.facebook.com/aivized", icon: Facebook },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/ai-vized/", icon: Linkedin },
-  { label: "Instagram", href: "https://www.instagram.com/aivizedofficial?igsh=NTZqdHE0dmN3MDA3", icon: Instagram },
+  { label: "Instagram", href: "https://www.instagram.com/aivizedofficial/", icon: Instagram },
 ];
 
 const footerColumns = [
@@ -61,8 +62,8 @@ export const Footer = () => {
               <Image
                 src="/logo/logo.png"
                 alt="AIVized"
-                width={2172}
-                height={724}
+                width={600}
+                height={200}
                 className="h-11 w-auto"
               />
             </Link>
@@ -111,6 +112,17 @@ export const Footer = () => {
                     </Link>
                   </li>
                 ))}
+                {column.title === "Legal" && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      Cookie settings
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

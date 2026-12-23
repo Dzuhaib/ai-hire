@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 
 const keyId = 'CDoJmkhrsM3RJG5EkpWfzTQLmgUHJxpBRJiZ5D_fCW4'
+const CANONICAL_AUTHORITY = process.env.WEB_BOT_AUTH_AUTHORITY || 'www.aivized.com'
 
 const jwks = {
   keys: [
@@ -13,14 +14,13 @@ const jwks = {
   ],
 }
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   const body = JSON.stringify(jwks)
-  const host = req.headers.get('host') || 'www.aivized.com'
   const privateKeyBase64 = process.env.WEB_BOT_AUTH_PRIVATE_KEY
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/http-message-signatures-directory+json',
-    'Cache-Control': 'public, max-age=86400',
+    'Cache-Control': 'no-store',
   }
 
   if (privateKeyBase64) {
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 
     const sigParams = `("@authority";req);alg="ed25519";keyid="${keyId}";nonce="${nonce}";tag="http-message-signatures-directory";created=${now};expires=${expires}`
 
-    const signatureBase = `"@authority": ${host}\n"@signature-params": ${sigParams}\n`
+    const signatureBase = `"@authority": ${CANONICAL_AUTHORITY}\n"@signature-params": ${sigParams}\n`
 
     const privateKey = crypto.createPrivateKey({
       key: Buffer.from(privateKeyBase64, 'base64'),

@@ -6,21 +6,19 @@
       "type": "read",
       "description": "Read full site information about AIVized AI systems, automation, SEO and GEO, digital marketing, web development, desktop software, and UGC AI videos for UAE businesses",
       "url": "https://www.aivized.com/llms-full.txt",
-      "sha256": ""
+      "sha256": "b9b3cc694abcb4e8bdcdd05a3700bece253b50cc7ba1b3700ca25d877cc2c816"
     },
     {
       "name": "industries",
       "type": "read",
       "description": "Browse AI, automation, and digital growth services by industry — restaurants, real estate, e-commerce, healthcare, legal, fitness, travel",
-      "url": "https://www.aivized.com/industries",
-      "sha256": ""
+      "url": "https://www.aivized.com/industries"
     },
     {
       "name": "locations",
       "type": "read",
       "description": "View AIVized service availability across 8 UAE locations",
-      "url": "https://www.aivized.com/locations",
-      "sha256": ""
+      "url": "https://www.aivized.com/locations"
     }
   ]
 }

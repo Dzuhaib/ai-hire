@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { MagneticButton } from "./MagneticButton";
 import { ProjectBriefVisual } from "./visuals/LandingVisuals";
 import { ArrowRight, Check, Mail } from "lucide-react";
 
@@ -68,11 +67,9 @@ export const FinalCTASection = () => {
                 transition={{ duration: 0.5, delay: 0.16 }}
                 className="flex flex-col items-start gap-3 sm:flex-row sm:items-center"
               >
-                <Link href="/contact">
-                  <MagneticButton className="btn-primary group">
-                    Book a Free Consultation
-                    <ArrowRight className="ml-2 inline-block h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </MagneticButton>
+                <Link href="/contact" className="btn-primary group">
+                  Book a Free Consultation
+                  <ArrowRight className="ml-2 inline-block h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a
                   href="mailto:info@aivized.com"

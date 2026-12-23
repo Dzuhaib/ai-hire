@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Script from "next/script";
 import { motion } from "framer-motion";
 import { MapPin, Mail, Clock, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -23,6 +24,8 @@ const SUBJECTS = [
 
 type Status = "idle" | "sending" | "success" | "error";
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
 const ContactPage = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -38,6 +41,7 @@ const ContactPage = () => {
       subject: String(formData.get("subject") ?? ""),
       message: String(formData.get("message") ?? ""),
       company: String(formData.get("company") ?? ""),
+      turnstileToken: String(formData.get("cf-turnstile-response") ?? ""),
     };
 
     setStatus("sending");
@@ -58,6 +62,7 @@ const ContactPage = () => {
       }
 
       form.reset();
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset?.();
       setStatus("success");
     } catch {
       setError("Network error. Please check your connection and try again.");
@@ -68,6 +73,10 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <main id="main-content">
+      {TURNSTILE_SITE_KEY && (
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+      )}
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-secondary/20">
@@ -133,7 +142,7 @@ const ContactPage = () => {
           <div className="max-w-2xl mx-auto">
             <div className="card-premium p-8">
               <h2 className="text-2xl font-semibold mb-6">Send Us a Message</h2>
-              <form className="space-y-4" onSubmit={handleSubmit}>
+              <form className="space-y-4" onSubmit={handleSubmit} noValidate={false}>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="text-sm font-medium mb-1 block">Your Name</label>
@@ -145,6 +154,8 @@ const ContactPage = () => {
                       minLength={2}
                       maxLength={100}
                       autoComplete="name"
+                      aria-invalid={status === "error"}
+                      aria-describedby={status === "error" ? "contact-form-status" : undefined}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
                       placeholder="John Smith"
                     />
@@ -158,6 +169,8 @@ const ContactPage = () => {
                       required
                       maxLength={200}
                       autoComplete="email"
+                      aria-invalid={status === "error"}
+                      aria-describedby={status === "error" ? "contact-form-status" : undefined}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
                       placeholder="john@example.com"
                     />
@@ -185,10 +198,16 @@ const ContactPage = () => {
                     required
                     minLength={10}
                     maxLength={5000}
+                    aria-invalid={status === "error"}
+                    aria-describedby={status === "error" ? "contact-form-status" : undefined}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none h-32 resize-none"
                     placeholder="Tell us about your project or the problem you are trying to solve..."
                   />
                 </div>
+
+                {TURNSTILE_SITE_KEY && (
+                  <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light" />
+                )}
 
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="company">Company</label>
@@ -206,7 +225,7 @@ const ContactPage = () => {
                   )}
                 </Button>
 
-                <div aria-live="polite" className="text-sm">
+                <div id="contact-form-status" aria-live="polite" className="text-sm">
                   {status === "success" && (
                     <p className="flex items-center gap-2 text-green-600">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -226,6 +245,7 @@ const ContactPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

@@ -95,7 +95,7 @@ const AIChatbotVsLiveChatBlog = () => {
               This is where AI chatbots have an undeniable advantage. Over 40% of website enquiries happen outside standard business hours, including evenings, weekends, and public holidays. Live chat agents simply can't cover these hours without significant additional cost.
             </p>
             <p>
-              An AI chatbot doesn't have off-hours. Whether a customer lands on your website at 2pm or 2am, they get an instant response. For businesses in <Link href="/industries/restaurant" className="text-primary hover:underline">hospitality</Link>, <Link href="/industries/real-estate" className="text-primary hover:underline">property</Link>, and <Link href="/industries/ecommerce" className="text-primary hover:underline">e-commerce</Link>, where customers shop around the clock, this constant availability directly translates to more captured leads.
+              An AI chatbot doesn't have off-hours. Whether a customer lands on your website at 2pm or 2am, they get an instant response. For businesses in <Link href="/industries/restaurants" className="text-primary hover:underline">hospitality</Link>, <Link href="/industries/real-estate" className="text-primary hover:underline">property</Link>, and <Link href="/industries/ecommerce" className="text-primary hover:underline">e-commerce</Link>, where customers shop around the clock, this constant availability directly translates to more captured leads.
             </p>
 
             <BlogInlineImage src={vsInline2} alt="Clock showing 3am with glowing chat notification bubbles" />
