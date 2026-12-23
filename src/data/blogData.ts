@@ -229,7 +229,7 @@ export const blogPosts: BlogPost[] = [
       "ai services dubai",
       "ai automation agency dubai"
     ],
-    heroImage: "/assets/locations/ai-support.png"
+    heroImage: "/assets/blog/ai-agency-dubai-hero.png"
   }
 ];
 
@@ -248,7 +248,7 @@ export const cityBlogEntries: BlogPost[] = cityNames.map(city => {
     readTime: "7 min read",
     category: "Website Chatbot",
     keywords: [`website chatbot ${city.toLowerCase()}`, `24/7 chatbot ${city.toLowerCase()}`, `managed AI chatbot ${city.toLowerCase()}`, "ai chatbot for small business uae"],
-    heroImage: "/assets/locations/ai-support.png",
+    heroImage: `/assets/blog/city-chatbot-${slug}-hero.png`,
   };
 });
 

@@ -18,24 +18,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getCityBlogBySlug } from "@/data/cityBlogData";
+import { getBlogBySlug } from "@/data/blogData";
 import { getBlogExpandedContent } from "@/data/blogExpandedContent";
 
-// Shared UAE hero image until city-specific art is available
-const aiUae = "/assets/locations/ai-support.png";
 const cityInline1 = "/assets/blog/city-chatbot-inline-1.png";
 const cityInline2 = "/assets/blog/city-chatbot-inline-2.png";
 const cityInline3 = "/assets/blog/city-chatbot-inline-3.png";
-
-const cityHeroImages: Record<string, string> = {
-  dubai: aiUae,
-  "abu-dhabi": aiUae,
-  sharjah: aiUae,
-  ajman: aiUae,
-  "ras-al-khaimah": aiUae,
-  fujairah: aiUae,
-  "umm-al-quwain": aiUae,
-  "al-ain": aiUae,
-};
 
 const CityWebsiteChatbotBlog = () => {
   const { slug: rawSlug } = useParams();
@@ -46,8 +34,8 @@ const CityWebsiteChatbotBlog = () => {
   if (!data) return null;
 
   const expandedContent = city ? getBlogExpandedContent(city) : null;
-  const heroImage = cityHeroImages[data.slug] || aiUae;
   const blogSlug = `website-chatbot-24-7-${data.slug}`;
+  const heroImage = getBlogBySlug(blogSlug)?.heroImage ?? "/og-image.png";
   const canonicalUrl = `https://www.aivized.com/blog/${blogSlug}`;
 
   return (

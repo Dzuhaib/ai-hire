@@ -11,45 +11,6 @@ import { FinalCTASection } from "@/components/FinalCTASection";
 
 import { allBlogPosts } from "@/data/blogData";
 
-// Import blog images
-const whatsappHero = "/assets/blog/whatsapp-chatbot-hero.png";
-const websiteHero = "/assets/blog/website-chatbot-hero.png";
-const instagramHero = "/assets/blog/instagram-chatbot-hero.png";
-const outsourcedHero = "/assets/blog/outsourced-chat-agents-hero.png";
-const aiProvidersHero = "/assets/blog/ai-service-providers-hero.png";
-const aiPersonalHero = "/assets/blog/ai-personal-assistant-hero.png";
-const aiAutomationHero = "/assets/blog/ai-automation-uae-hero.png";
-const aiChatbotGuideHero = "/assets/blog/ai-chatbot-guide-hero.png";
-const reduceMissedLeadsHero = "/assets/blog/reduce-missed-leads-hero.png";
-const aiChatbotVsLiveChatHero = "/assets/blog/ai-chatbot-vs-live-chat-hero.png";
-const automateEnquiriesHero = "/assets/blog/automate-enquiries-personal-touch-hero.png";
-
-// City hero images share a single UAE support image until city-specific art is available
-const aiUae = "/assets/locations/ai-support.png";
-
-const imageMap: Record<string, string> = {
-  "whatsapp-chatbot-uae-business": whatsappHero,
-  "website-chatbot-small-business": websiteHero,
-  "instagram-chatbot-social-media": instagramHero,
-  "outsourced-chat-agents-abu-dhabi": outsourcedHero,
-  "ai-service-providers-uae": aiProvidersHero,
-  "ai-personal-assistant-near-me": aiPersonalHero,
-  "ai-automation-uae-business": aiAutomationHero,
-  "ai-chatbot-small-business-uae-guide": aiChatbotGuideHero,
-  "reduce-missed-leads-website": reduceMissedLeadsHero,
-  "ai-chatbot-vs-live-chat-uae": aiChatbotVsLiveChatHero,
-  "automate-customer-enquiries-personal-touch": automateEnquiriesHero,
-  "ai-agency-dubai": aiUae,
-  "website-chatbot-24-7-dubai": aiUae,
-  "website-chatbot-24-7-abu-dhabi": aiUae,
-  "website-chatbot-24-7-sharjah": aiUae,
-  "website-chatbot-24-7-ajman": aiUae,
-  "website-chatbot-24-7-ras-al-khaimah": aiUae,
-  "website-chatbot-24-7-fujairah": aiUae,
-  "website-chatbot-24-7-umm-al-quwain": aiUae,
-  "website-chatbot-24-7-al-ain": aiUae,
-};
-
 const POSTS_PER_PAGE = 9;
 
 
@@ -104,7 +65,7 @@ const BlogsPage = () => {
                 <Link href={`/blog/${post.slug}`} className="block">
                   <div className="relative overflow-hidden rounded-2xl mb-4 aspect-video bg-secondary">
                     <Image
-                      src={imageMap[post.slug] || '/assets/blog/whatsapp-chatbot-hero.png'}
+                      src={post.heroImage}
                       alt={post.title}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"

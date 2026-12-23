@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const heroImage = "/assets/locations/ai-support.png";
+const heroImage = "/assets/blog/ai-agency-dubai-hero.png";
 
 const AIAgencyDubai = () => {
   const faqs = [
