@@ -11,9 +11,12 @@ export interface LaunchpadTokenPayload {
 }
 
 function getSigningSecret() {
-  const secret = process.env.LAUNCHPAD_SIGNING_SECRET || process.env.CRON_SECRET;
+  const secret =
+    process.env.LAUNCHPAD_SIGNING_SECRET ||
+    process.env.CRON_SECRET ||
+    process.env.RESEND_API_KEY;
   if (!secret) {
-    throw new Error("LAUNCHPAD_SIGNING_SECRET or CRON_SECRET is not configured.");
+    throw new Error("No signing secret is configured for Launchpad verification links.");
   }
   return secret;
 }
