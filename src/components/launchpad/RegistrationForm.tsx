@@ -560,9 +560,15 @@ export function RegistrationForm() {
           </div>
         ) : null}
 
-        <div className="sr-only" aria-hidden="true">
-          <label htmlFor="companyWebsite">Company website</label>
-          <input id="companyWebsite" name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />
+        <div className="hidden" aria-hidden="true">
+          <input
+            id="lp_hp_7f3a"
+            name="lp_hp_7f3a"
+            type="text"
+            tabIndex={-1}
+            autoComplete="new-password"
+            defaultValue=""
+          />
         </div>
 
         <button type="submit" disabled={status === "submitting"} className="btn-primary w-full px-5 py-3.5 text-sm">

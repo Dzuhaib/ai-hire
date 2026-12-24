@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "Invalid form submission." }, { status: 400, headers: noStore });
     }
 
-    if (textField(formData, "companyWebsite")) {
+    if (textField(formData, "lp_hp_7f3a")) {
       return NextResponse.json(
         { ok: false, error: "Unable to process this submission. Please refresh the page and try again." },
         { status: 400, headers: noStore },
