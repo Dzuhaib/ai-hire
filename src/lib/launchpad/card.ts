@@ -22,8 +22,8 @@ export interface GeneratedParticipantCard {
   fileNameBase: string;
 }
 
-const CARD_WIDTH = 1200;
-const CARD_HEIGHT = 750;
+const CARD_WIDTH = 1080;
+const CARD_HEIGHT = 1350;
 
 let cachedLogo: Buffer | null = null;
 
@@ -42,17 +42,18 @@ function getInitials(name: string) {
 
 function getNameFontSize(name: string) {
   const length = name.trim().length;
-  if (length <= 20) return 58;
-  if (length <= 30) return 50;
-  if (length <= 44) return 42;
-  return 35;
+  if (length <= 16) return 88;
+  if (length <= 26) return 74;
+  if (length <= 40) return 60;
+  if (length <= 55) return 50;
+  return 44;
 }
 
 async function preparePhoto(photo: Buffer) {
   return sharp(photo)
     .rotate()
-    .resize(560, 660, { fit: "cover", position: "attention" })
-    .jpeg({ quality: 88, mozjpeg: true })
+    .resize(560, 560, { fit: "cover", position: "attention" })
+    .jpeg({ quality: 90, mozjpeg: true })
     .toBuffer();
 }
 
@@ -74,7 +75,7 @@ export async function generateParticipantCard({
     QRCode.toDataURL(verificationUrl, {
       errorCorrectionLevel: "M",
       margin: 1,
-      width: 440,
+      width: 480,
       color: { dark: "#112B24", light: "#FFFFFF" },
     }),
     photo ? preparePhoto(photo) : Promise.resolve(null),
@@ -82,175 +83,203 @@ export async function generateParticipantCard({
   ]);
 
   const logoDataUrl = `data:image/png;base64,${logo.toString("base64")}`;
+
+  const centerX = CARD_WIDTH / 2;
   const nameFontSize = getNameFontSize(fullName);
-  const nameLines = wrapText(fonts.display, fullName, nameFontSize, 672, 3);
-  const lineHeight = Math.round(nameFontSize * 1.12);
-  const nameStartY = 310;
+  const nameLines = wrapText(fonts.display, fullName, nameFontSize, 920, 3);
+  const nameLineHeight = Math.round(nameFontSize * 1.1);
+  const nameStartY = 525;
   const nameText = nameLines
     .map((line, index) =>
       textToPath(fonts.display, line, {
-        x: 60,
-        y: nameStartY + index * lineHeight,
+        x: centerX,
+        y: nameStartY + index * nameLineHeight,
         fontSize: nameFontSize,
         fill: "#F8F3EA",
+        anchor: "middle",
       }),
     )
     .join("");
 
-  const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "PARTICIPANT CARD";
+  const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "SOLO · PARTICIPANT CARD";
   const roleLabel = isTeam ? "TEAM OWNER" : "SOLO PARTICIPANT";
-  const rolePillWidth = Math.ceil(measureText(fonts.bold, roleLabel, 12.5, 2.2)) + 38;
   const topPillText = "AI LAUNCHPAD 2027";
-  const topPillFontSize = 11.5;
-  const topPillTracking = 2.1;
-  const topPillWidth = Math.ceil(measureText(fonts.bold, topPillText, topPillFontSize, topPillTracking) + 36);
-  const topPillX = 746 - topPillWidth;
+  const topPillFontSize = 13;
+  const topPillTracking = 2.4;
+  const topPillWidth = Math.ceil(measureText(fonts.bold, topPillText, topPillFontSize, topPillTracking) + 38);
 
   let teamText = "";
   if (isTeam) {
-    const lastBaseline = nameStartY + Math.max(0, nameLines.length - 1) * lineHeight;
-    const teamBaseline = Math.min(lastBaseline + 56, 446);
-    const summary = truncateText(fonts.semibold, `Team: ${teamName} · ${teamSize} members`, 21, 664);
+    const lastBaseline = nameStartY + Math.max(0, nameLines.length - 1) * nameLineHeight;
+    const teamBaseline = lastBaseline + (nameLines.length === 1 ? 76 : 58);
+    const summary = truncateText(fonts.semibold, `Team: ${teamName} · ${teamSize} members`, 30, 920);
     teamText += textToPath(fonts.semibold, summary, {
-      x: 60,
+      x: centerX,
       y: teamBaseline,
-      fontSize: 21,
+      fontSize: 30,
       fill: "#F0B59C",
+      anchor: "middle",
     });
     if (memberNames.length > 0) {
-      const membersLine = truncateText(fonts.regular, `Members: ${memberNames.join(", ")}`, 13, 664);
+      const membersLine = truncateText(fonts.regular, `Members: ${memberNames.join(", ")}`, 19, 920);
       teamText += textToPath(fonts.regular, membersLine, {
-        x: 60,
-        y: teamBaseline + 26,
-        fontSize: 13,
+        x: centerX,
+        y: teamBaseline + 42,
+        fontSize: 19,
         fill: "#C8B8A7",
+        anchor: "middle",
       });
     }
   }
 
   const avatar = processedPhoto
-    ? `<image x="860" y="56" width="280" height="330" href="data:image/jpeg;base64,${processedPhoto.toString("base64")}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
-    : `<rect x="860" y="56" width="280" height="330" rx="28" fill="#BE5A38" />
+    ? `<image x="772" y="76" width="240" height="240" href="data:image/jpeg;base64,${processedPhoto.toString("base64")}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
+    : `<circle cx="892" cy="196" r="120" fill="#BE5A38" />
        ${textToPath(fonts.bold, getInitials(fullName), {
-         x: 1000,
-         y: 252,
-         fontSize: 92,
+         x: 892,
+         y: 230,
+         fontSize: 88,
          fill: "#F8F3EA",
          anchor: "middle",
        })}`;
 
-  const footerTagline = fitText(fonts.semibold, LAUNCHPAD.tagline, 16, 520);
+  const darkTagline = fitText(fonts.semibold, LAUNCHPAD.tagline, 16, 880);
+  const rolePillWidth = Math.ceil(measureText(fonts.bold, roleLabel, 12.5, 2.2)) + 38;
+  const registeredPillX = 72;
+  const registeredPillWidth = 188;
+  const rolePillX = registeredPillX + registeredPillWidth + 12;
+
+  const qrBoxX = 788;
+  const qrBoxY = 1048;
+  const qrBoxSize = 220;
+  const qrSize = 188;
+  const qrX = qrBoxX + (qrBoxSize - qrSize) / 2;
+  const qrY = qrBoxY + (qrBoxSize - qrSize) / 2;
+  const qrCenterX = qrBoxX + qrBoxSize / 2;
 
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
       <defs>
         <clipPath id="photoClip">
-          <rect x="860" y="56" width="280" height="330" rx="28" />
+          <circle cx="892" cy="196" r="120" />
         </clipPath>
       </defs>
 
-      <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="#F3EBDD" />
-      <rect width="800" height="${CARD_HEIGHT}" fill="#112B24" />
+      <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="#112B24" />
 
-      <circle cx="788" cy="18" r="190" fill="#BE5A38" opacity="0.16" />
-      <circle cx="770" cy="742" r="210" fill="#79A58D" opacity="0.12" />
-      <circle cx="760" cy="392" r="105" fill="none" stroke="#F8F3EA" stroke-opacity="0.07" stroke-width="1.5" />
-      <circle cx="760" cy="392" r="140" fill="none" stroke="#F8F3EA" stroke-opacity="0.05" stroke-width="1.5" />
+      <circle cx="930" cy="130" r="280" fill="#BE5A38" opacity="0.13" />
+      <circle cx="60" cy="980" r="320" fill="#79A58D" opacity="0.11" />
+      <circle cx="1040" cy="760" r="170" fill="#BE5A38" opacity="0.08" />
+      <circle cx="890" cy="196" r="242" fill="none" stroke="#F8F3EA" stroke-opacity="0.05" stroke-width="1.5" />
+      <circle cx="890" cy="196" r="198" fill="none" stroke="#F8F3EA" stroke-opacity="0.06" stroke-width="1.5" />
+      <circle cx="84" cy="610" r="150" fill="none" stroke="#F8F3EA" stroke-opacity="0.045" stroke-width="1.5" />
+      <circle cx="84" cy="610" r="205" fill="none" stroke="#F8F3EA" stroke-opacity="0.035" stroke-width="1.5" />
 
-      <rect x="800" y="0" width="8" height="${CARD_HEIGHT}" fill="#BE5A38" />
+      <path d="M0 1042 Q0 1000 42 1000 L1038 1000 Q1080 1000 1080 1042 L1080 1350 L0 1350 Z" fill="#F3EBDD" />
 
-      <rect x="56" y="48" width="366" height="128" rx="24" fill="#F5EFE4" />
-      <image x="82" y="60" width="314" height="104.67" href="${logoDataUrl}" />
+      <rect x="72" y="72" width="300" height="104" rx="24" fill="#F5EFE4" />
+      <image x="96" y="82" width="252" height="84" href="${logoDataUrl}" />
 
-      <rect x="${topPillX}" y="68" width="${topPillWidth}" height="36" rx="18" fill="#BE5A38" />
+      <rect x="72" y="204" width="${topPillWidth}" height="40" rx="20" fill="#BE5A38" />
       ${textToPath(fonts.bold, topPillText, {
-        x: topPillX + topPillWidth / 2,
-        y: 91.5,
+        x: 72 + topPillWidth / 2,
+        y: 229.5,
         fontSize: topPillFontSize,
         fill: "#F8F3EA",
         anchor: "middle",
         letterSpacing: topPillTracking,
       })}
 
+      <circle cx="892" cy="196" r="148" fill="none" stroke="#F8F3EA" stroke-opacity="0.12" stroke-width="1.5" />
+      <circle cx="892" cy="196" r="138" fill="none" stroke="#BE5A38" stroke-opacity="0.7" stroke-width="3" />
+      ${avatar}
+      <circle cx="892" cy="196" r="120" fill="none" stroke="#F8F3EA" stroke-opacity="0.34" stroke-width="2" />
+
+      <line x1="512" y1="378" x2="568" y2="378" stroke="#BE5A38" stroke-width="3" stroke-linecap="round" />
       ${textToPath(fonts.bold, cardLabel, {
-        x: 60,
-        y: 236,
-        fontSize: 13,
+        x: centerX,
+        y: 414,
+        fontSize: 13.5,
         fill: "#D9C9B7",
-        letterSpacing: 3.6,
+        anchor: "middle",
+        letterSpacing: 4.2,
       })}
       ${nameText}
       ${teamText}
 
-      <line x1="60" y1="484" x2="736" y2="484" stroke="#F8F3EA" stroke-opacity="0.16" stroke-width="1.5" />
-      ${textToPath(fonts.bold, "PARTICIPANT ID", {
-        x: 60,
-        y: 522,
-        fontSize: 12.5,
+      ${textToPath(fonts.semibold, darkTagline.text, {
+        x: centerX,
+        y: 930,
+        fontSize: darkTagline.fontSize,
         fill: "#D9C9B7",
+        anchor: "middle",
+        opacity: 0.88,
+      })}
+
+      ${textToPath(fonts.bold, "PARTICIPANT ID", {
+        x: 72,
+        y: 1078,
+        fontSize: 13,
+        fill: "#68766E",
         letterSpacing: 3.2,
       })}
       ${textToPath(fonts.mono, participantId, {
-        x: 60,
-        y: 562,
-        fontSize: 30,
-        fill: "#F8F3EA",
-        letterSpacing: 1.4,
+        x: 72,
+        y: 1140,
+        fontSize: 38,
+        fill: "#112B24",
+        letterSpacing: 1.6,
       })}
 
-      <rect x="60" y="590" width="188" height="44" rx="22" fill="#BE5A38" />
-      <circle cx="86" cy="612" r="4.5" fill="#F8F3EA" />
+      <rect x="${registeredPillX}" y="1174" width="${registeredPillWidth}" height="48" rx="24" fill="#BE5A38" />
+      <circle cx="98" cy="1198" r="4.5" fill="#F8F3EA" />
       ${textToPath(fonts.bold, "REGISTERED", {
-        x: 104,
-        y: 617,
+        x: 116,
+        y: 1202.5,
         fontSize: 12.5,
         fill: "#F8F3EA",
         letterSpacing: 2.2,
       })}
-
-      <rect x="260" y="590" width="${rolePillWidth}" height="44" rx="22" fill="#F8F3EA" fill-opacity="0.08" stroke="#F8F3EA" stroke-opacity="0.24" stroke-width="1.3" />
+      <rect x="${rolePillX}" y="1174" width="${rolePillWidth}" height="48" rx="24" fill="#112B24" />
       ${textToPath(fonts.bold, roleLabel, {
-        x: 260 + rolePillWidth / 2,
-        y: 617,
+        x: rolePillX + rolePillWidth / 2,
+        y: 1202.5,
         fontSize: 12.5,
         fill: "#F8F3EA",
         anchor: "middle",
         letterSpacing: 2.2,
       })}
 
-      <line x1="60" y1="660" x2="736" y2="660" stroke="#F8F3EA" stroke-opacity="0.12" stroke-width="1.5" />
-      ${textToPath(fonts.semibold, footerTagline.text, {
-        x: 60,
-        y: 696,
-        fontSize: footerTagline.fontSize,
-        fill: "#D9C9B7",
-      })}
+      <line x1="72" y1="1262" x2="720" y2="1262" stroke="#112B24" stroke-opacity="0.14" stroke-width="1.5" />
       ${textToPath(fonts.bold, "www.aivized.com", {
-        x: 736,
-        y: 696,
-        fontSize: 14,
-        fill: "#8FB6A0",
-        anchor: "end",
-        letterSpacing: 0.6,
+        x: 72,
+        y: 1302,
+        fontSize: 17,
+        fill: "#112B24",
+        letterSpacing: 0.4,
+      })}
+      ${textToPath(fonts.semibold, "AIVIZED · AI LAUNCHPAD 2027", {
+        x: 72,
+        y: 1328,
+        fontSize: 11.5,
+        fill: "#68766E",
+        letterSpacing: 1.8,
       })}
 
-      ${avatar}
-      <rect x="860" y="56" width="280" height="330" rx="28" fill="none" stroke="#112B24" stroke-opacity="0.14" stroke-width="2" />
-
-      <rect x="888" y="424" width="224" height="224" rx="20" fill="#FFFFFF" stroke="#112B24" stroke-opacity="0.08" stroke-width="1.5" />
-      <image x="900" y="436" width="200" height="200" href="${qrDataUrl}" />
+      <rect x="${qrBoxX}" y="${qrBoxY}" width="${qrBoxSize}" height="${qrBoxSize}" rx="22" fill="#FFFFFF" stroke="#112B24" stroke-opacity="0.08" stroke-width="1.5" />
+      <image x="${qrX}" y="${qrY}" width="${qrSize}" height="${qrSize}" href="${qrDataUrl}" />
       ${textToPath(fonts.bold, "SCAN TO VERIFY", {
-        x: 1000,
-        y: 680,
-        fontSize: 12.5,
+        x: qrCenterX,
+        y: 1298,
+        fontSize: 13,
         fill: "#112B24",
         anchor: "middle",
-        letterSpacing: 2.6,
+        letterSpacing: 2.4,
       })}
       ${textToPath(fonts.regular, LAUNCHPAD.cardTagline, {
-        x: 1000,
-        y: 706,
-        fontSize: 12.5,
+        x: qrCenterX,
+        y: 1323,
+        fontSize: 14,
         fill: "#5D6F67",
         anchor: "middle",
       })}
@@ -266,9 +295,9 @@ export async function generateParticipantCard({
   pdfDoc.setKeywords(["AIVIZED", "AI Launchpad 2027", "participant card", participantId]);
   pdfDoc.setCreator("AIVIZED");
   pdfDoc.setProducer("AIVIZED");
-  const page = pdfDoc.addPage([960, 600]);
+  const page = pdfDoc.addPage([720, 900]);
   const embeddedPng = await pdfDoc.embedPng(png);
-  page.drawImage(embeddedPng, { x: 0, y: 0, width: 960, height: 600 });
+  page.drawImage(embeddedPng, { x: 0, y: 0, width: 720, height: 900 });
   const pdf = Buffer.from(await pdfDoc.save());
 
   return {
