@@ -49,7 +49,7 @@ const PrivacyPolicy = () => {
                 <h3 className="text-xl font-semibold mb-3 mt-6">Information You Provide Directly:</h3>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Contact form details: your name, email address, chosen subject, and message</li>
-                  <li>AI Launchpad 2027 registration details: your name, email address, WhatsApp number, learning level, primary technical skill, institute or learning platform, city, country, optional profile links, optional product idea, referral source, optional profile photo, and confirmation that you accept the program rules</li>
+                  <li>AI Launchpad 2027 registration details: your name, email address, WhatsApp number, learning level, primary technical skill, institute or learning platform, city, country, optional profile links, optional product idea, referral source, optional profile photo, registration type (solo or team), team name and teammate names if you register as a team, and confirmation that you accept the program rules</li>
                   <li>Business information you share when discussing or scoping a project (for example your website, services, FAQs, and system requirements)</li>
                   <li>Communications and correspondence with our team</li>
                   <li>Feedback and survey responses you choose to provide</li>

@@ -98,6 +98,9 @@ function buildParticipantHtml(input: LaunchpadEmailInput) {
   const firstName = registration.fullName.split(/\s+/)[0] || registration.fullName;
   const siteUrl = getLaunchpadSiteUrl();
   const adminEmail = getAdminEmail();
+  const isTeam = registration.registrationType === "team";
+  const teamSize = registration.teamMembers.length + 1;
+  const roleLabel = isTeam ? `Team owner · ${registration.teamName} (${teamSize} members including you)` : "Solo participant";
 
   return `
     <div style="margin:0;padding:24px 12px;background:#F3EBDD;font-family:Arial,Helvetica,sans-serif;color:#15241F">
@@ -110,14 +113,16 @@ function buildParticipantHtml(input: LaunchpadEmailInput) {
             <p style="margin:0 0 12px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A5538;font-weight:700">Registration confirmed</p>
             <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;font-weight:700;color:#15241F">You're on the Launchpad.</h1>
             <p style="margin:0 0 16px;font-size:16px;line-height:1.65">Hello ${escapeHtml(firstName)},</p>
-            <p style="margin:0 0 16px;font-size:16px;line-height:1.65">Your registration for <strong>AIVIZED AI Launchpad 2027</strong> is confirmed.</p>
+            <p style="margin:0 0 16px;font-size:16px;line-height:1.65">Your registration for <strong>AIVIZED AI Launchpad 2027</strong> is confirmed${isTeam ? ` as the <strong>team owner</strong> of <strong>${escapeHtml(registration.teamName)}</strong>` : " as a <strong>solo participant</strong>"}.</p>
+            ${isTeam ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.65">Team members (${teamSize} including you): ${escapeHtml(registration.teamMembers.join(", "))}</p>` : ""}
             <div style="margin:22px 0;padding:20px 22px;background:#112B24;border-radius:14px;color:#F8F3EA">
               <p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C8B8A7;font-weight:700">Participant ID</p>
               <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:24px;font-weight:700;letter-spacing:1px">${escapeHtml(participantId)}</p>
               <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Status: <strong style="color:#F8F3EA">Registered</strong> · ${escapeHtml(LAUNCHPAD.name)}</p>
+              <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Registration type: <strong style="color:#F8F3EA">${escapeHtml(roleLabel)}</strong></p>
             </div>
             <p style="margin:0 0 16px;font-size:16px;line-height:1.65">AIVIZED AI Launchpad is designed to help students and developers move beyond learning and start building real-world AI products.</p>
-            <p style="margin:0 0 16px;font-size:16px;line-height:1.65">Your digital participant card is attached to this email as a PNG image and a PDF. You can also open your verified participant pass online:</p>
+            <p style="margin:0 0 16px;font-size:16px;line-height:1.65">${isTeam ? "As team owner, your digital participant card is attached to this email as a PNG image and a PDF. The card is issued only to you as the team owner; teammates do not receive separate cards." : "Your digital participant card is attached to this email as a PNG image and a PDF."} You can also open your verified participant pass online:</p>
             <p style="margin:22px 0 24px">
               <a href="${escapeHtml(verificationUrl)}" style="display:inline-block;padding:14px 24px;background:#BE5A38;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;border-radius:10px">View my participant pass</a>
             </p>
@@ -158,17 +163,24 @@ function buildAdminHtml(input: LaunchpadEmailInput) {
   const referralSource = registration.referralSource
     ? labelFor(REFERRAL_SOURCES, registration.referralSource)
     : "Not provided";
+  const isTeam = registration.registrationType === "team";
+  const teamSize = registration.teamMembers.length + 1;
+  const roleLabel = isTeam ? `Team owner — ${registration.teamName} (${teamSize} members)` : "Solo participant";
 
   return `
     <div style="margin:0;padding:24px 12px;background:#F3EBDD;font-family:Arial,Helvetica,sans-serif;color:#15241F">
       <div style="max-width:680px;margin:0 auto;background:#FFFFFF;border:1px solid #E6DDD0;border-top:5px solid #BE5A38;border-radius:16px;padding:30px">
         <p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A5538;font-weight:700">AIVIZED AI Launchpad 2027</p>
-        <h1 style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;color:#15241F">New participant registration</h1>
-        <p style="margin:0 0 24px;font-size:14px;color:#58685F">${escapeHtml(registration.fullName)} registered successfully. The participant card, PDF, and profile photo (if uploaded) are attached.</p>
+        <h1 style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;color:#15241F">New ${isTeam ? "team owner" : "participant"} registration</h1>
+        <p style="margin:0 0 24px;font-size:14px;color:#58685F">${escapeHtml(registration.fullName)} registered successfully${isTeam ? ` as team owner of ${escapeHtml(registration.teamName)}` : " as a solo participant"}. The team owner card, PDF, and profile photo (if uploaded) are attached.</p>
 
-        <h2 style="margin:0 0 8px;font-size:16px;color:#15241F">Participant</h2>
+        <h2 style="margin:0 0 8px;font-size:16px;color:#15241F">${isTeam ? "Team owner" : "Participant"}</h2>
         <table style="width:100%;border-collapse:collapse;margin-bottom:22px">
           ${detailRow("Full name", registration.fullName)}
+          ${detailRow("Registration type", roleLabel)}
+          ${isTeam ? detailRow("Team name", registration.teamName) : ""}
+          ${isTeam ? detailRow("Team size", `${teamSize} members including the owner`) : ""}
+          ${isTeam ? detailRow("Team members", registration.teamMembers.join(", ")) : ""}
           ${detailRow("Email", registration.email)}
           ${detailRow("WhatsApp", registration.whatsapp)}
           ${detailRow("Participant ID", participantId)}
@@ -246,7 +258,10 @@ export async function sendAdminRegistrationEmail(input: LaunchpadEmailInput): Pr
     from: getFromEmail(),
     to: [getAdminEmail()],
     reply_to: input.registration.email,
-    subject: `New AI Launchpad registration — ${input.registration.fullName} (${input.participantId})`,
+    subject:
+      input.registration.registrationType === "team"
+        ? `New AI Launchpad team registration — ${input.registration.teamName} (owner: ${input.registration.fullName}, ${input.participantId})`
+        : `New AI Launchpad registration — ${input.registration.fullName} (${input.participantId})`,
     html: buildAdminHtml(input),
     attachments,
   });

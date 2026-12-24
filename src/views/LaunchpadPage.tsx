@@ -35,6 +35,7 @@ import {
   ROADMAP,
   RULES,
   STAGES,
+  TEAM_LIMITS,
 } from "@/data/launchpadData";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -506,7 +507,10 @@ const LaunchpadPage = () => {
         </section>
 
         {/* Registration */}
-        <section id="register" className="relative overflow-hidden bg-[#112B24] py-16 text-[#F8F3EA] md:py-24">
+        <section
+          id="register"
+          className="relative scroll-mt-24 overflow-hidden bg-[#112B24] py-16 text-[#F8F3EA] md:py-24"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#BE5A38]/20 blur-3xl"
@@ -516,53 +520,53 @@ const LaunchpadPage = () => {
             className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#79A58D]/15 blur-3xl"
           />
           <div className="container-narrow relative z-10">
-            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
-              <motion.div {...reveal}>
-                <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#D9C9B7]">
-                  <span className="h-px w-8 bg-[#BE5A38]" aria-hidden="true" />
-                  Registration
-                </p>
-                <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#F8F3EA] md:text-[2.7rem]">
-                  Your participant card is waiting.
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[#CBD7D0]">
-                  Register in a couple of minutes. Your card is generated instantly, shown on screen, and emailed
-                  to you with your verified participant link.
-                </p>
-                <ul className="mt-7 space-y-3">
-                  {[
-                    "Unique participant ID in the AVZ-LP27-XXXXXX format",
-                    "Premium digital card as PNG and PDF, ready to share",
-                    "Confirmation email with your card attached",
-                    "Verified share link for GitHub, LinkedIn, and social profiles",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#DCE6E0]">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#BE5A38]">
-                        <Check className="h-2.5 w-2.5 text-[#F8F3EA]" aria-hidden="true" />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-7 rounded-2xl border border-[#F8F3EA]/12 bg-[#F8F3EA]/5 p-4 text-sm leading-relaxed text-[#CBD7D0]">
-                  <p>
-                    <strong className="text-[#F8F3EA]">Free to join.</strong> No payment details. No account
-                    needed. If you have trouble receiving your card, email{" "}
-                    <a
-                      href={`mailto:${LAUNCHPAD.adminEmail}`}
-                      className="font-medium text-[#F0B59C] underline underline-offset-2"
-                    >
-                      {LAUNCHPAD.adminEmail}
-                    </a>
-                    .
-                  </p>
-                </div>
-              </motion.div>
+            <motion.div {...reveal} className="mx-auto max-w-2xl text-center">
+              <p className="flex items-center justify-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#D9C9B7]">
+                <span className="h-px w-8 bg-[#BE5A38]" aria-hidden="true" />
+                Registration
+                <span className="h-px w-8 bg-[#BE5A38]" aria-hidden="true" />
+              </p>
+              <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#F8F3EA] md:text-[2.7rem]">
+                Your participant card is waiting.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#CBD7D0]">
+                Register solo or as a team of {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize} in a couple of minutes.
+                Your card is generated instantly, shown on screen, and emailed with your verified participant link.
+              </p>
+            </motion.div>
 
-              <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
-                <RegistrationForm />
-              </motion.div>
-            </div>
+            <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }} className="mx-auto mt-8 max-w-3xl">
+              <RegistrationForm />
+            </motion.div>
+
+            <ul className="mx-auto mt-7 flex max-w-3xl flex-wrap items-center justify-center gap-2.5">
+              {[
+                "Solo or team registration",
+                "Teams: 2–4 members including the owner",
+                "Card issued to every solo builder or team owner",
+                "PNG + PDF with a verified share link",
+                "Free to join · No account needed",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F8F3EA]/12 bg-[#F8F3EA]/5 px-3 py-1.5 text-xs text-[#DCE6E0]"
+                >
+                  <Check className="h-3 w-3 shrink-0 text-[#F0B59C]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[#CBD7D0]/80">
+              Trouble receiving your card? Email{" "}
+              <a
+                href={`mailto:${LAUNCHPAD.adminEmail}`}
+                className="font-medium text-[#F0B59C] underline underline-offset-2"
+              >
+                {LAUNCHPAD.adminEmail}
+              </a>
+              .
+            </p>
           </div>
         </section>
 

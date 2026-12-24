@@ -8,6 +8,9 @@ export interface LaunchpadTokenPayload {
   status: "Registered";
   program: string;
   iat: number;
+  registrationType?: "solo" | "team";
+  teamName?: string;
+  teamSize?: number;
 }
 
 function getSigningSecret() {
@@ -57,6 +60,21 @@ export function verifyLaunchpadToken(token: string): LaunchpadTokenPayload | nul
       typeof parsed.name !== "string" ||
       parsed.status !== "Registered" ||
       parsed.program !== LAUNCHPAD.name
+    ) {
+      return null;
+    }
+
+    if (
+      parsed.registrationType !== undefined &&
+      parsed.registrationType !== "solo" &&
+      parsed.registrationType !== "team"
+    ) {
+      return null;
+    }
+    if (parsed.teamName !== undefined && typeof parsed.teamName !== "string") return null;
+    if (
+      parsed.teamSize !== undefined &&
+      (typeof parsed.teamSize !== "number" || !Number.isInteger(parsed.teamSize) || parsed.teamSize < 1 || parsed.teamSize > 10)
     ) {
       return null;
     }

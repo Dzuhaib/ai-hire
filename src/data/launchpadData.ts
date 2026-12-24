@@ -36,10 +36,16 @@ export const REFERRAL_SOURCES = [
   { value: "other", label: "Other" },
 ] as const;
 
+export const TEAM_LIMITS = {
+  minSize: 2,
+  maxSize: 4,
+  maxTeammates: 3,
+} as const;
+
 export const HERO_TRUST_POINTS = [
   "Free to join",
+  "Solo or team (2–4 members)",
   "Open to students & developers",
-  "Online, community-driven",
   "Independent AIVIZED initiative",
 ] as const;
 
@@ -91,7 +97,7 @@ export const BENEFITS = [
     icon: "badge",
     title: "Digital participant card",
     description:
-      "Every verified registrant receives a premium downloadable and shareable participant card with a unique ID and verification link.",
+      "Every solo participant or team owner receives a premium downloadable and shareable participant card with a unique ID and verification link.",
   },
   {
     icon: "sparkles",
@@ -214,7 +220,7 @@ export const RULES = [
   {
     title: "Register once, accurately",
     description:
-      "Use your real name, active email address, and an accurate WhatsApp number. One registration per person keeps the participant IDs and cards meaningful.",
+      "Use real names, an active email address, and an accurate WhatsApp number. Register once as a solo builder or as one team of 2–4 members with a single team owner.",
   },
   {
     title: "Build original work",
@@ -255,9 +261,9 @@ export const FAQS = [
       "No. Beginners are welcome. You do not need advanced mathematics or a finished product to register. We ask about your learning level so program updates can be framed usefully, but your willingness to learn and build matters most.",
   },
   {
-    question: "Can I participate individually or do I need a team?",
+    question: "Can I register solo or as a team?",
     answer:
-      "You can register as an individual. The program is designed for individual builders, and participants may choose to collaborate with others where opportunities are shared through official channels. Team formation is not guaranteed, and any collaboration should be agreed clearly between participants.",
+      "Yes, you can choose either. Solo builders register individually. Teams must have 2–4 members total, including one team owner who registers on behalf of the team and enters the team name and teammate names. The team owner receives the participant card and can upload a photo; teammates do not receive separate cards.",
   },
   {
     question: "Who owns the intellectual property of my project?",
@@ -282,7 +288,7 @@ export const FAQS = [
   {
     question: "How will I receive my participant card?",
     answer:
-      "After you register, your card is shown on screen for immediate download as PNG and PDF, and a copy is sent to the email address you provide. If it does not arrive within a few minutes, check your spam or promotions folder and contact aivized.com@gmail.com from the email you registered with so we can help.",
+      "After you register, your card is shown on screen for immediate download as PNG and PDF, and a copy is sent to the email address you provide. Solo participants receive their own card; for teams, the card is issued only to the team owner and shows the team name and teammate names. If it does not arrive within a few minutes, check your spam or promotions folder and contact aivized.com@gmail.com from the email you registered with so we can help.",
   },
   {
     question: "Does registration guarantee investment, a job, or a partnership?",

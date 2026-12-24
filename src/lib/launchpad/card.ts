@@ -4,12 +4,16 @@ import QRCode from "qrcode";
 import sharp from "sharp";
 import { PDFDocument } from "pdf-lib";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { fitText, getCardFonts, measureText, textToPath, truncateText, wrapText } from "@/lib/launchpad/cardText";
 
 export interface ParticipantCardInput {
   fullName: string;
   participantId: string;
   verificationUrl: string;
   photo?: Buffer | null;
+  registrationType?: "solo" | "team";
+  teamName?: string;
+  teamMembers?: string[];
 }
 
 export interface GeneratedParticipantCard {
@@ -29,54 +33,11 @@ async function getLogoBuffer() {
   return cachedLogo;
 }
 
-function escapeXml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
 function getInitials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return "AV";
   if (words.length === 1) return Array.from(words[0]).slice(0, 2).join("").toUpperCase();
   return `${Array.from(words[0])[0] ?? ""}${Array.from(words[words.length - 1])[0] ?? ""}`.toUpperCase();
-}
-
-function wrapName(name: string, fontSize: number, maxWidth: number) {
-  const maxChars = Math.max(8, Math.floor(maxWidth / (fontSize * 0.67)));
-  const words = name.split(/\s+/).filter(Boolean);
-  const lines: string[] = [];
-  let current = "";
-
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxChars) {
-      current = candidate;
-      continue;
-    }
-    if (current) lines.push(current);
-    if (word.length <= maxChars) {
-      current = word;
-    } else {
-      let remaining = word;
-      while (remaining.length > maxChars) {
-        lines.push(remaining.slice(0, maxChars));
-        remaining = remaining.slice(maxChars);
-      }
-      current = remaining;
-    }
-  }
-  if (current) lines.push(current);
-
-  if (lines.length > 3) {
-    const trimmed = lines.slice(0, 3);
-    trimmed[2] = `${trimmed[2].slice(0, Math.max(1, maxChars - 1))}…`;
-    return trimmed;
-  }
-  return lines;
 }
 
 function getNameFontSize(name: string) {
@@ -100,8 +61,15 @@ export async function generateParticipantCard({
   participantId,
   verificationUrl,
   photo,
+  registrationType = "solo",
+  teamName = "",
+  teamMembers = [],
 }: ParticipantCardInput): Promise<GeneratedParticipantCard> {
-  const [logo, qrDataUrl, processedPhoto] = await Promise.all([
+  const isTeam = registrationType === "team" && Boolean(teamName.trim());
+  const memberNames = teamMembers.map((name) => name.trim()).filter(Boolean);
+  const teamSize = memberNames.length + 1;
+
+  const [logo, qrDataUrl, processedPhoto, fonts] = await Promise.all([
     getLogoBuffer(),
     QRCode.toDataURL(verificationUrl, {
       errorCorrectionLevel: "M",
@@ -110,24 +78,68 @@ export async function generateParticipantCard({
       color: { dark: "#112B24", light: "#FFFFFF" },
     }),
     photo ? preparePhoto(photo) : Promise.resolve(null),
+    getCardFonts(),
   ]);
 
   const logoDataUrl = `data:image/png;base64,${logo.toString("base64")}`;
   const nameFontSize = getNameFontSize(fullName);
-  const nameLines = wrapName(fullName, nameFontSize, 672);
+  const nameLines = wrapText(fonts.display, fullName, nameFontSize, 672, 3);
   const lineHeight = Math.round(nameFontSize * 1.12);
-  const nameStartY = 318;
+  const nameStartY = 310;
   const nameText = nameLines
-    .map(
-      (line, index) =>
-        `<text x="60" y="${nameStartY + index * lineHeight}" font-family="'DejaVu Serif', Georgia, 'Times New Roman', serif" font-size="${nameFontSize}" font-weight="700" fill="#F8F3EA">${escapeXml(line)}</text>`
+    .map((line, index) =>
+      textToPath(fonts.display, line, {
+        x: 60,
+        y: nameStartY + index * lineHeight,
+        fontSize: nameFontSize,
+        fill: "#F8F3EA",
+      }),
     )
     .join("");
+
+  const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "PARTICIPANT CARD";
+  const roleLabel = isTeam ? "TEAM OWNER" : "SOLO PARTICIPANT";
+  const rolePillWidth = Math.ceil(measureText(fonts.bold, roleLabel, 12.5, 2.2)) + 38;
+  const topPillText = "AI LAUNCHPAD 2027";
+  const topPillFontSize = 11.5;
+  const topPillTracking = 2.1;
+  const topPillWidth = Math.ceil(measureText(fonts.bold, topPillText, topPillFontSize, topPillTracking) + 36);
+  const topPillX = 746 - topPillWidth;
+
+  let teamText = "";
+  if (isTeam) {
+    const lastBaseline = nameStartY + Math.max(0, nameLines.length - 1) * lineHeight;
+    const teamBaseline = Math.min(lastBaseline + 56, 446);
+    const summary = truncateText(fonts.semibold, `Team: ${teamName} · ${teamSize} members`, 21, 664);
+    teamText += textToPath(fonts.semibold, summary, {
+      x: 60,
+      y: teamBaseline,
+      fontSize: 21,
+      fill: "#F0B59C",
+    });
+    if (memberNames.length > 0) {
+      const membersLine = truncateText(fonts.regular, `Members: ${memberNames.join(", ")}`, 13, 664);
+      teamText += textToPath(fonts.regular, membersLine, {
+        x: 60,
+        y: teamBaseline + 26,
+        fontSize: 13,
+        fill: "#C8B8A7",
+      });
+    }
+  }
 
   const avatar = processedPhoto
     ? `<image x="860" y="56" width="280" height="330" href="data:image/jpeg;base64,${processedPhoto.toString("base64")}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />`
     : `<rect x="860" y="56" width="280" height="330" rx="28" fill="#BE5A38" />
-       <text x="1000" y="246" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="92" font-weight="700" fill="#F8F3EA">${escapeXml(getInitials(fullName))}</text>`;
+       ${textToPath(fonts.bold, getInitials(fullName), {
+         x: 1000,
+         y: 252,
+         fontSize: 92,
+         fill: "#F8F3EA",
+         anchor: "middle",
+       })}`;
+
+  const footerTagline = fitText(fonts.semibold, LAUNCHPAD.tagline, 16, 520);
 
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
@@ -150,31 +162,98 @@ export async function generateParticipantCard({
       <rect x="56" y="48" width="366" height="128" rx="24" fill="#F5EFE4" />
       <image x="82" y="60" width="314" height="104.67" href="${logoDataUrl}" />
 
-      <rect x="578" y="68" width="168" height="36" rx="18" fill="#BE5A38" />
-      <text x="662" y="91.5" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.1" fill="#F8F3EA">AI LAUNCHPAD 2027</text>
+      <rect x="${topPillX}" y="68" width="${topPillWidth}" height="36" rx="18" fill="#BE5A38" />
+      ${textToPath(fonts.bold, topPillText, {
+        x: topPillX + topPillWidth / 2,
+        y: 91.5,
+        fontSize: topPillFontSize,
+        fill: "#F8F3EA",
+        anchor: "middle",
+        letterSpacing: topPillTracking,
+      })}
 
-      <text x="60" y="240" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="4.2" fill="#D9C9B7">PARTICIPANT CARD</text>
+      ${textToPath(fonts.bold, cardLabel, {
+        x: 60,
+        y: 236,
+        fontSize: 13,
+        fill: "#D9C9B7",
+        letterSpacing: 3.6,
+      })}
       ${nameText}
+      ${teamText}
 
       <line x1="60" y1="484" x2="736" y2="484" stroke="#F8F3EA" stroke-opacity="0.16" stroke-width="1.5" />
-      <text x="60" y="522" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="#D9C9B7">PARTICIPANT ID</text>
-      <text x="60" y="562" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="30" font-weight="700" letter-spacing="1.4" fill="#F8F3EA">${escapeXml(participantId)}</text>
+      ${textToPath(fonts.bold, "PARTICIPANT ID", {
+        x: 60,
+        y: 522,
+        fontSize: 12.5,
+        fill: "#D9C9B7",
+        letterSpacing: 3.2,
+      })}
+      ${textToPath(fonts.mono, participantId, {
+        x: 60,
+        y: 562,
+        fontSize: 30,
+        fill: "#F8F3EA",
+        letterSpacing: 1.4,
+      })}
 
       <rect x="60" y="590" width="188" height="44" rx="22" fill="#BE5A38" />
       <circle cx="86" cy="612" r="4.5" fill="#F8F3EA" />
-      <text x="104" y="617" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="#F8F3EA">REGISTERED</text>
+      ${textToPath(fonts.bold, "REGISTERED", {
+        x: 104,
+        y: 617,
+        fontSize: 12.5,
+        fill: "#F8F3EA",
+        letterSpacing: 2.2,
+      })}
+
+      <rect x="260" y="590" width="${rolePillWidth}" height="44" rx="22" fill="#F8F3EA" fill-opacity="0.08" stroke="#F8F3EA" stroke-opacity="0.24" stroke-width="1.3" />
+      ${textToPath(fonts.bold, roleLabel, {
+        x: 260 + rolePillWidth / 2,
+        y: 617,
+        fontSize: 12.5,
+        fill: "#F8F3EA",
+        anchor: "middle",
+        letterSpacing: 2.2,
+      })}
 
       <line x1="60" y1="660" x2="736" y2="660" stroke="#F8F3EA" stroke-opacity="0.12" stroke-width="1.5" />
-      <text x="60" y="696" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#D9C9B7">${escapeXml(LAUNCHPAD.tagline)}</text>
-      <text x="736" y="696" text-anchor="end" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="0.6" fill="#8FB6A0">www.aivized.com</text>
+      ${textToPath(fonts.semibold, footerTagline.text, {
+        x: 60,
+        y: 696,
+        fontSize: footerTagline.fontSize,
+        fill: "#D9C9B7",
+      })}
+      ${textToPath(fonts.bold, "www.aivized.com", {
+        x: 736,
+        y: 696,
+        fontSize: 14,
+        fill: "#8FB6A0",
+        anchor: "end",
+        letterSpacing: 0.6,
+      })}
 
       ${avatar}
       <rect x="860" y="56" width="280" height="330" rx="28" fill="none" stroke="#112B24" stroke-opacity="0.14" stroke-width="2" />
 
       <rect x="888" y="424" width="224" height="224" rx="20" fill="#FFFFFF" stroke="#112B24" stroke-opacity="0.08" stroke-width="1.5" />
       <image x="900" y="436" width="200" height="200" href="${qrDataUrl}" />
-      <text x="1000" y="680" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.6" fill="#112B24">SCAN TO VERIFY</text>
-      <text x="1000" y="706" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-size="12.5" fill="#5D6F67">${escapeXml(LAUNCHPAD.cardTagline)}</text>
+      ${textToPath(fonts.bold, "SCAN TO VERIFY", {
+        x: 1000,
+        y: 680,
+        fontSize: 12.5,
+        fill: "#112B24",
+        anchor: "middle",
+        letterSpacing: 2.6,
+      })}
+      ${textToPath(fonts.regular, LAUNCHPAD.cardTagline, {
+        x: 1000,
+        y: 706,
+        fontSize: 12.5,
+        fill: "#5D6F67",
+        anchor: "middle",
+      })}
     </svg>
   `;
 

@@ -88,7 +88,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const teamMemberValues = formData
+      .getAll("teamMembers")
+      .filter((value): value is string => typeof value === "string")
+      .map((value) => stripControlChars(value));
+
     const parsed = launchpadRegistrationSchema.safeParse({
+      registrationType: textField(formData, "registrationType") || "solo",
+      teamName: textField(formData, "teamName"),
+      teamMembers: teamMemberValues,
       fullName: textField(formData, "fullName"),
       email: textField(formData, "email"),
       whatsapp: textField(formData, "whatsapp"),
@@ -183,11 +191,15 @@ export async function POST(req: NextRequest) {
     claimedEmail = registration.email;
 
     const participantId = createParticipantId();
+    const isTeam = registration.registrationType === "team";
+    const teamSize = isTeam ? registration.teamMembers.length + 1 : 1;
     const token = signLaunchpadToken({
       sub: participantId,
       name: registration.fullName,
       status: "Registered",
       program: LAUNCHPAD.name,
+      registrationType: registration.registrationType,
+      ...(isTeam ? { teamName: registration.teamName, teamSize } : {}),
     });
     const verificationUrl = buildVerificationUrl(participantId, token);
     const registeredAt = new Date();
@@ -199,6 +211,9 @@ export async function POST(req: NextRequest) {
         participantId,
         verificationUrl,
         photo: photoBuffer,
+        registrationType: registration.registrationType,
+        teamName: registration.teamName,
+        teamMembers: registration.teamMembers,
       });
     } catch (error) {
       releaseRecentEmail(registration.email);
@@ -247,6 +262,9 @@ export async function POST(req: NextRequest) {
           participantId,
           fullName: registration.fullName,
           email: registration.email,
+          registrationType: registration.registrationType,
+          teamName: registration.teamName,
+          teamMembers: registration.teamMembers,
           status: "Registered",
           registeredAt: registeredAt.toISOString(),
           verificationUrl,

@@ -33,6 +33,8 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
   const cardDataUrl = `data:image/png;base64,${data.cardPngBase64}`;
   const participantEmailSent = data.emailStatus.participant;
   const adminEmailSent = data.emailStatus.admin;
+  const isTeam = data.registrationType === "team";
+  const teamSize = data.teamMembers.length + 1;
 
   return (
     <div className="rounded-[1.75rem] border border-border/70 bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7">
@@ -47,12 +49,34 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
       </div>
 
       <h3 className="mt-5 text-2xl font-semibold text-foreground md:text-[1.8rem]">
-        Your participant card is ready, {firstName}.
+        {isTeam ? "Your team owner card is ready" : "Your participant card is ready"}, {firstName}.
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Download and share your card now. Your card and verified participant link are for{" "}
-        <span className="font-medium text-foreground">{LAUNCHPAD.name}</span>.
+        {isTeam ? (
+          <>
+            You are registered as the <span className="font-medium text-foreground">team owner</span> of{" "}
+            <span className="font-medium text-foreground">{data.teamName}</span> ({teamSize} members). Your card and
+            verified participant link are for <span className="font-medium text-foreground">{LAUNCHPAD.name}</span>.
+            Only the team owner receives a card; teammate names are shown on it.
+          </>
+        ) : (
+          <>
+            You are registered as a <span className="font-medium text-foreground">solo participant</span>. Download
+            and share your card now. Your card and verified participant link are for{" "}
+            <span className="font-medium text-foreground">{LAUNCHPAD.name}</span>.
+          </>
+        )}
       </p>
+
+      {isTeam ? (
+        <div className="mt-4 rounded-xl border border-border/70 surface-warm p-3.5 text-xs leading-relaxed text-muted-foreground">
+          <span className="font-semibold uppercase tracking-[0.12em] text-foreground/60">Team members:</span>{" "}
+          <span className="text-foreground">{data.fullName} (owner)</span>
+          {data.teamMembers.map((member) => (
+            <span key={member}> · {member}</span>
+          ))}
+        </div>
+      ) : null}
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-border/70 surface-warm shadow-[var(--shadow-card)]">
         <Image

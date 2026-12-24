@@ -40,6 +40,8 @@ export default async function Page({
   const payload = token ? verifyLaunchpadToken(token) : null;
   const normalizedId = String(participantId || "").trim().toUpperCase();
   const verified = payload && payload.sub.toUpperCase() === normalizedId ? payload : null;
+  const isTeam = verified?.registrationType === "team";
+  const teamSize = verified?.teamSize || (verified?.teamName ? 2 : 1);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -66,11 +68,11 @@ export default async function Page({
                   Verified registration
                 </div>
                 <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-foreground md:text-[2.7rem]">
-                  This participant is registered.
+                  {isTeam ? "This team owner is registered." : "This participant is registered."}
                 </h1>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                  The participant card for this link was issued by AIVIZED for {LAUNCHPAD.name}. Only public
-                  registration details are shown here.
+                  The {isTeam ? "team owner " : ""}participant card for this link was issued by AIVIZED for{" "}
+                  {LAUNCHPAD.name}. Only public registration details are shown here.
                 </p>
 
                 <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-[var(--shadow-lift)]">
@@ -81,7 +83,7 @@ export default async function Page({
                       </div>
                       <div className="min-w-0">
                         <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#D9C9B7]">
-                          Participant
+                          {isTeam ? "Team owner" : "Participant"}
                         </p>
                         <h2 className="mt-1 break-words font-serif text-2xl font-semibold leading-tight text-[#F8F3EA]">
                           {verified.name}
@@ -111,6 +113,14 @@ export default async function Page({
                     </div>
                     <div>
                       <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
+                        Registration type
+                      </p>
+                      <p className="mt-1.5 text-sm font-semibold text-foreground">
+                        {isTeam ? "Team owner" : "Solo participant"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
                         Status
                       </p>
                       <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
@@ -118,6 +128,26 @@ export default async function Page({
                         {verified.status}
                       </p>
                     </div>
+                    {isTeam ? (
+                      <>
+                        <div>
+                          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
+                            Team name
+                          </p>
+                          <p className="mt-1.5 break-words text-sm font-semibold text-foreground">
+                            {verified.teamName || "—"}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
+                            Team size
+                          </p>
+                          <p className="mt-1.5 text-sm font-medium text-foreground">
+                            {teamSize} members including the owner
+                          </p>
+                        </div>
+                      </>
+                    ) : null}
                     <div className="sm:col-span-2">
                       <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
                         Program

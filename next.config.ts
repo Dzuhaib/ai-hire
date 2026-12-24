@@ -53,7 +53,14 @@ const nextConfig: NextConfig = {
     ],
   },
   outputFileTracingIncludes: {
-    "/api/launchpad/register": ["./public/logo/logo.png"],
+    "/api/launchpad/register": [
+      "./public/logo/logo.png",
+      "./public/fonts/launchpad/DMSerifDisplay-Regular.ttf",
+      "./public/fonts/launchpad/Poppins-Regular.ttf",
+      "./public/fonts/launchpad/Poppins-SemiBold.ttf",
+      "./public/fonts/launchpad/Poppins-Bold.ttf",
+      "./public/fonts/launchpad/IBMPlexMono-SemiBold.ttf",
+    ],
   },
   async headers() {
     return [

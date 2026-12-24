@@ -2,6 +2,9 @@ export interface LaunchpadRegistrationResult {
   participantId: string;
   fullName: string;
   email: string;
+  registrationType: "solo" | "team";
+  teamName: string;
+  teamMembers: string[];
   status: "Registered";
   registeredAt: string;
   verificationUrl: string;

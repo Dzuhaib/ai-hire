@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
-import { AlertCircle, CheckCircle2, Loader2, ShieldCheck, Upload } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Plus, ShieldCheck, Upload, User, Users, X } from "lucide-react";
 import { RegistrationSuccess } from "@/components/launchpad/RegistrationSuccess";
-import { LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES } from "@/data/launchpadData";
+import { LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES, TEAM_LIMITS } from "@/data/launchpadData";
 import type { LaunchpadRegistrationResult } from "@/lib/launchpad/types";
 
 const STORAGE_KEY = "avz_launchpad_registration_v1";
@@ -16,6 +16,11 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 const inputClass =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-shadow placeholder:text-muted-foreground/65 focus:border-primary focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-destructive";
 const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
+
+const REGISTRATION_TYPES = [
+  { value: "solo", title: "Solo", description: "Just me", icon: User },
+  { value: "team", title: "Team", description: `2–${TEAM_LIMITS.maxSize} members`, icon: Users },
+] as const;
 
 function resetTurnstile() {
   if (typeof window === "undefined") return;
@@ -32,6 +37,10 @@ function readStoredRegistration(): LaunchpadRegistrationResult | null {
       typeof parsed.participantId === "string" &&
       typeof parsed.fullName === "string" &&
       typeof parsed.email === "string" &&
+      (parsed.registrationType === "solo" || parsed.registrationType === "team") &&
+      typeof parsed.teamName === "string" &&
+      Array.isArray(parsed.teamMembers) &&
+      parsed.teamMembers.every((member) => typeof member === "string") &&
       typeof parsed.verificationUrl === "string" &&
       typeof parsed.shareUrl === "string" &&
       typeof parsed.fileNameBase === "string" &&
@@ -57,7 +66,11 @@ export function RegistrationForm() {
   const [photoError, setPhotoError] = useState("");
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [photoName, setPhotoName] = useState("");
+  const [registrationType, setRegistrationType] = useState<"solo" | "team">("solo");
+  const [teamName, setTeamName] = useState("");
+  const [teamMembers, setTeamMembers] = useState<string[]>([""]);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const isTeam = registrationType === "team";
 
   useEffect(() => {
     const stored = readStoredRegistration();
@@ -71,6 +84,20 @@ export function RegistrationForm() {
       if (photoPreview) URL.revokeObjectURL(photoPreview);
     };
   }, [photoPreview]);
+
+  const updateTeamMember = (index: number, value: string) => {
+    setTeamMembers((current) => current.map((member, memberIndex) => (memberIndex === index ? value : member)));
+  };
+
+  const addTeamMember = () => {
+    setTeamMembers((current) =>
+      current.length < TEAM_LIMITS.maxTeammates ? [...current, ""] : current,
+    );
+  };
+
+  const removeTeamMember = (index: number) => {
+    setTeamMembers((current) => (current.length > 1 ? current.filter((_, memberIndex) => memberIndex !== index) : current));
+  };
 
   const handlePhotoChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -166,6 +193,9 @@ export function RegistrationForm() {
       form.reset();
       setPhotoPreview(null);
       setPhotoName("");
+      setRegistrationType("solo");
+      setTeamName("");
+      setTeamMembers([""]);
       setPhotoError("");
       setError("");
       setErrorField(undefined);
@@ -190,6 +220,9 @@ export function RegistrationForm() {
     setPhotoError("");
     setPhotoPreview(null);
     setPhotoName("");
+    setRegistrationType("solo");
+    setTeamName("");
+    setTeamMembers([""]);
     setStatus("idle");
   };
 
@@ -222,6 +255,155 @@ export function RegistrationForm() {
       ) : null}
 
       <div className="space-y-5">
+        <fieldset>
+          <legend className="mb-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-foreground/60">
+            Registering as
+          </legend>
+          <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-muted/30 p-1.5">
+            {REGISTRATION_TYPES.map((option) => {
+              const Icon = option.icon;
+              const active = registrationType === option.value;
+              return (
+                <label
+                  key={option.value}
+                  className={`relative flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all focus-within:ring-2 focus-within:ring-primary/25 ${
+                    active
+                      ? "border-primary/40 bg-card shadow-[var(--shadow-card)]"
+                      : "border-transparent text-muted-foreground hover:bg-card/60"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="registrationType"
+                    value={option.value}
+                    checked={active}
+                    onChange={() => setRegistrationType(option.value)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                      active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-sm font-semibold ${active ? "text-foreground" : ""}`}>
+                      {option.title}
+                    </span>
+                    <span className="block text-[11px] text-muted-foreground">{option.description}</span>
+                  </span>
+                  {active ? (
+                    <CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  ) : null}
+                </label>
+              );
+            })}
+          </div>
+          <p className={helperClass}>
+            {isTeam
+              ? "You are the team owner. Only the team owner receives a participant card and can upload a photo."
+              : "You will receive your own participant card. You can switch to a team before submitting."}
+          </p>
+        </fieldset>
+
+        {isTeam ? (
+          <div className="rounded-2xl border border-primary/15 bg-primary/[0.04] p-4 sm:p-5">
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Users className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground">Team details</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Add your team name and 1–{TEAM_LIMITS.maxTeammates} teammates. Teams must have{" "}
+                  {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize} members total, including you as the team owner.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <label htmlFor="teamName" className={labelClass}>
+                Team name <span className="text-primary">*</span>
+              </label>
+              <input
+                id="teamName"
+                name="teamName"
+                type="text"
+                required
+                minLength={2}
+                maxLength={70}
+                value={teamName}
+                onChange={(event) => setTeamName(event.target.value)}
+                placeholder="e.g. Pixel Pioneers"
+                autoComplete="organization"
+                aria-invalid={errorField === "teamName" ? true : undefined}
+                aria-describedby={errorField === "teamName" ? "launchpad-registration-error" : undefined}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="mt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className={labelClass}>Teammates <span className="text-primary">*</span></p>
+                <span className="mb-1.5 rounded-full border border-border/70 bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  {teamMembers.length + 1} of {TEAM_LIMITS.maxSize} members
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {teamMembers.map((member, index) => (
+                  <div key={index} className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                      <label htmlFor={`teamMember-${index}`} className="sr-only">
+                        Teammate {index + 1} full name
+                      </label>
+                      <input
+                        id={`teamMember-${index}`}
+                        name="teamMembers"
+                        type="text"
+                        required={isTeam}
+                        minLength={2}
+                        maxLength={70}
+                        value={member}
+                        onChange={(event) => updateTeamMember(index, event.target.value)}
+                        placeholder={`Teammate ${index + 1} full name`}
+                        autoComplete="off"
+                        aria-invalid={errorField === "teamMembers" ? true : undefined}
+                        aria-describedby={errorField === "teamMembers" ? "launchpad-registration-error" : undefined}
+                        className={inputClass}
+                      />
+                    </div>
+                    {teamMembers.length > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => removeTeamMember(index)}
+                        aria-label={`Remove teammate ${index + 1}`}
+                        className="mt-0.5 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+              {teamMembers.length < TEAM_LIMITS.maxTeammates ? (
+                <button
+                  type="button"
+                  onClick={addTeamMember}
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add another teammate
+                </button>
+              ) : (
+                <p className={helperClass}>
+                  Maximum team size reached ({TEAM_LIMITS.maxSize} members including you).
+                </p>
+              )}
+            </div>
+          </div>
+        ) : null}
+
         <div>
           <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-foreground/60">
             About you
@@ -229,7 +411,7 @@ export function RegistrationForm() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="min-w-0">
               <label htmlFor="fullName" className={labelClass}>
-                Full name <span className="text-primary">*</span>
+                {isTeam ? "Your full name (team owner)" : "Full name"} <span className="text-primary">*</span>
               </label>
               <input
                 id="fullName"
@@ -470,7 +652,8 @@ export function RegistrationForm() {
               </div>
               <div className="min-w-0">
                 <span className={labelClass}>
-                  Profile photo <span className="font-normal text-muted-foreground">(optional)</span>
+                  {isTeam ? "Team owner photo" : "Profile photo"}{" "}
+                  <span className="font-normal text-muted-foreground">(optional)</span>
                 </span>
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
@@ -492,7 +675,8 @@ export function RegistrationForm() {
                       aria-describedby="profilePhoto-help"
                     />
                     <p id="profilePhoto-help" className={helperClass}>
-                      JPG, PNG, or WebP · max 3 MB. Used on your card; initials used if left blank.
+                      JPG, PNG, or WebP · max 3 MB. Used only on the {isTeam ? "team owner's" : "your"} card;
+                      initials used if left blank.
                     </p>
                   </div>
                   {photoPreview ? (
@@ -580,7 +764,7 @@ export function RegistrationForm() {
           ) : (
             <>
               <CheckCircle2 className="h-4 w-4" />
-              Create my participant card
+              {isTeam ? "Create team owner card" : "Create my participant card"}
             </>
           )}
         </button>
