@@ -76,15 +76,9 @@ interface CatMascotProps {
   size?: number;
   className?: string;
   label?: string;
-  hint?: string;
 }
 
-export const CatMascot = ({
-  size = 96,
-  className,
-  label = "mascot",
-  hint,
-}: CatMascotProps) => {
+export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotProps) => {
   const moverRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const squashRef = useRef<HTMLSpanElement>(null);
@@ -236,7 +230,6 @@ export const CatMascot = ({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 12,
         willChange: "transform",
       }}
     >
@@ -290,11 +283,6 @@ export const CatMascot = ({
         />
       </span>
       </button>
-      {hint ? (
-        <span className="hidden rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm sm:inline-flex">
-          {hint}
-        </span>
-      ) : null}
     </div>
   );
 };

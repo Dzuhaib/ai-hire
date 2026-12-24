@@ -22,7 +22,7 @@ const socials = [
 
 export const SocialSidebar = () => {
   return (
-    <div className="social-sidebar fixed left-4 top-[calc(50%-150px)] -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3">
+    <div className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3">
       {socials.map(({ label, href, icon: Icon }) => (
         <a
           key={label}
