@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { HeroSystemVisual } from "./visuals/LandingVisuals";
 import { ArrowRight, MapPin } from "lucide-react";
-import { Mascot } from "page-mascot";
+import { CatMascot } from "./CatMascot";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -97,9 +97,7 @@ export const HeroSection = () => {
               <span className="rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
                 Boop me
               </span>
-              <Mascot
-                directions="/mascots/cat-directions.webp"
-                reactions="/mascots/cat-reactions.webp"
+              <CatMascot
                 size={96}
                 label="AIVized mascot"
                 className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
