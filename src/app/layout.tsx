@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>{children}</Providers>
-        <div className="fixed bottom-5 left-4 z-40 sm:bottom-7 sm:left-6">
+        <div className="fixed bottom-5 left-4 z-40 sm:bottom-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
           <CatMascot
             size={88}
             label="AIVized mascot"
