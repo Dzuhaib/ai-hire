@@ -94,12 +94,10 @@ export const HeroSection = () => {
               transition={{ duration: 0.5, delay: 0.9, ease: "easeOut" }}
               className="mt-5 flex items-center justify-end gap-3 sm:mt-6"
             >
-              <span className="rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
-                Boop me
-              </span>
               <CatMascot
                 size={96}
                 label="AIVized mascot"
+                hint="Boop me"
                 className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               />
             </motion.div>

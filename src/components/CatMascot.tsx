@@ -76,25 +76,73 @@ interface CatMascotProps {
   size?: number;
   className?: string;
   label?: string;
+  hint?: string;
 }
 
-export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotProps) => {
+export const CatMascot = ({
+  size = 96,
+  className,
+  label = "mascot",
+  hint,
+}: CatMascotProps) => {
+  const moverRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const squashRef = useRef<HTMLSpanElement>(null);
   const timersRef = useRef<number[]>([]);
   const boopsRef = useRef({ count: 0, at: 0 });
   const [direction, setDirection] = useState<Direction>("center");
   const [reaction, setReaction] = useState<Reaction>(null);
-  const [shift, setShift] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     let sector = -1;
     let pointer: { x: number; y: number } | null = null;
+    let frame: number | null = null;
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const applyShift = () => {
+      if (moverRef.current) {
+        moverRef.current.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0)`;
+      }
+    };
+
+    const step = () => {
+      frame = null;
+      current.x += (target.x - current.x) * 0.18;
+      current.y += (target.y - current.y) * 0.18;
+
+      if (Math.abs(target.x - current.x) < 0.05 && Math.abs(target.y - current.y) < 0.05) {
+        current.x = target.x;
+        current.y = target.y;
+        applyShift();
+        return;
+      }
+
+      applyShift();
+      frame = requestAnimationFrame(step);
+    };
+
+    const setTarget = (x: number, y: number) => {
+      target.x = x;
+      target.y = y;
+
+      if (reduceMotion) {
+        current.x = x;
+        current.y = y;
+        applyShift();
+        return;
+      }
+
+      if (frame === null) {
+        frame = requestAnimationFrame(step);
+      }
+    };
 
     const lookCenter = () => {
       sector = -1;
       setDirection("center");
-      setShift({ x: 0, y: 0 });
+      setTarget(0, 0);
     };
 
     const aim = () => {
@@ -111,10 +159,7 @@ export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotP
         return;
       }
 
-      setShift({
-        x: Math.round(clamp(dx / 260) * 5),
-        y: Math.round(clamp(dy / 200) * 4),
-      });
+      setTarget(clamp(dx / 260) * 18, clamp(dy / 200) * 12);
 
       const angle = Math.atan2(dy, dx);
       if (sector !== -1 && Math.abs(wrap(angle - sector * SECTOR)) < SECTOR / 2 + HYSTERESIS) {
@@ -145,6 +190,9 @@ export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotP
       window.removeEventListener("scroll", aim);
       document.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("blur", onPointerLeave);
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+      }
     };
   }, []);
 
@@ -183,28 +231,40 @@ export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotP
   };
 
   return (
-    <button
-      ref={buttonRef}
-      type="button"
-      onClick={boop}
-      aria-label={`Boop the ${label}`}
-      className={className}
+    <div
+      ref={moverRef}
       style={{
-        position: "relative",
-        display: "block",
-        flexShrink: 0,
-        width: size,
-        height: size,
-        padding: 0,
-        border: 0,
-        background: "transparent",
-        appearance: "none",
-        cursor: "pointer",
-        userSelect: "none",
-        transform: `translate3d(${shift.x}px, ${shift.y}px, 0)`,
-        transition: "transform 180ms ease-out",
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 12,
+        willChange: "transform",
       }}
     >
+      {hint ? (
+        <span className="rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
+          {hint}
+        </span>
+      ) : null}
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={boop}
+        aria-label={`Boop the ${label}`}
+        className={className}
+        style={{
+          position: "relative",
+          display: "block",
+          flexShrink: 0,
+          width: size,
+          height: size,
+          padding: 0,
+          border: 0,
+          background: "transparent",
+          appearance: "none",
+          cursor: "pointer",
+          userSelect: "none",
+        }}
+      >
       <span
         ref={squashRef}
         style={{
@@ -234,6 +294,7 @@ export const CatMascot = ({ size = 96, className, label = "mascot" }: CatMascotP
           }}
         />
       </span>
-    </button>
+      </button>
+    </div>
   );
 };
