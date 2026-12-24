@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/about` },
     { url: `${BASE_URL}/services` },
     { url: `${BASE_URL}/case-studies` },
-    { url: `${BASE_URL}/launchpad` },
     { url: `${BASE_URL}/contact` },
     { url: `${BASE_URL}/blog` },
     { url: `${BASE_URL}/industries` },

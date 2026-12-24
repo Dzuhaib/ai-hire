@@ -52,32 +52,14 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],
   },
-  outputFileTracingIncludes: {
-    "/api/launchpad/register": [
-      "./public/logo/logo.png",
-      "./public/fonts/launchpad/DMSerifDisplay-Regular.ttf",
-      "./public/fonts/launchpad/Poppins-Regular.ttf",
-      "./public/fonts/launchpad/Poppins-SemiBold.ttf",
-      "./public/fonts/launchpad/Poppins-Bold.ttf",
-      "./public/fonts/launchpad/IBMPlexMono-SemiBold.ttf",
-    ],
-  },
   async headers() {
     return [
       {
-        source: "/((?!api/|.well-known/|launchpad/verify/).*)",
+        source: "/((?!api/|.well-known/).*)",
         headers: [
           ...linkHeaders,
           ...securityHeaders,
           { key: "X-Robots-Tag", value: "index, follow" },
-        ],
-      },
-      {
-        source: "/launchpad/verify/:path*",
-        headers: [
-          ...linkHeaders,
-          ...securityHeaders,
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
       {

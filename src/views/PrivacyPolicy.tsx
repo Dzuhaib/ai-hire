@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
             </h1>
 
             <p className="text-muted-foreground mb-8">
-              Last updated: 24 December 2026
+              Last updated: 25 December 2026
             </p>
 
             <div className="prose prose-invert max-w-none space-y-8">
@@ -49,7 +49,6 @@ const PrivacyPolicy = () => {
                 <h3 className="text-xl font-semibold mb-3 mt-6">Information You Provide Directly:</h3>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Contact form details: your name, email address, chosen subject, and message</li>
-                  <li>AI Launchpad 2027 registration details: your name, email address, WhatsApp number, learning level, primary technical skill, institute or learning platform, city, country, optional profile links, optional product idea, referral source, optional profile photo, registration type (solo or team), team name and teammate names if you register as a team, and confirmation that you accept the program rules</li>
                   <li>Business information you share when discussing or scoping a project (for example your website, services, FAQs, and system requirements)</li>
                   <li>Communications and correspondence with our team</li>
                   <li>Feedback and survey responses you choose to provide</li>
@@ -61,7 +60,7 @@ const PrivacyPolicy = () => {
                   <li>Error and performance logs needed to keep the website secure and reliable</li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mt-4">
-                  This website does not offer user accounts or online checkout, and we do not collect payment card details through it. Registering for AI Launchpad 2027 does not create a user account, and registration details are handled through email delivery rather than a website database.
+                  This website does not offer user accounts or online checkout, and we do not collect payment card details through it.
                 </p>
               </section>
 
@@ -85,8 +84,6 @@ const PrivacyPolicy = () => {
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Respond to contact form submissions and enquiries</li>
-                  <li>Process AI Launchpad 2027 registrations, generate participant cards, send confirmation emails, and notify the AIVIZED team</li>
-                  <li>Share AI Launchpad 2027 updates, resources, and related community announcements with registered participants</li>
                   <li>Scope, deliver, maintain, and support client projects</li>
                   <li>Send project updates, invoices, and administrative messages</li>
                   <li>Operate, secure, and improve this website and our services</li>
@@ -103,7 +100,7 @@ const PrivacyPolicy = () => {
                   We do not sell your personal information. We may share it with:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li><strong>Service Providers:</strong> Providers that help us run this website and communicate with you, such as hosting, content delivery, email delivery, spam protection, and analytics providers. Analytics and chat tools are loaded only after you accept the relevant cookies. For AI Launchpad registrations, your details and participant card attachments are sent through our email delivery provider (Resend) and delivered to the AIVIZED team inbox so we can respond to your registration.</li>
+                  <li><strong>Service Providers:</strong> Providers that help us run this website and communicate with you, such as hosting, content delivery, email delivery, spam protection, and analytics providers. Analytics and chat tools are loaded only after you accept the relevant cookies.</li>
                   <li><strong>Project Delivery Partners:</strong> Contractors or technology providers engaged to deliver work under a client agreement, where needed and subject to confidentiality obligations.</li>
                   <li><strong>Professional Advisers:</strong> Accountants, lawyers, or auditors where necessary.</li>
                   <li><strong>Legal Requirements:</strong> When required by law, court order, or a competent authority.</li>
@@ -181,7 +178,7 @@ const PrivacyPolicy = () => {
                   <li>Resolve disputes and enforce our agreements</li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mt-4">
-                  Generally, contact form enquiries are retained for up to 24 months unless they become a client record. AI Launchpad registration details are retained for as long as needed to administer the initiative, respond to related requests, and send program updates; you can ask us to delete them by emailing aivized.com@gmail.com. Project and billing records are retained for the period required by law or our agreement. Analytics data is retained according to the settings of the analytics provider we use.
+                  Generally, contact form enquiries are retained for up to 24 months unless they become a client record. Project and billing records are retained for the period required by law or our agreement. Analytics data is retained according to the settings of the analytics provider we use.
                 </p>
               </section>
 
@@ -208,7 +205,6 @@ const PrivacyPolicy = () => {
                   <strong>AIVized</strong><br />
                   <strong>Privacy Enquiries:</strong> info@aivized.com<br />
                   <strong>General Enquiries:</strong> info@aivized.com<br />
-                  <strong>AI Launchpad 2027:</strong> aivized.com@gmail.com<br />
                   <strong>Location:</strong> Pakistan
                 </p>
               </section>
@@ -234,9 +230,6 @@ const PrivacyPolicy = () => {
                       </li>
                       <li>
                         <Link href="/contact" className="text-primary hover:underline">Get in Touch</Link>
-                      </li>
-                      <li>
-                        <Link href="/launchpad" className="text-primary hover:underline">AI Launchpad 2027</Link>
                       </li>
                       <li>
                         <Link href="/locations" className="text-primary hover:underline">Service Locations</Link>

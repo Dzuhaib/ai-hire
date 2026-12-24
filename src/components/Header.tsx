@@ -27,7 +27,6 @@ const navItems: NavItem[] = [
   { label: "Services", href: "/services", isRoute: true },
   { label: "Industries", href: "/industries", isRoute: true },
   { label: "Case Studies", href: "/case-studies", isRoute: true },
-  { label: "Launchpad", href: "/launchpad", isRoute: true },
   { label: "Contact", href: "/contact", isRoute: true },
   { label: "Blog", href: "/blog", isRoute: true },
 ];
@@ -45,9 +44,8 @@ export const Header = () => {
   }, []);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const onLaunchpad = pathname.startsWith("/launchpad");
-  const ctaHref = onLaunchpad ? "/launchpad#register" : "/contact";
-  const ctaLabel = onLaunchpad ? "Register for Free" : "Book a Free Consultation";
+  const ctaHref = "/contact";
+  const ctaLabel = "Book a Free Consultation";
 
   return (
     <motion.header
