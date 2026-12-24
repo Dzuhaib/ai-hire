@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Providers } from "./providers";
+import { CatMascot } from "@/components/CatMascot";
 import "@/index.css";
 
 const fraunces = Fraunces({
@@ -79,6 +80,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>{children}</Providers>
+        <div className="fixed bottom-5 left-4 z-40 sm:bottom-7 sm:left-6">
+          <CatMascot
+            size={88}
+            label="AIVized mascot"
+            hint="Boop me"
+            className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          />
+        </div>
       </body>
     </html>
   );

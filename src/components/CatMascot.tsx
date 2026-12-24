@@ -240,11 +240,6 @@ export const CatMascot = ({
         willChange: "transform",
       }}
     >
-      {hint ? (
-        <span className="rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
-          {hint}
-        </span>
-      ) : null}
       <button
         ref={buttonRef}
         type="button"
@@ -295,6 +290,11 @@ export const CatMascot = ({
         />
       </span>
       </button>
+      {hint ? (
+        <span className="hidden rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-[0.68rem] font-medium text-muted-foreground shadow-sm backdrop-blur-sm sm:inline-flex">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 };

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { HeroSystemVisual } from "./visuals/LandingVisuals";
 import { ArrowRight, MapPin } from "lucide-react";
-import { CatMascot } from "./CatMascot";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -87,20 +86,6 @@ export const HeroSection = () => {
             className="relative mx-auto w-full max-w-[560px] lg:max-w-none lg:ml-auto"
           >
             <HeroSystemVisual />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9, ease: "easeOut" }}
-              className="mt-5 flex items-center justify-end gap-3 sm:mt-6"
-            >
-              <CatMascot
-                size={96}
-                label="AIVized mascot"
-                hint="Boop me"
-                className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              />
-            </motion.div>
           </motion.div>
         </div>
       </div>
