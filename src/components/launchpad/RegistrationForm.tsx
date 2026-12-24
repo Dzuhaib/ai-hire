@@ -239,7 +239,7 @@ export function RegistrationForm() {
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">Free registration</p>
         <h3 className="mt-2 text-2xl font-semibold text-foreground">Claim your participant card</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Fill in your details and we&apos;ll generate your card instantly, show it on screen, and email you a copy.
+          Fill in your details. Your card is generated instantly and emailed to you.
         </p>
       </div>
 
@@ -302,8 +302,8 @@ export function RegistrationForm() {
           </div>
           <p className={helperClass}>
             {isTeam
-              ? "You are the team owner. Only the team owner receives a participant card and can upload a photo."
-              : "You will receive your own participant card. You can switch to a team before submitting."}
+              ? "You are the team owner. Only the owner receives the card and can upload a photo."
+              : "You will receive your own participant card."}
           </p>
         </fieldset>
 
@@ -316,8 +316,8 @@ export function RegistrationForm() {
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground">Team details</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Add your team name and 1–{TEAM_LIMITS.maxTeammates} teammates. Teams must have{" "}
-                  {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize} members total, including you as the team owner.
+                  Add a team name and 1–{TEAM_LIMITS.maxTeammates} teammates. Total team size:{" "}
+                  {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize}, including you.
                 </p>
               </div>
             </div>
@@ -675,8 +675,8 @@ export function RegistrationForm() {
                       aria-describedby="profilePhoto-help"
                     />
                     <p id="profilePhoto-help" className={helperClass}>
-                      JPG, PNG, or WebP · max 3 MB. Used only on the {isTeam ? "team owner's" : "your"} card;
-                      initials used if left blank.
+                      JPG, PNG, or WebP · max 3 MB. Used only on the {isTeam ? "team owner's" : "your"} card.
+                      Initials are used if left blank.
                     </p>
                   </div>
                   {photoPreview ? (
@@ -775,8 +775,8 @@ export function RegistrationForm() {
             Free to join · No payment details · Card delivered by email
           </p>
           <p className="text-[11px] leading-relaxed text-muted-foreground/80">
-            We use your details only to process your registration, generate your participant card, and send
-            Launchpad-related updates.
+            We use your details only to process your registration, generate your card, and send Launchpad
+            updates.
           </p>
         </div>
       </div>

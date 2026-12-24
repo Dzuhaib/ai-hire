@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
-  BarChart3,
   Check,
   ChevronDown,
   Code2,
@@ -46,11 +45,9 @@ const benefitIcons: Record<string, LucideIcon> = {
   compass: Compass,
   code: Code2,
   target: Target,
-  chart: BarChart3,
   presentation: Presentation,
   users: Users,
   badge: BadgeCheck,
-  sparkles: Sparkles,
 };
 
 const audienceIcons: Record<string, LucideIcon> = {
@@ -131,10 +128,10 @@ function HeroVisual() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#9A5538]">
-                Included with registration
+                Included free
               </p>
               <p className="mt-1.5 font-serif text-lg font-semibold leading-tight">
-                Your digital participant card
+                Your participant card
               </p>
             </div>
             <span className="rounded-full bg-[#BE5A38] px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-[#F8F3EA]">
@@ -144,7 +141,7 @@ function HeroVisual() {
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#112B24]/10 pt-3.5 text-xs text-[#4E6057]">
             <span className="font-mono font-semibold text-[#112B24]">AVZ-LP27-••••••</span>
             <span>PNG + PDF</span>
-            <span>Shareable verification link</span>
+            <span>Verified link</span>
           </div>
         </div>
       </div>
@@ -176,23 +173,26 @@ const LaunchpadPage = () => {
               >
                 <p className="pill-badge border-primary/20 bg-card text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                  AIVIZED Community Initiative · {LAUNCHPAD.year}
+                  Free community initiative
                 </p>
-                <h1 className="mt-5 font-serif text-[2.55rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.65rem]">
-                  Stop Building Projects.
-                  <span className="mt-1 block text-primary">Start Building Products.</span>
+                <h1 className="mt-5 font-serif text-[2.9rem] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.85rem]">
+                  AIVIZED Launchpad
+                  <span className="mt-1 block text-primary">2027</span>
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                  A free, practical community initiative for students and developers who want to turn AI skills
-                  into real products, real validation, and real businesses.
+                <p className="mt-5 max-w-xl font-serif text-xl font-medium leading-snug text-foreground sm:text-2xl">
+                  Stop building projects. Start building products.
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                  A free two-week program for students and developers to build, test, and present a working AI
+                  product.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link href="#register" className="btn-primary px-6 py-3.5 text-sm">
                     Register for Free
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href="#program" className="btn-secondary bg-card px-6 py-3.5 text-sm">
-                    Explore the Program
+                  <Link href="#roadmap" className="btn-secondary bg-card px-6 py-3.5 text-sm">
+                    View the Roadmap
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -220,9 +220,9 @@ const LaunchpadPage = () => {
         {/* Why we are organizing this */}
         <section id="why" className="section-padding">
           <div className="container-narrow">
-            <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-16">
               <motion.div {...reveal}>
-                <p className="editorial-rule">Why we are organizing this</p>
+                <p className="editorial-rule">Why this exists</p>
                 <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">
                   The world doesn&apos;t need another tutorial. It needs more builders.
                 </h2>
@@ -230,25 +230,11 @@ const LaunchpadPage = () => {
               <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }} className="space-y-5">
                 <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                   AI education is everywhere. What is still rare is a supported path from finishing a lesson to
-                  shipping something real — something with a user, a problem, and a reason to exist.
+                  shipping something real.
                 </p>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  AIVIZED AI Launchpad 2027 exists to close that gap. It is a focused, free community initiative
-                  that helps students and developers think like product builders, not just tool users.
+                <p className="border-l-2 border-accent pl-4 font-serif text-xl font-medium leading-snug text-foreground md:text-[1.35rem]">
+                  The best way to learn AI is to build something people can use.
                 </p>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  AIVIZED works with businesses on practical AI systems every day. This initiative shares that
-                  product thinking with the next generation of builders — without hype, fake shortcuts, or
-                  promises we cannot keep.
-                </p>
-                <div className="rounded-2xl border border-accent/20 bg-accent/5 p-5 md:p-6">
-                  <p className="font-serif text-xl font-medium leading-snug text-foreground">
-                    The best way to learn AI is to build something people can actually use.
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    That is the whole idea behind the Launchpad: structure, honest feedback, and a reason to finish.
-                  </p>
-                </div>
               </motion.div>
             </div>
           </div>
@@ -263,12 +249,11 @@ const LaunchpadPage = () => {
                 More than a course. A launchpad for your first real product.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                Everything is designed around one outcome: helping you move from learning AI to building and
-                presenting something real.
+                Practical support from first idea to working prototype.
               </p>
             </motion.div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {BENEFITS.map((benefit, index) => {
                 const Icon = benefitIcons[benefit.icon] || Sparkles;
                 return (
@@ -301,8 +286,7 @@ const LaunchpadPage = () => {
                 Four stages. One finished product story.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                A practical rhythm that takes you from problem discovery to a presentable product — with a clear
-                output at every stage.
+                Each stage ends with something concrete you can show or test.
               </p>
             </motion.div>
 
@@ -344,26 +328,15 @@ const LaunchpadPage = () => {
         <section id="who" className="section-padding surface-warm">
           <div className="container-narrow">
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-              <motion.div {...reveal}>
+              <motion.div {...reveal} className="lg:self-center">
                 <p className="editorial-rule">Who should join</p>
                 <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">
                   You don&apos;t need a finished idea. You need a problem you care about.
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  The Launchpad is built for people who are ready to move from consuming AI content to making
-                  something with it. If you are willing to build in public, test honestly, and keep improving,
-                  you belong here.
+                  Built for students and developers who want to build with AI — no finished idea or prior
+                  experience required.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["Curious", "Practical", "Beginner-friendly", "Builder-minded"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-border/70 bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
               </motion.div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -401,9 +374,8 @@ const LaunchpadPage = () => {
                   A simple structure for a messy, real-world build.
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                  The roadmap is deliberately practical: each week has a clear focus, a short set of activities,
-                  and an outcome you can show. Exact session dates, resources, and community updates are shared
-                  through official channels after registration.
+                  Two practical weeks, each ending with something real you can show. Session dates, resources,
+                  and community updates are shared after registration.
                 </p>
               </motion.div>
 
@@ -416,8 +388,7 @@ const LaunchpadPage = () => {
                   Indicative structure
                 </p>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  Two focused weeks designed to help you finish, not create busywork. Move at your own pace and
-                  use the structure to keep momentum.
+                  Move at your own pace. Use this structure to keep momentum and finish.
                 </p>
               </motion.aside>
             </div>
@@ -501,8 +472,7 @@ const LaunchpadPage = () => {
                 Clear expectations. A better community.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                The Launchpad works when people build honestly, respect each other, and protect the people who
-                trust them with feedback.
+                The Launchpad works when people build honestly and respect each other.
               </p>
             </motion.div>
 
@@ -532,9 +502,8 @@ const LaunchpadPage = () => {
               <div>
                 <p className="font-serif text-lg font-semibold text-foreground">Privacy, in plain language</p>
                 <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  We use your registration details to create your card, send your confirmation email, notify the
-                  AIVIZED team, and share Launchpad updates. We do not publish your email, WhatsApp number, or
-                  private form answers on your verification page.
+                  We use your details to create your card, confirm your registration, and share Launchpad
+                  updates. Your email and WhatsApp number are never published.
                 </p>
               </div>
               <Link
@@ -572,8 +541,8 @@ const LaunchpadPage = () => {
                 Your participant card is waiting.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#CBD7D0]">
-                Register solo or as a team of {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize} in a couple of minutes.
-                Your card is generated instantly, shown on screen, and emailed with your verified participant link.
+                Register solo or as a team of {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize}. Your card is
+                generated instantly and emailed with a verified link.
               </p>
             </motion.div>
 
@@ -584,10 +553,9 @@ const LaunchpadPage = () => {
             <ul className="mx-auto mt-7 flex max-w-3xl flex-wrap items-center justify-center gap-2.5">
               {[
                 "Solo or team registration",
-                "Teams: 2–4 members including the owner",
-                "Card issued to every solo builder or team owner",
-                "PNG + PDF with a verified share link",
-                "Free to join · No account needed",
+                "Teams: 2–4 incl. owner",
+                "PNG + PDF card",
+                "Free · No account needed",
               ].map((item) => (
                 <li
                   key={item}
@@ -623,14 +591,14 @@ const LaunchpadPage = () => {
                     Questions, answered plainly.
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                    Still unsure about something? Email{" "}
+                    Still have questions? Email{" "}
                     <a
                       href={`mailto:${LAUNCHPAD.adminEmail}`}
                       className="font-medium text-primary underline underline-offset-2"
                     >
                       {LAUNCHPAD.adminEmail}
-                    </a>{" "}
-                    and we will get back to you.
+                    </a>
+                    .
                   </p>
                 </div>
               </motion.div>
@@ -668,7 +636,7 @@ const LaunchpadPage = () => {
             "Free to join · No account needed",
             "PNG + PDF with a verified link",
           ]}
-          footnote="AIVIZED Community Initiative · Open to students and developers ready to build something real."
+          footnote="AIVIZED Community Initiative · Open to students and developers."
           visual={<LaunchpadCardVisual />}
         />
       </main>

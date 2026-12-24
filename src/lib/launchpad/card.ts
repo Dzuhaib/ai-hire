@@ -88,7 +88,7 @@ export async function generateParticipantCard({
   const nameFontSize = getNameFontSize(fullName);
   const nameLines = wrapText(fonts.display, fullName, nameFontSize, 920, 3);
   const nameLineHeight = Math.round(nameFontSize * 1.1);
-  const nameStartY = 525;
+  const nameStartY = 535;
   const nameText = nameLines
     .map((line, index) =>
       textToPath(fonts.display, line, {
@@ -101,12 +101,9 @@ export async function generateParticipantCard({
     )
     .join("");
 
-  const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "SOLO · PARTICIPANT CARD";
+  const programLabel = "AIVIZED LAUNCHPAD 2027";
+  const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "SOLO PARTICIPANT CARD";
   const roleLabel = isTeam ? "TEAM OWNER" : "SOLO PARTICIPANT";
-  const topPillText = "AI LAUNCHPAD 2027";
-  const topPillFontSize = 13;
-  const topPillTracking = 2.4;
-  const topPillWidth = Math.ceil(measureText(fonts.bold, topPillText, topPillFontSize, topPillTracking) + 38);
 
   let teamText = "";
   if (isTeam) {
@@ -180,29 +177,27 @@ export async function generateParticipantCard({
       <rect x="72" y="72" width="300" height="104" rx="24" fill="#F5EFE4" />
       <image x="96" y="82" width="252" height="84" href="${logoDataUrl}" />
 
-      <rect x="72" y="204" width="${topPillWidth}" height="40" rx="20" fill="#BE5A38" />
-      ${textToPath(fonts.bold, topPillText, {
-        x: 72 + topPillWidth / 2,
-        y: 229.5,
-        fontSize: topPillFontSize,
-        fill: "#F8F3EA",
-        anchor: "middle",
-        letterSpacing: topPillTracking,
-      })}
-
       <circle cx="892" cy="196" r="148" fill="none" stroke="#F8F3EA" stroke-opacity="0.12" stroke-width="1.5" />
       <circle cx="892" cy="196" r="138" fill="none" stroke="#BE5A38" stroke-opacity="0.7" stroke-width="3" />
       ${avatar}
       <circle cx="892" cy="196" r="120" fill="none" stroke="#F8F3EA" stroke-opacity="0.34" stroke-width="2" />
 
-      <line x1="512" y1="378" x2="568" y2="378" stroke="#BE5A38" stroke-width="3" stroke-linecap="round" />
-      ${textToPath(fonts.bold, cardLabel, {
+      <line x1="512" y1="372" x2="568" y2="372" stroke="#BE5A38" stroke-width="3" stroke-linecap="round" />
+      ${textToPath(fonts.bold, programLabel, {
         x: centerX,
-        y: 414,
-        fontSize: 13.5,
-        fill: "#D9C9B7",
+        y: 406,
+        fontSize: 15,
+        fill: "#F0B59C",
         anchor: "middle",
-        letterSpacing: 4.2,
+        letterSpacing: 3.8,
+      })}
+      ${textToPath(fonts.semibold, cardLabel, {
+        x: centerX,
+        y: 444,
+        fontSize: 19,
+        fill: "#F8F3EA",
+        anchor: "middle",
+        letterSpacing: 2.4,
       })}
       ${nameText}
       ${teamText}

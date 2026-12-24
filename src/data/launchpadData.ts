@@ -44,9 +44,9 @@ export const TEAM_LIMITS = {
 
 export const HERO_TRUST_POINTS = [
   "Free to join",
-  "Solo or team (2–4 members)",
-  "Open to students & developers",
-  "Independent AIVIZED initiative",
+  "2-week roadmap",
+  "Solo or team (2–4)",
+  "Digital participant card",
 ] as const;
 
 export const HERO_STEPS = [
@@ -59,51 +59,33 @@ export const HERO_STEPS = [
 export const BENEFITS = [
   {
     icon: "compass",
-    title: "Practical product direction",
-    description:
-      "A clear path from a vague idea to a focused product problem worth solving, with a structure you can actually follow.",
+    title: "Product direction",
+    description: "Turn a vague idea into a focused problem worth solving.",
   },
   {
     icon: "code",
-    title: "AI product development support",
-    description:
-      "Guidance on choosing tools, scoping an AI-powered build, and turning a prototype into something users can try.",
+    title: "Build support",
+    description: "Choose practical AI tools and ship a working prototype.",
   },
   {
     icon: "target",
-    title: "Idea validation & customer discovery",
-    description:
-      "Learn how to talk to potential users, test assumptions, and separate useful feedback from polite encouragement.",
-  },
-  {
-    icon: "chart",
-    title: "Business model & pricing foundations",
-    description:
-      "Understand who pays, why they would pay, and how to outline a simple business model without overcomplicating it.",
+    title: "User validation",
+    description: "Test with real users and separate signal from noise.",
   },
   {
     icon: "presentation",
-    title: "Startup readiness & presentation",
-    description:
-      "Build a concise story around your product, its users, and its value so you can explain it with confidence.",
-  },
-  {
-    icon: "users",
-    title: "Community & peer learning",
-    description:
-      "Learn alongside other students and developers, exchange feedback, and see how different people approach the same problem.",
+    title: "Pitch & next steps",
+    description: "Package your work into a clear product story.",
   },
   {
     icon: "badge",
-    title: "Digital participant card",
-    description:
-      "Every solo participant or team owner receives a premium downloadable and shareable participant card with a unique ID and verification link.",
+    title: "Participant card",
+    description: "Get a shareable PNG + PDF card with a verified link.",
   },
   {
-    icon: "sparkles",
-    title: "AIVIZED resources & updates",
-    description:
-      "Receive practical resources, program updates, and upcoming community opportunities through the official channels you register with.",
+    icon: "users",
+    title: "Community",
+    description: "Learn alongside students and developers building with AI.",
   },
 ] as const;
 
@@ -112,32 +94,28 @@ export const STAGES = [
     number: "01",
     title: "Learn",
     heading: "Adopt a product mindset",
-    description:
-      "Move beyond tutorials and features. Start with a real problem, a specific person who has it, and a clear reason why an AI solution is worth building.",
+    description: "Start with a real problem, a specific user, and a clear reason to build.",
     output: "A focused problem statement and product brief.",
   },
   {
     number: "02",
     title: "Build",
     heading: "Turn the idea into a working prototype",
-    description:
-      "Scope small, choose practical AI tools, and build the shortest path to something a real user can test and respond to.",
+    description: "Scope small, choose practical AI tools, and ship a prototype users can try.",
     output: "A working AI product prototype.",
   },
   {
     number: "03",
     title: "Validate",
     heading: "Put it in front of real users",
-    description:
-      "Run simple customer conversations and experiments. Learn what people value, what confuses them, and what they would actually pay for.",
+    description: "Test with real users and learn what they value and what confuses them.",
     output: "Validation notes and a sharper product decision.",
   },
   {
     number: "04",
     title: "Launch",
     heading: "Present, improve, and launch",
-    description:
-      "Package your story clearly, present what you learned, and create a practical next step for launching or improving your product.",
+    description: "Package your story clearly and plan your next step.",
     output: "A product pitch and an action plan for the next iteration.",
   },
 ] as const;
@@ -147,29 +125,27 @@ export const ROADMAP = [
     week: "Week 1",
     phase: "Discover + Build",
     title: "From real problem to working prototype.",
-    focus:
-      "Find a problem worth solving, then build the smallest end-to-end AI product a real user can try.",
+    focus: "Find a real problem, then build the smallest end-to-end AI product a user can try.",
     activities: [
-      "Map a specific audience and the workaround they use today",
-      "Write a one-sentence product hypothesis and define the smallest useful feature set",
-      "Choose a practical model and tool stack, then build the core workflow end to end",
+      "Map your audience and the workaround they use today",
+      "Write a one-sentence hypothesis and define the smallest useful feature set",
+      "Choose a practical stack and build the core workflow end to end",
       "Prepare a simple test path for real users",
     ],
-    outcome: "A clear problem statement, a one-page product brief, and a working prototype ready for feedback.",
+    outcome: "A clear problem statement, a one-page product brief, and a prototype ready for feedback.",
   },
   {
     week: "Week 2",
     phase: "Validate + Present",
     title: "Validate, refine, and present.",
-    focus:
-      "Put the prototype in front of real users, act on what you learn, and leave with a clear next step.",
+    focus: "Put the prototype in front of real users and turn what you learn into a clear next step.",
     activities: [
       "Run short conversations with potential users",
-      "Observe how people actually use the prototype",
+      "Watch how people actually use the prototype",
       "Separate real signal from polite feedback and feature requests",
       "Refine the strongest use case into a concise pitch and walkthrough",
     ],
-    outcome: "A validation summary, a clear build-or-change decision, a concise product pitch, and a next-step plan.",
+    outcome: "A validation summary, a clear build-or-change decision, a concise pitch, and a next-step plan.",
   },
 ] as const;
 
@@ -177,112 +153,95 @@ export const AUDIENCES = [
   {
     icon: "graduation",
     title: "Students exploring AI",
-    description:
-      "You are learning AI concepts and tools and want to see how they connect to real products and real users.",
+    description: "Learning AI and ready to apply it to a real product.",
   },
   {
     icon: "code",
     title: "Developers stuck in tutorial mode",
-    description:
-      "You can follow a course or build a demo, and now you want to finish something with a defined user and purpose.",
+    description: "Ready to finish something with a real user and purpose.",
   },
   {
     icon: "lightbulb",
     title: "Early founders with a rough idea",
-    description:
-      "You have a problem you care about or a scrappy idea, and you want structure to shape, test, and present it.",
+    description: "Have a problem or idea and want structure to shape and test it.",
   },
   {
     icon: "rocket",
     title: "Career switchers & product builders",
-    description:
-      "You are exploring a path into AI product work and want a practical, community-driven way to build evidence of your ability.",
+    description: "Want practical evidence of what they can build with AI.",
   },
 ] as const;
 
 export const RULES = [
   {
     title: "Register once, accurately",
-    description:
-      "Use real names, an active email address, and an accurate WhatsApp number. Register once as a solo builder or as one team of 2–4 members with a single team owner.",
+    description: "Use real details. Register once as a solo builder or one team with a single owner.",
   },
   {
     title: "Build original work",
-    description:
-      "Share ideas, but build and present your own work. Cite sources, respect licenses, and do not copy another person's project or pass off generated work as fully your own.",
+    description: "Share ideas, but build and present your own work. Cite sources and respect licenses.",
   },
   {
     title: "Respect the community",
-    description:
-      "Be constructive, be patient with different experience levels, and never harass, discriminate against, or spam other participants.",
+    description: "Give constructive feedback. No harassment, discrimination, or spam.",
   },
   {
     title: "Protect people and their data",
-    description:
-      "When testing with real users, ask for consent, avoid collecting sensitive data unnecessarily, and never share someone's personal information without permission.",
+    description: "Ask consent before user testing. Never share personal information without permission.",
   },
   {
     title: "Be honest about what you built",
-    description:
-      "Do not exaggerate traction, users, revenue, or capabilities. Present prototypes as prototypes and be clear about limitations and AI-generated content.",
+    description: "Present prototypes as prototypes. Don't exaggerate users, revenue, or capabilities.",
   },
   {
     title: "Know the limits of this program",
     description:
-      "The Launchpad is an independent learning and community initiative. It is not an official GIAIC program, does not charge a fee, and does not guarantee investment, employment, revenue, or partnership.",
+      "Independent and free. Not an official GIAIC program; no guarantee of jobs, investment, or revenue.",
   },
 ] as const;
 
 export const FAQS = [
   {
-    question: "Is the AI Launchpad really free?",
-    answer:
-      "Yes. AIVIZED AI Launchpad 2027 is a free community initiative. There is no registration fee, and we do not ask for payment card details.",
+    question: "Is the AI Launchpad free?",
+    answer: "Yes. It is a free community initiative with no registration fee and no payment card details.",
   },
   {
-    question: "Do I need prior AI experience to join?",
+    question: "Who can join?",
     answer:
-      "No. Beginners are welcome. You do not need advanced mathematics or a finished product to register. We ask about your learning level so program updates can be framed usefully, but your willingness to learn and build matters most.",
+      "Students and developers ready to build with AI. Beginners are welcome; no finished idea or prior AI experience is required.",
   },
   {
     question: "Can I register solo or as a team?",
     answer:
-      "Yes, you can choose either. Solo builders register individually. Teams must have 2–4 members total, including one team owner who registers on behalf of the team and enters the team name and teammate names. The team owner receives the participant card and can upload a photo; teammates do not receive separate cards.",
+      "Either. Teams have 2–4 members total, including one team owner who registers for the team and receives the card.",
   },
   {
-    question: "Who owns the intellectual property of my project?",
+    question: "How long is the program?",
     answer:
-      "You retain ownership of the original work and ideas you create. AIVIZED does not claim ownership of your project by default. If a future collaboration, pilot, or partnership is agreed, ownership, licensing, revenue sharing, and confidentiality will be documented separately in writing before work begins.",
+      "Two weeks across four stages: Learn, Build, Validate, and Launch. Session dates and resources are shared after registration.",
+  },
+  {
+    question: "What do I receive when I register?",
+    answer:
+      "A digital participant card (PNG + PDF) with a unique ID and verified share link, shown on screen and emailed after registration. Team cards are issued to the team owner.",
   },
   {
     question: "Will AIVIZED build my product for me?",
+    answer: "No. You build your product; the program provides structure, guidance, resources, and community.",
+  },
+  {
+    question: "Who owns my project?",
     answer:
-      "No. The Launchpad is a learning and community initiative, not a done-for-you development service. You remain responsible for building your product; the program provides structure, guidance, resources, and a community to help you make progress.",
+      "You retain ownership of the original work and ideas you create. AIVIZED does not claim ownership by default.",
   },
   {
     question: "Is this an official GIAIC program?",
     answer:
-      "No. AIVIZED AI Launchpad 2027 is an independent initiative organised by AIVIZED. It is not an official GIAIC program and is not endorsed by or affiliated with GIAIC unless a separate written authorisation says otherwise.",
+      "No. It is an independent initiative organised by AIVIZED and is not affiliated with or endorsed by GIAIC.",
   },
   {
-    question: "Do I receive a certificate?",
-    answer:
-      "Every verified registrant receives a premium digital participant card confirming their registration. It is not an accredited academic qualification or a government-recognised certification. The card is issued by AIVIZED for this community initiative; any future certificates or awards would be announced separately with clear criteria.",
-  },
-  {
-    question: "How will I receive my participant card?",
-    answer:
-      "After you register, your card is shown on screen for immediate download as PNG and PDF, and a copy is sent to the email address you provide. Solo participants receive their own card; for teams, the card is issued only to the team owner and shows the team name and teammate names. If it does not arrive within a few minutes, check your spam or promotions folder and contact aivized.com@gmail.com from the email you registered with so we can help.",
-  },
-  {
-    question: "Does registration guarantee investment, a job, or a partnership?",
-    answer:
-      "No. Registration does not guarantee investment, a job, a client, revenue, a partnership, or selection for a particular opportunity. The program is designed to help you learn, build, test, and present your work; your results depend on your effort, product, market, and other factors.",
-  },
-  {
-    question: "What happens after I register?",
-    answer:
-      "You will receive a confirmation email with your participant card and a verified share link. We will use the email and WhatsApp details you provide to share program updates, resources, and upcoming opportunities. You can contact aivized.com@gmail.com at any time if you need help or want to update your details.",
+    question: "Does registration guarantee a job or investment?",
+    answer: "No. Registration does not guarantee investment, a job, revenue, or a partnership.",
   },
 ] as const;
 
