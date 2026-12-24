@@ -88,7 +88,7 @@ export async function generateParticipantCard({
   const nameFontSize = getNameFontSize(fullName);
   const nameLines = wrapText(fonts.display, fullName, nameFontSize, 920, 3);
   const nameLineHeight = Math.round(nameFontSize * 1.1);
-  const nameStartY = 535;
+  const nameStartY = 570;
   const nameText = nameLines
     .map((line, index) =>
       textToPath(fonts.display, line, {
@@ -101,7 +101,7 @@ export async function generateParticipantCard({
     )
     .join("");
 
-  const programLabel = "AIVIZED LAUNCHPAD 2027";
+  const programLabel = fitText(fonts.display, "AIVIZED LAUNCHPAD 2027", 88, 880);
   const cardLabel = isTeam ? "TEAM OWNER · PARTICIPANT CARD" : "SOLO PARTICIPANT CARD";
   const roleLabel = isTeam ? "TEAM OWNER" : "SOLO PARTICIPANT";
 
@@ -182,20 +182,19 @@ export async function generateParticipantCard({
       ${avatar}
       <circle cx="892" cy="196" r="120" fill="none" stroke="#F8F3EA" stroke-opacity="0.34" stroke-width="2" />
 
-      <line x1="512" y1="372" x2="568" y2="372" stroke="#BE5A38" stroke-width="3" stroke-linecap="round" />
-      ${textToPath(fonts.bold, programLabel, {
+      ${textToPath(fonts.display, programLabel.text, {
         x: centerX,
-        y: 406,
-        fontSize: 15,
-        fill: "#F0B59C",
+        y: 402,
+        fontSize: programLabel.fontSize,
+        fill: "#F8F3EA",
         anchor: "middle",
-        letterSpacing: 3.8,
       })}
+      <line x1="512" y1="438" x2="568" y2="438" stroke="#BE5A38" stroke-width="3" stroke-linecap="round" />
       ${textToPath(fonts.semibold, cardLabel, {
         x: centerX,
-        y: 444,
+        y: 474,
         fontSize: 19,
-        fill: "#F8F3EA",
+        fill: "#F0B59C",
         anchor: "middle",
         letterSpacing: 2.4,
       })}
