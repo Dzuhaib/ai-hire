@@ -52,14 +52,25 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],
   },
+  outputFileTracingIncludes: {
+    "/api/launchpad/register": ["./public/logo/logo.png"],
+  },
   async headers() {
     return [
       {
-        source: "/((?!api/|.well-known/).*)",
+        source: "/((?!api/|.well-known/|launchpad/verify/).*)",
         headers: [
           ...linkHeaders,
           ...securityHeaders,
           { key: "X-Robots-Tag", value: "index, follow" },
+        ],
+      },
+      {
+        source: "/launchpad/verify/:path*",
+        headers: [
+          ...linkHeaders,
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
       {

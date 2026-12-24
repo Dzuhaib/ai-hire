@@ -31,6 +31,7 @@ const footerColumns = [
       { label: "About", href: "/about" },
       { label: "Industries", href: "/industries" },
       { label: "Case Studies", href: "/case-studies" },
+      { label: "AI Launchpad 2027", href: "/launchpad" },
       { label: "Locations", href: "/locations" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },

@@ -27,6 +27,7 @@ const navItems: NavItem[] = [
   { label: "Services", href: "/services", isRoute: true },
   { label: "Industries", href: "/industries", isRoute: true },
   { label: "Case Studies", href: "/case-studies", isRoute: true },
+  { label: "Launchpad", href: "/launchpad", isRoute: true },
   { label: "Contact", href: "/contact", isRoute: true },
   { label: "Blog", href: "/blog", isRoute: true },
 ];
@@ -44,6 +45,9 @@ export const Header = () => {
   }, []);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const onLaunchpad = pathname.startsWith("/launchpad");
+  const ctaHref = onLaunchpad ? "/launchpad#register" : "/contact";
+  const ctaLabel = onLaunchpad ? "Register for Free" : "Book a Free Consultation";
 
   return (
     <motion.header
@@ -78,7 +82,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navItems.map((item) =>
               item.isRoute ? (
                 <Link
@@ -109,15 +113,15 @@ export const Header = () => {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center">
-            <Link href="/contact" className="btn-primary px-5 py-2.5 text-xs">
-              Book a Free Consultation
+          <div className="hidden lg:flex items-center">
+            <Link href={ctaHref} className="btn-primary px-5 py-2.5 text-xs">
+              {ctaLabel}
             </Link>
           </div>
 
           {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <button
                 className="rounded-xl border border-border/60 bg-card p-2 text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 aria-label="Open menu"
@@ -161,10 +165,10 @@ export const Header = () => {
                 <div className="mt-auto pb-8 space-y-3">
                   <SheetClose asChild>
                     <Link
-                      href="/contact"
+                      href={ctaHref}
                       className="btn-primary w-full text-center"
                     >
-                      Book a Free Consultation
+                      {ctaLabel}
                     </Link>
                   </SheetClose>
                 </div>
