@@ -6,34 +6,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock3, MessageSquareText, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 
-const STORAGE_KEY = "aivized_growth_invitation_seen_at";
+const STORAGE_KEY = "aivized_launchpad_popup_seen_at";
 const SHOW_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const SHOW_DELAY_MS = 1800;
 
-const auditPoints = [
-  "Where your team is losing hours to manual work",
-  "What to automate, improve, or leave untouched",
-  "The highest-leverage move for your next 90 days",
+const launchpadPoints = [
+  "A two-week roadmap: Learn, Build, Validate, Launch",
+  "Solo or team of 2–4 — no finished idea required",
+  "A digital participant card with a verified share link",
 ];
 
-const opportunityRows = [
-  {
-    icon: Clock3,
-    label: "Hours lost to manual work",
-    action: "Recover",
-  },
-  {
-    icon: MessageSquareText,
-    label: "Enquiries waiting for replies",
-    action: "Respond 24/7",
-  },
-  {
-    icon: Search,
-    label: "Invisible in AI search",
-    action: "Get cited",
-  },
+const stages = [
+  { number: "01", title: "Learn", detail: "Product mindset" },
+  { number: "02", title: "Build", detail: "Working prototype" },
+  { number: "03", title: "Validate", detail: "Real user feedback" },
+  { number: "04", title: "Launch", detail: "Pitch & next step" },
 ];
 
 function hasSeenRecently() {
@@ -118,32 +107,34 @@ export const SitePopup = () => {
                   </div>
 
                   <div className="mt-5 flex items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#BE5A38]/25 bg-[#BE5A38]/10 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#9A5538]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#BE5A38]/25 bg-[#BE5A38]/10 px-3 py-1 text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#9A5538]">
                       <Sparkles className="h-3 w-3" />
-                      A private invitation
+                      AIVIZED AI LAUNCHPAD 2027
                     </span>
                     <span className="hidden text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#9A5538]/55 sm:inline">
-                      For ambitious UAE teams
+                      Free · 2 weeks
                     </span>
                   </div>
 
                   <Dialog.Title className="mt-4 max-w-[17ch] font-serif text-[2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#112B24] sm:text-[2.25rem] md:text-[2.4rem]">
-                    Your next advantage isn&apos;t more hours. It&apos;s a smarter system.
+                    Stop building projects. Start building products.
                   </Dialog.Title>
 
                   <Dialog.Description className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#4B5D54] sm:text-[0.95rem]">
-                    Most teams aren&apos;t short on effort — they&apos;re short on leverage. In 20 focused minutes,
-                    we&apos;ll show you where AI and automation can recover lost hours, sharpen response times, and
-                    turn more enquiries into revenue.
+                    A free two-week program for students and developers ready to turn AI skills into a working
+                    product — guided from first idea to real-user feedback.
                   </Dialog.Description>
 
                   <div className="mt-5 border-y border-[#112B24]/10 py-4">
                     <p className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[#9A5538]">
-                      The AI Growth Audit
+                      Inside the Launchpad
                     </p>
                     <ul className="mt-3 space-y-2.5">
-                      {auditPoints.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5 text-[0.82rem] leading-snug text-[#243B33] sm:text-[0.86rem]">
+                      {launchpadPoints.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-[0.82rem] leading-snug text-[#243B33] sm:text-[0.86rem]"
+                        >
                           <span className="mt-0.5 flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#BE5A38] text-[#F8F3EA]">
                             <Check className="h-2.5 w-2.5" strokeWidth={3} />
                           </span>
@@ -154,22 +145,22 @@ export const SitePopup = () => {
                   </div>
 
                   <Link
-                    href="/contact"
+                    href="/launchpad#register"
                     onClick={() => handleOpenChange(false)}
                     className="group mt-5 inline-flex w-full items-center justify-between gap-4 rounded-2xl bg-[#112B24] px-4 py-3.5 text-left text-sm font-semibold text-[#F8F3EA] shadow-[0_18px_36px_-20px_rgba(17,43,36,0.7)] transition hover:bg-[#0B1D18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE5A38] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F1E7] sm:w-auto sm:pr-3"
                   >
-                    <span>Reserve My Free AI Growth Audit</span>
+                    <span>Register for Free</span>
                     <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#BE5A38] transition-transform group-hover:translate-x-0.5">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </Link>
 
                   <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.7rem] font-medium text-[#68766E]">
-                    <span>20 minutes</span>
+                    <span>Free to join</span>
                     <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#BE5A38]/60" />
-                    <span>One senior strategist</span>
+                    <span>Solo or team (2–4)</span>
                     <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#BE5A38]/60" />
-                    <span>Zero obligation</span>
+                    <span>No experience required</span>
                   </p>
 
                   <Dialog.Close asChild>
@@ -183,7 +174,7 @@ export const SitePopup = () => {
                 </div>
 
                 {/* Visual */}
-                <div className="relative flex flex-col justify-between overflow-hidden bg-[#112B24] px-6 py-6 text-[#F8F3EA] sm:px-8 sm:py-8 md:min-h-[600px] md:px-8">
+                <div className="relative flex flex-col justify-between overflow-hidden bg-[#112B24] px-6 py-6 text-[#F8F3EA] sm:px-8 sm:py-8 md:min-h-[620px] md:px-8">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#F8F3EA]/10"
@@ -196,72 +187,70 @@ export const SitePopup = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full border border-[#F8F3EA]/[0.06]"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#BE5A38]/10"
-                  />
 
-                  <div className="relative flex items-center justify-between gap-4">
+                  <div className="relative flex items-center justify-between gap-4 pr-11">
                     <span className="inline-flex items-center gap-2 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-[#F0B59C]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#BE5A38]" />
-                      The leverage map
+                      The Launchpad journey
                     </span>
                     <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-[#F8F3EA]/35">
-                      AIVized / 2027
+                      2 weeks
                     </span>
                   </div>
 
-                  <div className="relative my-6 hidden items-center justify-center sm:flex md:my-2">
-                    <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-[#F8F3EA]/10">
-                      <div className="absolute inset-4 rounded-full border border-[#F8F3EA]/15" />
-                      <div className="absolute inset-0 animate-[spin_38s_linear_infinite] rounded-full border border-dashed border-[#F0B59C]/25" />
-                      <div className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-[#BE5A38] shadow-[0_0_0_10px_rgba(190,90,56,0.14)]">
-                        <Sparkles className="h-7 w-7" />
+                  <div className="relative my-6 md:my-4">
+                    <div className="flex items-center justify-center">
+                      <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-[#F8F3EA]/10">
+                        <div className="absolute inset-3 rounded-full border border-[#F8F3EA]/15" />
+                        <div className="absolute inset-0 animate-[spin_38s_linear_infinite] rounded-full border border-dashed border-[#F0B59C]/25" />
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#BE5A38] shadow-[0_0_0_9px_rgba(190,90,56,0.14)]">
+                          <span className="font-serif text-2xl font-semibold leading-none text-[#F8F3EA]">2</span>
+                        </div>
+                        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-[#F8F3EA]/10 bg-[#112B24] px-2.5 py-0.5 text-[0.5rem] font-bold uppercase tracking-[0.16em] text-[#F8F3EA]/60">
+                          Weeks
+                        </span>
                       </div>
-                      <span className="absolute -left-1 top-1/2 -translate-y-1/2 rounded-full border border-[#F8F3EA]/10 bg-[#112B24] px-2 py-1 text-[0.5rem] font-bold uppercase tracking-[0.14em] text-[#F8F3EA]/55">
-                        AI
-                      </span>
-                      <span className="absolute -right-1 top-[22%] rounded-full border border-[#F8F3EA]/10 bg-[#112B24] px-2 py-1 text-[0.5rem] font-bold uppercase tracking-[0.14em] text-[#F8F3EA]/55">
-                        Ops
-                      </span>
-                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border border-[#F8F3EA]/10 bg-[#112B24] px-2 py-1 text-[0.5rem] font-bold uppercase tracking-[0.14em] text-[#F8F3EA]/55">
-                        Growth
-                      </span>
                     </div>
                   </div>
 
-                  <div className="relative mt-5 rounded-2xl border border-white/10 bg-[#F8F3EA]/[0.055] p-3.5 sm:p-4 md:mt-2">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-[0.55rem] font-bold uppercase tracking-[0.2em] text-[#F8F3EA]/45">
-                        Opportunity snapshot
-                      </p>
-                      <p className="text-[0.55rem] font-bold uppercase tracking-[0.14em] text-[#F0B59C]">
-                        Hidden in plain sight
-                      </p>
-                    </div>
-                    <ul className="space-y-2">
-                      {opportunityRows.map((row) => (
-                        <li
-                          key={row.label}
-                          className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#0B1D18]/35 px-3 py-2.5"
-                        >
-                          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-white/10 bg-[#F8F3EA]/5 text-[#F0B59C]">
-                            <row.icon className="h-3.5 w-3.5" />
-                          </span>
-                          <span className="min-w-0 flex-1 text-[0.76rem] font-medium leading-snug text-[#F8F3EA]/85">
-                            {row.label}
-                          </span>
-                          <span className="flex-none rounded-full border border-[#F0B59C]/20 bg-[#F0B59C]/[0.08] px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.1em] text-[#F0B59C]">
-                            {row.action}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="relative space-y-2">
+                    {stages.map((stage) => (
+                      <li
+                        key={stage.number}
+                        className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0B1D18]/35 px-3 py-2.5"
+                      >
+                        <span className="font-mono text-[0.58rem] font-semibold tracking-[0.08em] text-[#F0B59C]">
+                          {stage.number}
+                        </span>
+                        <span className="h-4 w-px bg-[#F8F3EA]/10" aria-hidden="true" />
+                        <span className="text-[0.78rem] font-semibold text-[#F8F3EA]">{stage.title}</span>
+                        <span className="ml-auto text-right text-[0.66rem] text-[#F8F3EA]/50">
+                          {stage.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  <p className="relative mt-4 hidden text-[0.68rem] leading-relaxed text-[#F8F3EA]/45 sm:block">
-                    One connected system — designed around how your business actually works.
-                  </p>
+                  <div className="relative mt-5 rounded-2xl border border-white/10 bg-[#F8F3EA] p-3.5 text-[#112B24] shadow-[0_20px_40px_-24px_rgba(0,0,0,0.6)] md:mt-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[0.48rem] font-bold uppercase tracking-[0.18em] text-[#9A5538]">
+                          AIVIZED LAUNCHPAD 2027
+                        </p>
+                        <p className="mt-0.5 font-serif text-[1.05rem] font-semibold leading-tight">
+                          Your participant card
+                        </p>
+                      </div>
+                      <span className="flex-none rounded-full bg-[#112B24] px-2.5 py-1 text-[0.5rem] font-bold uppercase tracking-[0.12em] text-[#F8F3EA]">
+                        Free
+                      </span>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#112B24]/10 pt-2 text-[0.62rem] text-[#4B5D54]">
+                      <span className="font-mono font-semibold text-[#112B24]">AVZ-LP27-••••••</span>
+                      <span>PNG + PDF</span>
+                      <span>Verified link</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>

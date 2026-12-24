@@ -15,9 +15,11 @@ import {
   releaseRecentEmail,
   verifyLaunchpadTurnstile,
 } from "@/lib/launchpad/security";
+import { shortenLaunchpadUrl } from "@/lib/launchpad/shorten";
 import {
   buildVerificationUrl,
   createParticipantId,
+  getLaunchpadSiteUrl,
   signLaunchpadToken,
 } from "@/lib/launchpad/tokens";
 import {
@@ -201,7 +203,8 @@ export async function POST(req: NextRequest) {
       registrationType: registration.registrationType,
       ...(isTeam ? { teamName: registration.teamName, teamSize } : {}),
     });
-    const verificationUrl = buildVerificationUrl(participantId, token);
+    const fullVerificationUrl = buildVerificationUrl(participantId, token);
+    const verificationUrl = await shortenLaunchpadUrl(fullVerificationUrl);
     const registeredAt = new Date();
 
     let card: Awaited<ReturnType<typeof generateParticipantCard>>;
@@ -268,7 +271,7 @@ export async function POST(req: NextRequest) {
           status: "Registered",
           registeredAt: registeredAt.toISOString(),
           verificationUrl,
-          shareUrl: `${new URL(verificationUrl).origin}/launchpad`,
+          shareUrl: `${getLaunchpadSiteUrl()}/launchpad`,
           fileNameBase: card.fileNameBase,
           cardPngBase64: card.png.toString("base64"),
           cardPdfBase64: card.pdf.toString("base64"),

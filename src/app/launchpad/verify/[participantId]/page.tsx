@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ShareLinks } from "@/components/launchpad/ShareLinks";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { shortenLaunchpadUrl } from "@/lib/launchpad/shorten";
 import {
   buildVerificationUrl,
   getLaunchpadSiteUrl,
@@ -42,6 +43,9 @@ export default async function Page({
   const verified = payload && payload.sub.toUpperCase() === normalizedId ? payload : null;
   const isTeam = verified?.registrationType === "team";
   const teamSize = verified?.teamSize || (verified?.teamName ? 2 : 1);
+  const shareVerificationUrl = verified
+    ? await shortenLaunchpadUrl(buildVerificationUrl(verified.sub, token))
+    : "";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -169,7 +173,7 @@ export default async function Page({
 
                 <div className="mt-6 rounded-2xl border border-border/70 bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
                   <ShareLinks
-                    verificationUrl={buildVerificationUrl(verified.sub, token)}
+                    verificationUrl={shareVerificationUrl}
                     shareUrl={`${getLaunchpadSiteUrl()}/launchpad`}
                   />
                 </div>
