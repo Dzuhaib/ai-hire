@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FinalCTASection } from "@/components/FinalCTASection";
+import { LaunchpadCardVisual } from "@/components/visuals/LandingVisuals";
 import { RegistrationForm } from "@/components/launchpad/RegistrationForm";
 import {
   AUDIENCES,
@@ -392,57 +394,97 @@ const LaunchpadPage = () => {
         {/* Roadmap */}
         <section id="roadmap" className="section-padding">
           <div className="container-narrow">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
-              <motion.div {...reveal}>
-                <div className="lg:sticky lg:top-28">
-                  <p className="editorial-rule">Four-week roadmap</p>
-                  <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">
-                    A simple structure for a messy, real-world build.
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                    The roadmap is deliberately practical: each week has a focus, a small set of activities, and
-                    an outcome you can show. Exact session dates, resources, and community updates are shared
-                    through official channels after registration.
-                  </p>
-                  <div className="mt-6 rounded-2xl border border-border/70 surface-warm p-4 text-sm leading-relaxed text-muted-foreground">
-                    <p className="font-semibold text-foreground">Indicative structure</p>
-                    <p className="mt-1">
-                      The four-week flow is designed to help you finish, not to create busywork. Build at your own
-                      pace and use the structure to keep moving.
-                    </p>
-                  </div>
-                </div>
+            <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-16">
+              <motion.div {...reveal} className="max-w-3xl">
+                <p className="editorial-rule">Two-week roadmap</p>
+                <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">
+                  A simple structure for a messy, real-world build.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+                  The roadmap is deliberately practical: each week has a clear focus, a short set of activities,
+                  and an outcome you can show. Exact session dates, resources, and community updates are shared
+                  through official channels after registration.
+                </p>
               </motion.div>
 
-              <div className="space-y-4">
+              <motion.aside
+                {...reveal}
+                transition={{ ...reveal.transition, delay: 0.08 }}
+                className="border-l border-foreground/15 pl-5 lg:mb-1"
+              >
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-foreground/50">
+                  Indicative structure
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  Two focused weeks designed to help you finish, not create busywork. Move at your own pace and
+                  use the structure to keep momentum.
+                </p>
+              </motion.aside>
+            </div>
+
+            <div className="mt-10 border-y border-foreground/15 md:mt-12">
+              <div className="grid lg:grid-cols-2">
                 {ROADMAP.map((week, index) => (
                   <motion.article
                     key={week.week}
                     {...reveal}
-                    transition={{ ...reveal.transition, delay: Math.min(index * 0.05, 0.15) }}
-                    className="rounded-2xl border border-border/70 bg-card p-5 shadow-[var(--shadow-card)] sm:p-6"
+                    transition={{ ...reveal.transition, delay: Math.min(index * 0.08, 0.12) }}
+                    className={`flex h-full flex-col py-9 md:py-11 ${
+                      index === 0
+                        ? "border-b border-foreground/15 lg:border-b-0 lg:border-r lg:pr-12"
+                        : "lg:pl-12"
+                    }`}
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                        <span className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-accent">
                           {week.week}
                         </span>
-                        <h3 className="mt-3 font-serif text-xl font-semibold text-foreground">{week.title}</h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{week.focus}</p>
+                        <p className="mt-2 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                          {week.phase}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-6xl font-semibold leading-[0.8] text-foreground/[0.08] md:text-7xl"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 max-w-md font-serif text-2xl font-semibold leading-tight text-foreground md:text-[1.85rem]">
+                      {week.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">
+                      {week.focus}
+                    </p>
+
+                    <div className="mt-8">
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/50">
+                        What you do
+                      </p>
+                      <ul className="mt-4 space-y-3">
+                        {week.activities.map((activity, activityIndex) => (
+                          <li key={activity} className="flex gap-3 text-sm leading-snug text-foreground/85">
+                            <span className="mt-0.5 shrink-0 font-mono text-[0.64rem] font-semibold tracking-wider text-accent">
+                              {String(activityIndex + 1).padStart(2, "0")}
+                            </span>
+                            <span>{activity}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-auto pt-9">
+                      <div className="border-t border-foreground/15 pt-5">
+                        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-accent">
+                          You leave with
+                        </p>
+                        <p className="mt-2 max-w-md font-serif text-lg font-medium leading-snug text-foreground">
+                          {week.outcome}
+                        </p>
                       </div>
                     </div>
-                    <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-                      {week.activities.map((activity) => (
-                        <li key={activity} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                          {activity}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 border-t border-border/60 pt-3 text-xs leading-relaxed text-foreground/80">
-                      <span className="font-semibold uppercase tracking-[0.12em] text-foreground/55">Outcome:</span>{" "}
-                      {week.outcome}
-                    </p>
                   </motion.article>
                 ))}
               </div>
@@ -612,29 +654,23 @@ const LaunchpadPage = () => {
         </section>
 
         {/* Final CTA */}
-        <section className="pb-16 md:pb-20">
-          <div className="container-narrow">
-            <motion.div
-              {...reveal}
-              className="flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-border/70 surface-warm p-7 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10"
-            >
-              <div className="max-w-2xl">
-                <p className="label-tag">AIVIZED AI Launchpad 2027</p>
-                <h2 className="mt-2 font-serif text-2xl font-semibold leading-tight text-foreground md:text-3xl">
-                  From learning AI to building real businesses.
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  Register free, claim your participant card, and start turning what you know into something
-                  people can use.
-                </p>
-              </div>
-              <Link href="#register" className="btn-primary shrink-0 px-6 py-3.5 text-sm">
-                Register for Free
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </motion.div>
-          </div>
-        </section>
+        <FinalCTASection
+          eyebrow="AIVIZED AI Launchpad 2027"
+          eyebrowNote="Free registration"
+          heading="From learning AI to building real businesses."
+          description="Register free, claim your participant card, and start turning what you know into something people can use."
+          ctaLabel="Register for Free"
+          ctaHref="#register"
+          secondaryLabel="Email the team"
+          secondaryHref={`mailto:${LAUNCHPAD.adminEmail}`}
+          assurances={[
+            "Solo or team registration",
+            "Free to join · No account needed",
+            "PNG + PDF with a verified link",
+          ]}
+          footnote="AIVIZED Community Initiative · Open to students and developers ready to build something real."
+          visual={<LaunchpadCardVisual />}
+        />
       </main>
       <Footer />
     </div>

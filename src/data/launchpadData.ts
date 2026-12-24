@@ -145,47 +145,31 @@ export const STAGES = [
 export const ROADMAP = [
   {
     week: "Week 1",
-    title: "Discover a real problem",
-    focus: "Find a problem worth solving and define the first product scope.",
+    phase: "Discover + Build",
+    title: "From real problem to working prototype.",
+    focus:
+      "Find a problem worth solving, then build the smallest end-to-end AI product a real user can try.",
     activities: [
-      "Map a specific audience and their current workaround",
-      "Write a one-sentence product hypothesis",
-      "Define the smallest useful AI feature set",
+      "Map a specific audience and the workaround they use today",
+      "Write a one-sentence product hypothesis and define the smallest useful feature set",
+      "Choose a practical model and tool stack, then build the core workflow end to end",
+      "Prepare a simple test path for real users",
     ],
-    outcome: "A clear problem statement and a one-page product brief.",
+    outcome: "A clear problem statement, a one-page product brief, and a working prototype ready for feedback.",
   },
   {
     week: "Week 2",
-    title: "Build the first working prototype",
-    focus: "Create a small end-to-end AI product that a user can try.",
-    activities: [
-      "Choose a practical model and tool stack",
-      "Build the core workflow before polishing",
-      "Prepare a test path for real users",
-    ],
-    outcome: "A working prototype ready for feedback.",
-  },
-  {
-    week: "Week 3",
-    title: "Test and validate",
-    focus: "Collect real feedback and make a decision based on evidence.",
+    phase: "Validate + Present",
+    title: "Validate, refine, and present.",
+    focus:
+      "Put the prototype in front of real users, act on what you learn, and leave with a clear next step.",
     activities: [
       "Run short conversations with potential users",
-      "Observe how people interact with the prototype",
-      "Separate signal from feature requests",
+      "Observe how people actually use the prototype",
+      "Separate real signal from polite feedback and feature requests",
+      "Refine the strongest use case into a concise pitch and walkthrough",
     ],
-    outcome: "A validation summary and a clear build-or-change decision.",
-  },
-  {
-    week: "Week 4",
-    title: "Package, present, and launch",
-    focus: "Turn your work into a story and a practical next step.",
-    activities: [
-      "Refine the product around the strongest use case",
-      "Create a concise pitch and product walkthrough",
-      "Decide what to launch, improve, or test next",
-    ],
-    outcome: "A product pitch and a next-step plan.",
+    outcome: "A validation summary, a clear build-or-change decision, a concise product pitch, and a next-step plan.",
   },
 ] as const;
 

@@ -1,13 +1,62 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ProjectBriefVisual } from "./visuals/LandingVisuals";
 import { ArrowRight, Check, Mail } from "lucide-react";
 
-const assurances = ["Free consultation", "Clear recommendation", "No obligation"];
+const defaultAssurances = ["Free consultation", "Clear recommendation", "No obligation"];
 
-export const FinalCTASection = () => {
+const defaultFootnote = (
+  <>
+    Serving businesses in{" "}
+    <Link href="/locations/dubai" className="text-background/70 underline underline-offset-4 hover:text-background">
+      Dubai
+    </Link>
+    ,{" "}
+    <Link href="/locations/abu-dhabi" className="text-background/70 underline underline-offset-4 hover:text-background">
+      Abu Dhabi
+    </Link>
+    ,{" "}
+    <Link href="/locations/sharjah" className="text-background/70 underline underline-offset-4 hover:text-background">
+      Sharjah
+    </Link>
+    , and{" "}
+    <Link href="/locations" className="text-background/70 underline underline-offset-4 hover:text-background">
+      more UAE cities
+    </Link>
+    .
+  </>
+);
+
+export interface FinalCTASectionProps {
+  eyebrow?: string;
+  eyebrowNote?: string;
+  heading?: ReactNode;
+  description?: ReactNode;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  assurances?: readonly string[];
+  footnote?: ReactNode;
+  visual?: ReactNode;
+}
+
+export const FinalCTASection = ({
+  eyebrow = "Ready to start",
+  eyebrowNote = "No obligation",
+  heading = "Let us Build the Systems Your Business Deserves",
+  description = "Tell us what is slowing you down. We will tell you which of our services will fix it, what it will take, and where to start.",
+  ctaLabel = "Book a Free Consultation",
+  ctaHref = "/contact",
+  secondaryLabel = "Email us instead",
+  secondaryHref = "mailto:info@aivized.com",
+  assurances = defaultAssurances,
+  footnote = defaultFootnote,
+  visual = <ProjectBriefVisual />,
+}: FinalCTASectionProps) => {
   return (
     <section className="pb-10 md:pb-14">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -32,10 +81,10 @@ export const FinalCTASection = () => {
               >
                 <span className="inline-flex items-center gap-2 rounded-full border border-background/15 bg-background/[0.06] px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-background/80">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[hsl(16_72%_66%)]" />
-                  Ready to start
+                  {eyebrow}
                 </span>
                 <span className="text-[0.62rem] uppercase tracking-[0.16em] text-background/40">
-                  No obligation
+                  {eyebrowNote}
                 </span>
               </motion.div>
 
@@ -46,7 +95,7 @@ export const FinalCTASection = () => {
                 transition={{ duration: 0.5, delay: 0.05 }}
                 className="mb-5 max-w-xl font-serif text-2xl font-semibold leading-tight md:text-3xl lg:text-4xl"
               >
-                Let us Build the Systems Your Business Deserves
+                {heading}
               </motion.h2>
 
               <motion.p
@@ -56,8 +105,7 @@ export const FinalCTASection = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="mb-7 max-w-lg text-base leading-relaxed text-background/65 md:text-lg"
               >
-                Tell us what is slowing you down. We will tell you which of our services will fix it,
-                what it will take, and where to start.
+                {description}
               </motion.p>
 
               <motion.div
@@ -67,16 +115,16 @@ export const FinalCTASection = () => {
                 transition={{ duration: 0.5, delay: 0.16 }}
                 className="flex flex-col items-start gap-3 sm:flex-row sm:items-center"
               >
-                <Link href="/contact" className="btn-primary group">
-                  Book a Free Consultation
+                <Link href={ctaHref} className="btn-primary group">
+                  {ctaLabel}
                   <ArrowRight className="ml-2 inline-block h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a
-                  href="mailto:info@aivized.com"
+                  href={secondaryHref}
                   className="inline-flex items-center gap-2 px-1 py-2 text-sm text-background/60 transition-colors hover:text-background"
                 >
                   <Mail className="h-4 w-4" />
-                  Email us instead
+                  {secondaryLabel}
                 </a>
               </motion.div>
 
@@ -102,23 +150,7 @@ export const FinalCTASection = () => {
                 transition={{ duration: 0.5, delay: 0.24 }}
                 className="mt-7 text-xs text-background/40"
               >
-                Serving businesses in{" "}
-                <Link href="/locations/dubai" className="text-background/70 underline underline-offset-4 hover:text-background">
-                  Dubai
-                </Link>
-                ,{" "}
-                <Link href="/locations/abu-dhabi" className="text-background/70 underline underline-offset-4 hover:text-background">
-                  Abu Dhabi
-                </Link>
-                ,{" "}
-                <Link href="/locations/sharjah" className="text-background/70 underline underline-offset-4 hover:text-background">
-                  Sharjah
-                </Link>
-                , and{" "}
-                <Link href="/locations" className="text-background/70 underline underline-offset-4 hover:text-background">
-                  more UAE cities
-                </Link>
-                .
+                {footnote}
               </motion.p>
             </div>
 
@@ -129,7 +161,7 @@ export const FinalCTASection = () => {
               transition={{ duration: 0.5, delay: 0.12 }}
               className="lg:self-center"
             >
-              <ProjectBriefVisual />
+              {visual}
             </motion.div>
           </div>
         </div>
