@@ -15,7 +15,7 @@ const socials = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/aivizedofficial/",
+    href: "https://www.instagram.com/aivized_official/",
     icon: Instagram,
   },
 ];

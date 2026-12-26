@@ -9,7 +9,7 @@ import { OPEN_CONSENT_EVENT } from "@/lib/consent";
 const socials = [
   { label: "Facebook", href: "https://www.facebook.com/aivized", icon: Facebook },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/ai-vized/", icon: Linkedin },
-  { label: "Instagram", href: "https://www.instagram.com/aivizedofficial/", icon: Instagram },
+  { label: "Instagram", href: "https://www.instagram.com/aivized_official/", icon: Instagram },
 ];
 
 const footerColumns = [

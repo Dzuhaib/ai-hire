@@ -71,7 +71,7 @@ export const organizationSchema = {
     "https://www.linkedin.com/company/ai-vized/",
     "https://twitter.com/aivized",
     "https://www.facebook.com/aivized",
-    "https://www.instagram.com/aivizedofficial/",
+    "https://www.instagram.com/aivized_official/",
   ],
   "founder": { "@id": FOUNDER_ID },
   "knowsAbout": [...SERVICE_NAMES],
